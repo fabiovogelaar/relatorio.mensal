@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quanto mais você acompanha seus investimentos, maior o risco de ganhar menos | Fábio Carlucci</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DBQSDSDRF3"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-DBQSDSDRF3");</script>
+<style>
+  :root {
+    --verde-escuro: #1a2e25;
+    --dourado: #c9a84c;
+    --dourado-claro: #e2c47a;
+    --creme: #f5ede0;
+    --texto-claro: rgba(245,237,224,0.85);
+    --texto-muted: rgba(245,237,224,0.45);
+    --azul: #4a90d9;
+    --verde-gain: #3dbf8a;
+    --vermelho: #c94545;
+    --roxo: #9a7ad9;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background-color: var(--verde-escuro); color: var(--creme); font-family: "Jost", sans-serif; font-weight: 300; overflow-x: hidden; }
+  body::before {
+    content: ""; position: fixed; inset: 0;
+    background-image: radial-gradient(ellipse at 10% 10%, rgba(201,168,76,0.06) 0%, transparent 55%), radial-gradient(ellipse at 90% 90%, rgba(47,82,64,0.35) 0%, transparent 55%);
+    pointer-events: none; z-index: 0;
+  }
+  .back-link { position: relative; z-index: 10; display: inline-flex; align-items: center; gap: 8px; padding: 28px 8%; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--texto-muted); text-decoration: none; transition: color 0.2s; }
+  .back-link:hover { color: var(--dourado); }
+  .back-link::before { content: "←"; font-size: 0.9rem; }
+
+  .hero { position: relative; z-index: 1; padding: 20px 8% 56px; max-width: 800px; margin: 0 auto; text-align: center; border-bottom: 1px solid rgba(201,168,76,0.15); }
+  .hero-tag { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.35em; text-transform: uppercase; color: var(--dourado); display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 24px; opacity: 0; animation: fadeUp 0.7s ease 0.1s forwards; }
+  .hero-tag::before, .hero-tag::after { content: ""; width: 26px; height: 1px; background: var(--dourado); }
+  h1 { font-family: "Cormorant Garamond", serif; font-size: clamp(1.85rem, 4.4vw, 2.9rem); font-weight: 300; line-height: 1.22; color: var(--creme); opacity: 0; animation: fadeUp 0.7s ease 0.2s forwards; }
+  h1 em { font-style: italic; color: var(--dourado-claro); }
+  .hero-sub { font-size: 1rem; color: var(--texto-muted); line-height: 1.75; margin: 18px auto 0; max-width: 620px; opacity: 0; animation: fadeUp 0.7s ease 0.35s forwards; }
+  .hero-date { font-size: 0.72rem; letter-spacing: 0.15em; color: var(--texto-muted); margin-top: 22px; opacity: 0; animation: fadeUp 0.7s ease 0.45s forwards; }
+  .hero-fonte { margin-top: 10px; font-size: 0.7rem; color: rgba(245,237,224,0.3); opacity: 0; animation: fadeUp 0.7s ease 0.55s forwards; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  article { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; padding: 56px 8% 88px; }
+  .lead { font-family: "Cormorant Garamond", serif; font-size: clamp(1.1rem, 2.5vw, 1.35rem); font-weight: 400; line-height: 1.8; color: var(--creme); margin-bottom: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(201,168,76,0.15); }
+  p { font-size: 0.97rem; line-height: 1.9; color: var(--texto-claro); margin-bottom: 24px; }
+  strong { font-weight: 600; color: var(--creme); }
+  .section-title { font-family: "Cormorant Garamond", serif; font-size: 1.45rem; font-weight: 600; color: var(--dourado-claro); margin: 54px 0 18px; padding-top: 42px; border-top: 1px solid rgba(201,168,76,0.12); display: flex; align-items: center; gap: 14px; }
+  .section-icon { font-size: 1.25rem; flex-shrink: 0; }
+
+  .stat-hero { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin: 32px 0; }
+  @media (max-width: 560px) { .stat-hero { grid-template-columns: 1fr; } }
+  .stat-card { border-radius: 8px; padding: 22px 16px; text-align: center; }
+  .stat-card.dourado { background: linear-gradient(135deg, rgba(201,168,76,0.14) 0%, rgba(47,82,64,0.4) 100%); border: 1px solid rgba(201,168,76,0.3); }
+  .stat-card.roxo { background: linear-gradient(135deg, rgba(154,122,217,0.12) 0%, rgba(47,82,64,0.4) 100%); border: 1px solid rgba(154,122,217,0.28); }
+  .stat-card.neutro { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
+  .stat-card-val { font-family: "Cormorant Garamond", serif; font-size: 1.9rem; font-weight: 700; line-height: 1; margin-bottom: 8px; }
+  .stat-card.dourado .stat-card-val { color: var(--dourado); }
+  .stat-card.roxo .stat-card-val { color: var(--roxo); }
+  .stat-card.neutro .stat-card-val { color: var(--texto-claro); }
+  .stat-card-desc { font-size: 0.75rem; color: var(--texto-muted); line-height: 1.5; }
+
+  .grafico-wrap { background: rgba(10,20,16,0.7); border: 1px solid rgba(255,255,255,0.07); border-radius: 8px; padding: 24px 20px 16px; margin: 32px 0; }
+  .grafico-titulo { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dourado); margin-bottom: 4px; }
+  .grafico-sub { font-size: 0.72rem; color: var(--texto-muted); margin-bottom: 16px; }
+  .grafico-nota { font-size: 0.65rem; color: rgba(245,237,224,0.25); margin-top: 12px; line-height: 1.4; }
+  .grafico-legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; }
+  .leg-item { display: flex; align-items: center; gap: 6px; font-size: 0.7rem; color: var(--texto-claro); }
+  .leg-line { width: 16px; height: 2px; border-radius: 1px; flex-shrink: 0; }
+  .chart-svg { width: 100%; height: auto; display: block; }
+
+  .table-wrap { overflow-x: auto; margin: 24px 0; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; background: rgba(10,20,16,0.5); }
+  .seq-table { width: 100%; border-collapse: collapse; min-width: 480px; font-size: 0.82rem; }
+  .seq-table th { text-align: left; color: var(--dourado); font-weight: 600; padding: 11px 14px; border-bottom: 1px solid rgba(201,168,76,0.25); font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .seq-table td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); color: var(--texto-claro); }
+  .seq-table tr:last-child td { border-bottom: none; }
+  .seq-table tr.final td { background: rgba(201,168,76,0.08); color: var(--dourado-claro); font-weight: 600; }
+
+  .fatores-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 24px 0; }
+  @media (max-width: 500px) { .fatores-grid { grid-template-columns: 1fr; } }
+  .fator-tag { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 14px 15px; font-size: 0.82rem; color: var(--texto-claro); display: flex; align-items: flex-start; gap: 8px; }
+  .fator-tag::before { content: "▸"; color: var(--dourado); flex-shrink: 0; }
+
+  /* BALDES */
+  .baldes-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 24px 0; }
+  @media (max-width: 560px) { .baldes-grid { grid-template-columns: 1fr; } }
+  .balde-card { border-radius: 8px; padding: 20px 16px; text-align: center; }
+  .balde-card.liq { background: rgba(74,144,217,0.08); border: 1px solid rgba(74,144,217,0.22); }
+  .balde-card.est { background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.22); }
+  .balde-card.cre { background: rgba(61,191,138,0.08); border: 1px solid rgba(61,191,138,0.22); }
+  .balde-titulo { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; }
+  .balde-card.liq .balde-titulo { color: #7db3ea; }
+  .balde-card.est .balde-titulo { color: var(--dourado); }
+  .balde-card.cre .balde-titulo { color: var(--verde-gain); }
+  .balde-desc { font-size: 0.78rem; color: var(--texto-claro); line-height: 1.55; }
+
+  /* PERGUNTAS */
+  .perguntas-list { display: flex; flex-direction: column; gap: 8px; margin: 24px 0; }
+  .pergunta-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 13px 16px; font-family: "Cormorant Garamond", serif; font-size: 0.98rem; font-style: italic; color: var(--dourado-claro); display: flex; gap: 10px; align-items: flex-start; }
+  .pergunta-item::before { content: "?"; font-family: "Jost", sans-serif; font-style: normal; font-weight: 700; color: var(--dourado); flex-shrink: 0; }
+
+  .insight-box { background: linear-gradient(135deg, rgba(201,168,76,0.1) 0%, rgba(26,46,37,0.4) 100%); border: 1px solid rgba(201,168,76,0.25); border-left: 3px solid var(--dourado); border-radius: 4px; padding: 26px 30px; margin: 34px 0; }
+  .insight-box p { font-family: "Cormorant Garamond", serif; font-size: 1.08rem; color: var(--creme); line-height: 1.8; margin: 0; }
+  .warn-box { background: linear-gradient(135deg, rgba(201,69,69,0.08) 0%, rgba(26,46,37,0.4) 100%); border: 1px solid rgba(201,69,69,0.22); border-left: 3px solid #c94545; border-radius: 4px; padding: 22px 26px; margin: 30px 0; }
+  .warn-box p { font-size: 0.88rem; color: var(--texto-claro); margin: 0; line-height: 1.7; }
+  .method-box { background: rgba(255,255,255,0.025); border: 1px dashed rgba(255,255,255,0.15); border-radius: 6px; padding: 20px 24px; margin: 32px 0; }
+  .method-box p { font-size: 0.8rem; color: var(--texto-muted); margin: 0; line-height: 1.65; }
+  .method-box .method-titulo { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--texto-muted); margin-bottom: 8px; }
+
+  .conclusao { font-family: "Cormorant Garamond", serif; font-size: 1.1rem; font-weight: 400; line-height: 1.85; color: var(--creme); margin-top: 48px; padding: 38px; border: 1px solid rgba(201,168,76,0.2); border-radius: 6px; background: rgba(255,255,255,0.02); position: relative; }
+  .conclusao::before { content: "\201C"; position: absolute; top: -10px; left: 32px; font-size: 5rem; color: rgba(201,168,76,0.15); font-family: "Cormorant Garamond", serif; line-height: 1; }
+
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+  footer { position: relative; z-index: 1; border-top: 1px solid rgba(201,168,76,0.12); padding: 40px 8%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  .footer-name { font-family: "Cormorant Garamond", serif; font-size: 1.1rem; font-weight: 300; color: var(--texto-muted); }
+  .footer-contact { font-size: 0.75rem; color: rgba(245,237,224,0.25); line-height: 1.9; text-align: right; }
+  .footer-contact a { color: var(--dourado); text-decoration: none; }
+  @media (max-width: 640px) { .back-link,.hero { padding-left: 5%; padding-right: 5%; } article { padding: 48px 5% 64px; } footer { padding: 32px 5%; flex-direction: column; } .footer-contact { text-align: left; } }
+
+  /* ===== ESPECÍFICO DESTE ARTIGO ===== */
+  .stat-hero.dois { grid-template-columns: repeat(3,1fr); }
+  .heat-wrap { background: linear-gradient(160deg, rgba(201,69,69,0.07) 0%, rgba(10,20,16,0.9) 60%); border: 1px solid rgba(201,69,69,0.28); border-radius: 12px; padding: 28px 20px 18px; margin: 40px 0; }
+  .heat-eyebrow { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #e07070; margin-bottom: 6px; }
+  .heat-titulo { font-family: "Cormorant Garamond", serif; font-size: 1.5rem; font-weight: 700; color: var(--creme); margin-bottom: 4px; }
+  .heat-sub { font-size: 0.78rem; color: var(--texto-muted); margin-bottom: 18px; }
+  .tiles { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; }
+  @media (max-width: 760px) { .tiles { grid-template-columns: repeat(7, 1fr); } }
+  .tile { border-radius: 4px; padding: 7px 2px 6px; text-align: center; display: flex; flex-direction: column; gap: 2px; border: 1px solid rgba(255,255,255,0.05); }
+  .tile .tk { font-size: 0.64rem; font-weight: 700; color: var(--creme); letter-spacing: 0.02em; }
+  .tile .dd { font-size: 0.56rem; color: rgba(245,237,224,0.78); }
+  @media (max-width: 760px) { .tile .tk { font-size: 0.7rem; } .tile .dd { font-size: 0.62rem; } }
+  .heat-legenda { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 0.66rem; color: var(--texto-muted); }
+  .heat-bar { flex: 1; max-width: 220px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, rgba(201,69,69,0.2), rgba(201,69,69,0.9)); }
+  .faixa-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .faixa-label { flex: 0 0 96px; font-size: 0.76rem; color: var(--texto-claro); }
+  .faixa-track { flex: 1; height: 22px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; }
+  .faixa-fill { height: 100%; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; background: linear-gradient(90deg, rgba(201,69,69,0.55), rgba(224,112,112,0.95)); }
+  .faixa-val { font-size: 0.7rem; font-weight: 700; color: var(--verde-escuro); }
+  .dolar-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; max-width: 360px; margin: 8px auto 6px; }
+  .dolar-sq { aspect-ratio: 1; border-radius: 3px; background: rgba(255,255,255,0.07); }
+  .dolar-sq.top10 { background: rgba(201,168,76,0.55); }
+  .dolar-sq.nvda { background: #e2c47a; }
+  .dolar-leg { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; font-size: 0.68rem; color: var(--texto-claro); margin-top: 12px; }
+  .dolar-leg span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .dolar-leg .l1::before { background: #e2c47a; } .dolar-leg .l2::before { background: rgba(201,168,76,0.55); } .dolar-leg .l3::before { background: rgba(255,255,255,0.12); }
+  .q3-chart { position: relative; height: 230px; display: flex; gap: 26px; padding: 0 10px; }
+  .q3-col { flex: 1; position: relative; height: 100%; }
+  .q3-bar { position: absolute; left: 6px; right: 6px; border-radius: 3px; }
+  .q3-bar.pos { background: linear-gradient(180deg, #e2c47a, #c9a84c); }
+  .q3-bar.neg { background: linear-gradient(0deg, #c94545, #e07070); }
+  .q3-bar.destaque { background: linear-gradient(180deg, #f5ede0, #cfc3ab); }
+  .q3-val { position: absolute; left: 0; right: 0; text-align: center; font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 1.05rem; color: var(--creme); }
+  .q3-zero { position: absolute; left: 0; right: 0; bottom: 100px; height: 1px; background: rgba(255,255,255,0.22); }
+  .q3-label { position: absolute; bottom: -30px; left: 0; right: 0; text-align: center; font-size: 0.68rem; color: var(--texto-muted); line-height: 1.25; }
+  .rec-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .rec-queda { flex: 0 0 64px; font-family: "Cormorant Garamond", serif; font-weight: 700; color: #e07070; font-size: 1.05rem; }
+  .rec-track { flex: 1; height: 22px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; }
+  .rec-fill { height: 100%; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; background: linear-gradient(90deg, var(--dourado), var(--dourado-claro)); }
+  .rec-val { font-size: 0.7rem; font-weight: 700; color: var(--verde-escuro); white-space: nowrap; }
+  .impl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0; }
+  @media (max-width: 600px) { .impl-grid { grid-template-columns: 1fr; } }
+  .impl-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-top: 2px solid var(--dourado); border-radius: 6px; padding: 18px 16px; }
+  .impl-num { font-family: "Cormorant Garamond", serif; font-size: 1.6rem; font-weight: 700; color: rgba(201,168,76,0.45); line-height: 1; margin-bottom: 6px; }
+  .impl-tit { font-size: 0.82rem; font-weight: 600; color: var(--dourado); margin-bottom: 6px; }
+  .impl-txt { font-size: 0.8rem; color: var(--texto-claro); line-height: 1.6; }
+  .ref-list { font-size: 0.78rem; color: var(--texto-muted); line-height: 1.7; margin: 8px 0 0 18px; }
+
+  /* ===== J.P. MORGAN LTCMA 2027 ===== */
+  .jpm-wrap { background: linear-gradient(160deg, rgba(201,168,76,0.10) 0%, rgba(10,20,16,0.92) 55%); border: 1px solid rgba(201,168,76,0.32); border-radius: 14px; padding: 30px 24px 22px; margin: 40px 0; box-shadow: 0 0 60px rgba(201,168,76,0.05); }
+  .jpm-eyebrow { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--dourado); margin-bottom: 6px; }
+  .jpm-titulo { font-family: "Cormorant Garamond", serif; font-size: 1.65rem; font-weight: 700; color: var(--creme); margin-bottom: 4px; }
+  .jpm-sub { font-size: 0.78rem; color: var(--texto-muted); margin-bottom: 26px; line-height: 1.5; }
+  .vbars { position: relative; height: 270px; display: flex; gap: 18px; padding: 0 6px 0 34px; border-bottom: 1px solid rgba(255,255,255,0.18); margin-bottom: 52px; }
+  .vgrid { position: absolute; left: 34px; right: 0; height: 1px; background: rgba(255,255,255,0.06); }
+  .vgrid span { position: absolute; left: -34px; top: -7px; font-size: 0.58rem; color: rgba(245,237,224,0.35); }
+  .vcol { flex: 1; position: relative; height: 100%; }
+  .vbar { position: absolute; left: 4px; right: 4px; bottom: 0; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, rgba(245,237,224,0.34), rgba(245,237,224,0.16)); }
+  .vbar.btc { background: linear-gradient(180deg, #f3d98f, #c9a84c); box-shadow: 0 0 28px rgba(226,196,122,0.35); }
+  .vval { position: absolute; left: 0; right: 0; text-align: center; font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 1.15rem; color: var(--creme); }
+  .vcol.b .vval { color: var(--dourado-claro); font-size: 1.4rem; }
+  .vlab { position: absolute; top: calc(100% + 10px); left: -4px; right: -4px; text-align: center; font-size: 0.7rem; color: var(--texto-claro); line-height: 1.25; }
+  .vlab small { display: block; font-size: 0.58rem; color: var(--texto-muted); margin-top: 2px; }
+  .vcol.b .vlab { color: var(--dourado-claro); font-weight: 600; }
+  @media (max-width: 560px) { .vbars { gap: 8px; padding-left: 28px; } .vgrid { left: 28px; } .vval { font-size: 0.9rem; } .vcol.b .vval { font-size: 1.05rem; } .vlab { font-size: 0.6rem; } .vlab small { display: none; } }
+  .rk-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .rk-nome { flex: 0 0 170px; font-size: 0.74rem; color: var(--texto-claro); line-height: 1.25; }
+  .rk-track { flex: 1; height: 22px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; }
+  .rk-fill { height: 100%; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; }
+  .rk-val { font-size: 0.7rem; font-weight: 700; color: #14261d; }
+  .c-dig { background: linear-gradient(90deg, #c9a84c, #f3d98f); }
+  .c-alt { background: linear-gradient(90deg, #7d63bd, #a48ae0); }
+  .c-imo { background: linear-gradient(90deg, #3d78b5, #6aa6e0); }
+  .c-acao { background: linear-gradient(90deg, #2f8f6f, #5fd0a6); }
+  .c-rf { background: linear-gradient(90deg, #c4682a, #eb9a5a); }
+  .c-prot { background: linear-gradient(90deg, #b9ad92, #e8dec6); }
+  .c-cash { background: linear-gradient(90deg, #6e7672, #9aa19d); }
+  .c-carteira { background: repeating-linear-gradient(45deg, #e2c47a, #e2c47a 6px, #c9a84c 6px, #c9a84c 12px); }
+  @media (max-width: 560px) { .rk-nome { flex-basis: 108px; font-size: 0.66rem; } }
+  .rk-leg { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; font-size: 0.66rem; color: var(--texto-claro); }
+  .rk-leg span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+  .line-svg { width: 100%; height: auto; display: block; }
+  .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 26px 0; }
+  @media (max-width: 560px) { .vs-grid { grid-template-columns: 1fr; } }
+  .vs-card { border-radius: 10px; padding: 26px 20px; text-align: center; }
+  .vs-card.ret { background: linear-gradient(135deg, rgba(201,168,76,0.16), rgba(47,82,64,0.4)); border: 1px solid rgba(201,168,76,0.32); }
+  .vs-card.risk { background: linear-gradient(135deg, rgba(201,69,69,0.14), rgba(47,82,64,0.4)); border: 1px solid rgba(201,69,69,0.3); }
+  .vs-label { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--texto-muted); margin-bottom: 8px; }
+  .vs-val { font-family: "Cormorant Garamond", serif; font-size: 3.1rem; font-weight: 700; line-height: 1; }
+  .vs-card.ret .vs-val { color: var(--dourado-claro); } .vs-card.risk .vs-val { color: #e07070; }
+  .vs-desc { font-size: 0.78rem; color: var(--texto-claro); margin-top: 8px; line-height: 1.5; }
+  .tab-wrap { overflow-x: auto; margin: 24px 0; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; background: rgba(10,20,16,0.5); }
+  .jtab { width: 100%; border-collapse: collapse; min-width: 480px; font-size: 0.82rem; }
+  .jtab th { text-align: left; color: var(--dourado); font-weight: 600; padding: 11px 14px; border-bottom: 1px solid rgba(201,168,76,0.25); font-size: 0.62rem; letter-spacing: 0.07em; text-transform: uppercase; }
+  .jtab td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); color: var(--texto-claro); }
+  .jtab tr:last-child td { border-bottom: none; }
+  .jtab td.hl { color: var(--dourado-claro); font-weight: 600; }
+  .jtab td.neg { color: #e07070; font-weight: 600; } .jtab td.pos { color: #7ecbb0; font-weight: 600; }
+  .stat-hero.quatro { grid-template-columns: repeat(4,1fr); }
+  @media (max-width: 700px) { .stat-hero.quatro { grid-template-columns: repeat(2,1fr); } }
+  .classe-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 24px 0; }
+  @media (max-width: 600px) { .classe-grid { grid-template-columns: 1fr; } }
+  .classe-card { border-radius: 8px; padding: 20px 18px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-left: 3px solid var(--cl, var(--dourado)); }
+  .classe-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .classe-nome { font-family: "Cormorant Garamond", serif; font-size: 1.1rem; font-weight: 700; color: var(--creme); }
+  .classe-ret { font-family: "Cormorant Garamond", serif; font-size: 1.7rem; font-weight: 700; color: var(--cl, var(--dourado)); line-height: 1; }
+  .classe-txt { font-size: 0.8rem; color: var(--texto-claro); line-height: 1.6; }
+  .classe-txt strong { color: var(--creme); }
+
+  /* ===== DÓLAR / CRISES ===== */
+  .ev-wrap { background: linear-gradient(160deg, rgba(201,168,76,0.09) 0%, rgba(10,20,16,0.92) 55%); border: 1px solid rgba(201,168,76,0.3); border-radius: 14px; padding: 28px 18px 20px; margin: 40px 0; }
+  .ev-scroll { overflow-x: auto; }
+  .ev-head, .ev-row { display: grid; grid-template-columns: minmax(190px,2.3fr) repeat(4, minmax(78px,1fr)); gap: 6px; align-items: center; min-width: 640px; }
+  .ev-head { padding: 0 10px 10px; font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--texto-muted); text-align: center; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 8px; }
+  .ev-head div:first-child { text-align: left; } .ev-head .brl { color: #7db3ea; }
+  .ev-row { padding: 9px 10px; margin-bottom: 5px; border-radius: 8px; background: rgba(255,255,255,0.035); }
+  .ev-row .nome { display: flex; flex-direction: column; gap: 3px; }
+  .ev-row .nome b { font-size: 0.86rem; font-weight: 600; color: var(--creme); }
+  .ev-row .nome span.dt { font-size: 0.64rem; color: var(--texto-muted); }
+  .ev-tag { display: inline-block; font-size: 0.52rem; font-weight: 700; letter-spacing: 0.1em; padding: 2px 6px; border-radius: 3px; margin-right: 8px; vertical-align: 1px; }
+  .ev-tag.g { background: rgba(122,140,160,0.25); color: #b9c7d6; } .ev-tag.b { background: rgba(201,168,76,0.22); color: var(--dourado-claro); }
+  .ev-row .v { text-align: center; font-family: "Cormorant Garamond", serif; font-size: 1.08rem; font-weight: 700; }
+  .v.neg { color: #e07070; } .v.pos { color: #5fd0a6; } .v.zero { color: var(--texto-muted); }
+  .ev-row .v.brl { background: rgba(74,144,217,0.12); border-radius: 6px; padding: 5px 0; }
+  .ev-nota { font-size: 0.62rem; color: rgba(245,237,224,0.3); margin-top: 12px; line-height: 1.5; }
+  .dv-bloco { margin-bottom: 14px; }
+  .dv-nome { font-size: 0.74rem; color: var(--texto-claro); margin-bottom: 4px; }
+  .dv-nome small { color: var(--texto-muted); font-size: 0.62rem; margin-left: 6px; }
+  .dv-row { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+  .dv-lab { flex: 0 0 62px; font-size: 0.6rem; color: var(--texto-muted); text-align: right; }
+  .dv-track { position: relative; flex: 1; height: 14px; }
+  .dv-track::before { content: ""; position: absolute; left: var(--z); top: -2px; bottom: -2px; width: 1px; background: rgba(255,255,255,0.22); }
+  .dv-bar { position: absolute; top: 1px; bottom: 1px; border-radius: 3px; }
+  .dv-bar.ib { background: linear-gradient(90deg, #c94545, #e07070); }
+  .dv-bar.sp { background: linear-gradient(90deg, #c9a84c, #f3d98f); }
+  .dv-bar.spn { background: linear-gradient(90deg, #8d7a3c, #c9a84c); }
+  .dv-bar.pt { background: linear-gradient(90deg, #4a90d9, #6aa6e0); }
+  .dv-val { position: absolute; top: -1px; font-size: 0.64rem; font-weight: 700; color: var(--creme); white-space: nowrap; }
+  .dv-leg { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.66rem; color: var(--texto-claro); margin-bottom: 16px; }
+  .dv-leg span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+  .flow3 { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: stretch; margin: 26px 0; }
+  @media (max-width: 640px) { .flow3 { grid-template-columns: 1fr; } .flow3 .seta { transform: rotate(90deg); justify-self: center; } }
+  .flow-card { border-radius: 10px; padding: 20px 14px; text-align: center; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.09); }
+  .flow-card.fim { background: linear-gradient(135deg, rgba(201,168,76,0.16), rgba(47,82,64,0.4)); border-color: rgba(201,168,76,0.35); }
+  .flow-step { font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--texto-muted); margin-bottom: 8px; }
+  .flow-val { font-family: "Cormorant Garamond", serif; font-size: 1.55rem; font-weight: 700; color: var(--creme); line-height: 1.1; }
+  .flow-card.fim .flow-val { color: var(--dourado-claro); }
+  .flow-desc { font-size: 0.7rem; color: var(--texto-claro); margin-top: 8px; line-height: 1.45; }
+  .seta { align-self: center; font-size: 1.4rem; color: var(--dourado); }
+  .formula-box { background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.2); border-radius: 8px; padding: 20px 24px; margin: 22px 0; text-align: center; font-family: "Cormorant Garamond", serif; font-size: 1.1rem; color: var(--dourado-claro); font-weight: 600; }
+  .pill-link { color: var(--dourado-claro); text-decoration: underline; text-decoration-color: rgba(226,196,122,0.4); }
+
+  .tr-wrap { background: linear-gradient(160deg, rgba(201,168,76,0.09) 0%, rgba(10,20,16,0.93) 55%); border: 1px solid rgba(201,168,76,0.3); border-radius: 14px; padding: 28px 20px 18px; margin: 40px 0; }
+  .tr-svg { width: 100%; height: auto; display: block; }
+  .tr-leg { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; font-size: 0.7rem; color: var(--texto-claro); }
+  .tr-leg .ln { display: inline-block; width: 22px; height: 0; border-top: 3px solid #e2c47a; vertical-align: 3px; margin-right: 7px; }
+  .tr-leg .ln.d { border-top: 3px dashed #5fd0a6; }
+  .tr-leg .bx { display: inline-block; width: 14px; height: 10px; background: rgba(224,122,53,0.28); border: 1px solid rgba(224,122,53,0.5); margin-right: 7px; vertical-align: -1px; }
+  .tl { margin: 30px 0 10px; }
+  .tl-item { position: relative; padding-left: 36px; padding-bottom: 26px; border-left: 2px solid rgba(201,168,76,0.25); }
+  .tl-item:last-child { border-left-color: transparent; padding-bottom: 0; }
+  .tl-dot { position: absolute; left: -9px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--dourado); border: 3px solid var(--verde-escuro); }
+  .tl-item.red .tl-dot { background: #e07070; } .tl-item.grn .tl-dot { background: #5fd0a6; }
+  .tl-data { font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--texto-muted); margin-bottom: 3px; }
+  .tl-tit { font-family: "Cormorant Garamond", serif; font-size: 1.15rem; font-weight: 700; color: var(--dourado-claro); margin-bottom: 4px; }
+  .tl-txt { font-size: 0.84rem; color: var(--texto-claro); line-height: 1.6; }
+  .ciclo { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: 8px; align-items: stretch; margin: 26px 0 8px; }
+  @media (max-width: 760px) { .ciclo { grid-template-columns: 1fr; } .ciclo .seta { transform: rotate(90deg); justify-self: center; } }
+  .ciclo-no { border-radius: 10px; padding: 16px 10px; text-align: center; background: rgba(201,69,69,0.08); border: 1px solid rgba(201,69,69,0.25); font-size: 0.78rem; color: var(--texto-claro); line-height: 1.45; }
+  .ciclo-no b { display: block; font-family: "Cormorant Garamond", serif; font-size: 1rem; color: #e07070; margin-bottom: 4px; }
+  .ciclo-volta { text-align: center; font-size: 0.7rem; color: var(--texto-muted); margin-bottom: 20px; letter-spacing: 0.08em; }
+  .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 24px 0; }
+  @media (max-width: 600px) { .cmp-grid { grid-template-columns: 1fr; } }
+  .cmp-card { border-radius: 10px; padding: 22px 18px; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.09); }
+  .cmp-card h4 { font-family: "Cormorant Garamond", serif; font-size: 1.15rem; color: var(--creme); margin-bottom: 14px; }
+  .cmp-linha { display: flex; justify-content: space-between; gap: 10px; font-size: 0.8rem; color: var(--texto-claro); padding: 7px 0; border-bottom: 1px dashed rgba(255,255,255,0.1); }
+  .cmp-linha:last-child { border-bottom: none; } .cmp-linha b { color: var(--dourado-claro); font-weight: 600; }
+  .cmp-real { margin-top: 14px; padding: 12px; border-radius: 8px; text-align: center; background: rgba(201,168,76,0.1); }
+  .cmp-real .n { font-family: "Cormorant Garamond", serif; font-size: 1.9rem; font-weight: 700; color: var(--dourado-claro); line-height: 1; }
+  .cmp-real .t { font-size: 0.64rem; color: var(--texto-muted); margin-top: 4px; letter-spacing: 0.06em; }
+
+  .fc-wrap { background: linear-gradient(160deg, rgba(201,168,76,0.10) 0%, rgba(10,20,16,0.93) 55%); border: 1px solid rgba(201,168,76,0.3); border-radius: 14px; padding: 28px 22px 18px; margin: 40px 0; }
+  .fq-row { display: flex; align-items: center; gap: 12px; margin-bottom: 11px; }
+  .fq-nome { flex: 0 0 86px; font-size: 0.82rem; color: var(--creme); font-weight: 500; }
+  .fq-track { position: relative; flex: 1; height: 30px; background: rgba(255,255,255,0.05); border-radius: 5px; }
+  .fq-fill { height: 100%; border-radius: 5px; transition: width .6s ease; }
+  .fq-val { flex: 0 0 52px; font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 1.15rem; color: var(--dourado-claro); }
+  .fq-half { position: absolute; top: -4px; bottom: -4px; left: 50%; border-left: 1.5px dashed rgba(245,237,224,0.55); }
+  .fq-legend { font-size: 0.66rem; color: var(--texto-muted); margin: 6px 0 0 98px; }
+  .g1 { background: linear-gradient(90deg,#d9b561,#f0d98e); } .g2 { background: linear-gradient(90deg,#c9a84c,#e2c47a); } .g3 { background: linear-gradient(90deg,#b39242,#d3b365); } .g4 { background: linear-gradient(90deg,#9a7f3c,#bf9f55); } .g5 { background: linear-gradient(90deg,#7d6a3a,#a68b4d); }
+  .dots2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin: 18px 0 8px; }
+  @media (max-width: 560px) { .dots2 { grid-template-columns: 1fr; } }
+  .dotbox h4 { font-family: "Cormorant Garamond", serif; font-size: 1.05rem; color: var(--creme); margin-bottom: 4px; }
+  .dotbox .sub { font-size: 0.72rem; color: var(--texto-muted); margin-bottom: 10px; }
+  .dgrid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+  .dgrid i { aspect-ratio: 1; border-radius: 3px; background: #3dbf8a; opacity: .85; }
+  .dgrid i.r { background: #e07070; opacity: .95; }
+  .dotbox .tot { margin-top: 10px; font-size: 0.8rem; color: var(--texto-claro); }
+  .dotbox .tot b { color: var(--dourado-claro); }
+  .calc { background: rgba(10,20,16,0.7); border: 1px solid rgba(201,168,76,0.28); border-radius: 12px; padding: 22px 20px; margin: 26px 0; }
+  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0 18px; }
+  @media (max-width: 560px) { .calc-grid { grid-template-columns: 1fr; } }
+  .calc label { display: block; font-size: 0.74rem; color: var(--texto-muted); margin-bottom: 5px; }
+  .calc input { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(201,168,76,0.3); border-radius: 8px; color: var(--creme); font-size: 16px; padding: 11px 12px; font-family: inherit; }
+  .calc input:focus { outline: 2px solid var(--dourado); outline-offset: 1px; }
+  .calc .err { color: #e07070; font-size: 0.72rem; min-height: 1em; margin-top: 3px; }
+  .calc-sum { font-size: 0.8rem; color: var(--texto-claro); margin-top: 12px; line-height: 1.6; }
+  .habito { display: flex; gap: 14px; align-items: flex-start; padding: 16px 16px; margin-top: 10px; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; background: rgba(255,255,255,0.03); }
+  .habito .n { flex: 0 0 34px; height: 34px; border-radius: 50%; background: rgba(201,168,76,0.18); color: var(--dourado-claro); display: flex; align-items: center; justify-content: center; font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 1.15rem; }
+  .habito b { display: block; font-size: 0.92rem; color: var(--creme); margin-bottom: 3px; }
+  .habito span { font-size: 0.84rem; color: var(--texto-claro); line-height: 1.6; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0; }
+  @media (max-width: 560px) { .duo { grid-template-columns: 1fr; } }
+  .duo-card { border-radius: 10px; padding: 20px 18px; }
+  .duo-card.a { background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.1); }
+  .duo-card.b { background: linear-gradient(135deg, rgba(201,168,76,0.14), rgba(47,82,64,0.4)); border: 1px solid rgba(201,168,76,0.32); }
+  .duo-card .k { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--texto-muted); margin-bottom: 6px; }
+  .duo-card .t { font-family: "Cormorant Garamond", serif; font-size: 1.15rem; font-weight: 700; color: var(--creme); margin-bottom: 6px; }
+  .duo-card p { font-size: 0.82rem; margin: 0; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<a class="back-link" href="index.html">Voltar</a>
+
+<header class="hero">
+  <div class="hero-tag">Artigo · Finanças Comportamentais</div>
+  <h1>Quanto mais você acompanha seus investimentos, maior pode ser o risco de <em>ganhar menos</em></h1>
+  <p class="hero-sub">Acompanhar a carteira todos os dias parece uma atitude responsável. Uma pesquisa clássica de quatro economistas mostrou que, em certas circunstâncias, o excesso de acompanhamento leva a assumir menos risco do que o necessário e a ganhar menos.</p>
+  <div class="hero-date">Novembro de 2026</div>
+  <div class="hero-fonte">Fontes: Thaler, Tversky, Kahneman e Schwartz (1997), Quarterly Journal of Economics · Benartzi e Thaler (1995)</div>
+</header>
+
+<article>
+
+  <p class="lead">Vivemos em um mundo de acesso instantâneo a cotações, rentabilidades e notícias. Basta abrir o aplicativo da corretora para saber quanto o patrimônio valorizou ou desvalorizou no dia. À primeira vista, quanto mais informação, melhores deveriam ser as decisões, mas a pesquisa acadêmica mostra que essa relação nem sempre se confirma: <strong>o excesso de acompanhamento pode levar o investidor a assumir menos riscos do que deveria, a decidir sob influência emocional e a comprometer os resultados de longo prazo.</strong></p>
+
+  <div class="stat-hero quatro fade-in">
+    <div class="stat-card dourado"><div class="stat-card-val">1997</div><div class="stat-card-desc">ano da publicação do experimento no <i>Quarterly Journal of Economics</i></div></div>
+    <div class="stat-card neutro"><div class="stat-card-val">93% x 54%</div><div class="stat-card-desc">chance de ver a carteira no positivo olhando uma vez por ano x todo dia</div></div>
+    <div class="stat-card neutro"><div class="stat-card-val">≈ 2x</div><div class="stat-card-desc">o peso emocional de uma perda frente a um ganho do mesmo tamanho</div></div>
+    <div class="stat-card dourado"><div class="stat-card-val">2 Nobel</div><div class="stat-card-desc">entre os autores: Kahneman (2002) e Thaler (2017)</div></div>
+  </div>
+
+  <div class="fc-wrap fade-in">
+    <div class="jpm-eyebrow">Finanças comportamentais</div>
+    <div class="jpm-titulo">Investidores que olharam a carteira com mais frequência ganharam menos dinheiro</div>
+    <div class="jpm-sub">Chance de ver a carteira no positivo, conforme a frequência com que você olha</div>
+    <div class="fq-row"><div class="fq-nome">Ano</div><div class="fq-track"><div class="fq-fill g1" style="width:93%;"></div><div class="fq-half"></div></div><div class="fq-val">93%</div></div><div class="fq-row"><div class="fq-nome">Trimestre</div><div class="fq-track"><div class="fq-fill g2" style="width:77%;"></div><div class="fq-half"></div></div><div class="fq-val">77%</div></div><div class="fq-row"><div class="fq-nome">Mês</div><div class="fq-track"><div class="fq-fill g3" style="width:67%;"></div><div class="fq-half"></div></div><div class="fq-val">67%</div></div><div class="fq-row"><div class="fq-nome">Semana</div><div class="fq-track"><div class="fq-fill g4" style="width:58%;"></div><div class="fq-half"></div></div><div class="fq-val">58%</div></div><div class="fq-row"><div class="fq-nome">Dia</div><div class="fq-track"><div class="fq-fill g5" style="width:54%;"></div><div class="fq-half"></div></div><div class="fq-val">54%</div></div><div class="fq-legend">Linha tracejada em 50%: a mesma chance de uma moeda</div>
+    <div class="grafico-nota">Simulação teórica: retorno esperado de 15% ao ano, volatilidade de 10% ao ano, retornos normalmente distribuídos e escalonamento proporcional ao tempo. Não representa dados históricos nem probabilidades garantidas.</div>
+  </div>
+
+  <!-- 1 EXPERIMENTO -->
+  <div class="section-title fade-in"><span class="section-icon">🧪</span> O experimento que mudou nossa compreensão do investidor</div>
+
+  <p>Em 1997, Richard Thaler, Amos Tversky, Daniel Kahneman e Alan Schwartz publicaram, no <i>Quarterly Journal of Economics</i>, o estudo <i>The Effect of Myopia and Loss Aversion on Risk Taking: An Experimental Test</i>. O objetivo era medir como a frequência de avaliação dos investimentos influencia a disposição para assumir risco. Participantes (estudantes universitários) distribuíam dinheiro entre dois fundos fictícios: um de maior risco e maior retorno esperado, semelhante a ações, e um conservador, semelhante a títulos de renda fixa. Os grupos diferiam em um único ponto, a frequência com que recebiam o resultado dos investimentos.</p>
+
+  <div class="flow3 fade-in">
+    <div class="flow-card"><div class="flow-step">1 · Escolha</div><div class="flow-val">2 fundos</div><div class="flow-desc">um parecido com ações, outro parecido com títulos</div></div>
+    <div class="seta">→</div>
+    <div class="flow-card"><div class="flow-step">2 · Diferença</div><div class="flow-val">Feedback</div><div class="flow-desc">resultados mensais, anuais ou quinquenais, conforme o grupo</div></div>
+    <div class="seta">→</div>
+    <div class="flow-card fim"><div class="flow-step">3 · Resultado</div><div class="flow-val">Menos risco</div><div class="flow-desc">quem via o resultado com mais frequência investiu menos em ações e terminou com o menor ganho</div></div>
+  </div>
+
+  <div class="grafico-wrap fade-in">
+    <div class="grafico-titulo">Parcela mantida no fundo conservador na última rodada</div>
+    <div class="grafico-sub">Quanto maior a frequência de feedback, maior a fuga para a segurança</div>
+    <div class="fq-row"><div class="fq-nome" style="flex-basis:110px">Mensal</div><div class="fq-track"><div class="fq-fill g5" style="width:59.1%;"></div></div><div class="fq-val">59,1%</div></div>
+    <div class="fq-row"><div class="fq-nome" style="flex-basis:110px">Anual</div><div class="fq-track"><div class="fq-fill g1" style="width:30.4%;"></div></div><div class="fq-val">30,4%</div></div>
+    <div class="fq-row"><div class="fq-nome" style="flex-basis:110px">Quinquenal</div><div class="fq-track"><div class="fq-fill g2" style="width:33.8%;"></div></div><div class="fq-val">33,8%</div></div>
+    <div class="grafico-nota">Fonte: Thaler et al. (1997). O estudo também observou que, na condição mensal, 39% das rodadas tinham retorno negativo, contra 14% na condição anual, e que o grupo mensal terminou com os menores ganhos. Experimento de laboratório com 80 participantes, e os resultados não se transferem automaticamente ao mercado real.</div>
+  </div>
+
+  <p>A explicação ficou na maneira como os participantes reagiam psicologicamente às oscilações, e a qualidade dos investimentos disponíveis era a mesma para todos os grupos. Outro experimento, de Gneezy e Potters (1997), conduzido de forma independente, chegou à mesma conclusão geral.</p>
+
+  <!-- 2 AVERSÃO À PERDA -->
+  <div class="section-title fade-in"><span class="section-icon">⚖️</span> Por que sentimos mais as perdas do que os ganhos?</div>
+
+  <p>A chave é a <strong>aversão à perda</strong>, conceito que nasce dos trabalhos de Kahneman e Tversky: ganhos e perdas de valores equivalentes não têm o mesmo peso emocional. Abrir a carteira e descobrir que ganhou R$ 10 mil traz satisfação, enquanto descobrir que perdeu R$ 10 mil traz um desconforto maior. Nos modelos clássicos da teoria da perspectiva, uma perda pesa aproximadamente o dobro de um ganho equivalente, uma proporção que ilustra a assimetria, sem funcionar como regra universal.</p>
+
+  <div class="duo fade-in">
+    <div class="duo-card a"><div class="k">Situação A</div><div class="t">+ R$ 10 mil</div><p>Você abre a carteira e descobre um ganho de R$ 10 mil. Peso emocional de referência: <b style="color:#5fd0a6">1</b>.</p></div>
+    <div class="duo-card b"><div class="k">Situação B</div><div class="t">− R$ 10 mil</div><p>Você abre a carteira e descobre uma perda de R$ 10 mil. Peso emocional de referência: <b style="color:#e07070">cerca de 2</b>.</p></div>
+  </div>
+
+  <p>O problema aparece quando esse desconforto provoca decisões precipitadas, como vender durante uma queda ou abandonar uma estratégia planejada para vários anos.</p>
+
+  <!-- 3 MATEMÁTICA -->
+  <div class="section-title fade-in"><span class="section-icon">🧮</span> A matemática: quanto mais você olha, mais perdas encontra</div>
+
+  <p>Considere uma carteira hipotética com retorno esperado de 15% ao ano e volatilidade de 10% ao ano. Em um modelo estatístico simplificado, a probabilidade de encontrar um retorno positivo depende do intervalo de avaliação:</p>
+
+  <div class="tab-wrap fade-in"><table class="jtab">
+    <tr><th>Frequência de avaliação</th><th>Probabilidade de retorno positivo</th><th>Probabilidade de retorno negativo</th></tr>
+    <tr><td>Anualmente</td><td class="pos">93%</td><td class="neg">7%</td></tr>
+    <tr><td>Trimestralmente</td><td class="pos">77%</td><td class="neg">23%</td></tr>
+    <tr><td>Mensalmente</td><td class="pos">67%</td><td class="neg">33%</td></tr>
+    <tr><td>Semanalmente</td><td class="pos">58%</td><td class="neg">42%</td></tr>
+    <tr><td>Diariamente</td><td class="pos">54%</td><td class="neg">46%</td></tr>
+  </table></div>
+  <div class="grafico-nota" style="margin:-12px 0 20px;">Percentuais aproximados, com retornos normalmente distribuídos e escalonamento proporcional ao tempo (252 dias úteis por ano). Os mercados reais não seguem perfeitamente essa distribuição e eventos extremos ocorrem com mais frequência que o previsto por modelos simples.</div>
+
+  <div class="dots2"><div class="dotbox"><h4>Quem olha uma vez por ano</h4><div class="sub">A cada 100 consultas, em média</div><div class="dgrid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i></div><div class="tot"><b>93</b> no positivo · <b style="color:#e07070">7</b> no negativo</div></div>
+<div class="dotbox"><h4>Quem olha todo dia</h4><div class="sub">A cada 100 consultas, em média</div><div class="dgrid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i></div><div class="tot"><b>54</b> no positivo · <b style="color:#e07070">46</b> no negativo</div></div></div>
+
+  <p>Quem avalia a carteira uma vez por ano encontra um resultado positivo em cerca de 93% das vezes. Quem a confere todo dia vê o saldo no positivo em apenas 54% das consultas e, mesmo com expectativa de valorização no longo prazo, encontra pequenas perdas em quase metade das observações. A carteira continua a mesma, e muda apenas a janela de tempo usada para avaliá-la. É essa diferença de perspectiva que pode afetar o comportamento.</p>
+
+  <div class="calc fade-in" id="calc">
+    <div class="jpm-eyebrow">Teste você mesmo</div>
+    <div class="jpm-titulo" style="font-size:1.25rem">Calculadora da frequência de consulta</div>
+    <p style="font-size:.82rem;margin:6px 0 0">Altere o retorno esperado e a volatilidade e veja como a chance de encontrar o saldo no positivo muda conforme você olha com mais ou menos frequência.</p>
+    <div class="calc-grid">
+      <div><label for="c-mu">Retorno esperado (% ao ano)</label><input id="c-mu" inputmode="decimal" value="15" autocomplete="off"><div class="err" id="c-mu-e"></div></div>
+      <div><label for="c-sig">Volatilidade (% ao ano)</label><input id="c-sig" inputmode="decimal" value="10" autocomplete="off"><div class="err" id="c-sig-e"></div></div>
+    </div>
+    <div id="c-out"></div>
+    <div class="calc-sum" id="c-sum"></div>
+    <div class="grafico-nota">Modelo ilustrativo: probabilidade de retorno positivo = Φ(retorno × √t ÷ volatilidade), em que t é a fração do ano. Não é projeção de desempenho nem promessa de resultado.</div>
+  </div>
+
+  <!-- 4 MIOPIA -->
+  <div class="section-title fade-in"><span class="section-icon">🔁</span> A armadilha da miopia financeira</div>
+
+  <p>Os pesquisadores chamaram o fenômeno de <i>myopic loss aversion</i>, ou aversão míope à perda. Ele combina a aversão à perda (sentir mais as perdas do que os ganhos) com a avaliação frequente (olhar os resultados em intervalos muito curtos). Juntas, essas duas características criam uma percepção exagerada do risco: uma carteira planejada para cinco, dez ou quinze anos passa a ser julgada pelos últimos dias. O resultado costuma seguir um ciclo:</p>
+
+  <div class="tl fade-in">
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-data">Passo 1</div><div class="tl-tit">Acompanha a carteira com frequência</div></div>
+    <div class="tl-item dn"><div class="tl-dot"></div><div class="tl-data">Passo 2</div><div class="tl-tit">Observa oscilações negativas de curto prazo</div></div>
+    <div class="tl-item dn"><div class="tl-dot"></div><div class="tl-data">Passo 3</div><div class="tl-tit">Sente desconforto emocional</div></div>
+    <div class="tl-item dn"><div class="tl-dot"></div><div class="tl-data">Passo 4</div><div class="tl-tit">Passa a ver os investimentos como arriscados demais</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-data">Passo 5</div><div class="tl-tit">Reduz o risco ou faz mudanças precipitadas</div></div>
+    <div class="tl-item up"><div class="tl-dot"></div><div class="tl-data">Passo 6</div><div class="tl-tit">Pode ficar de fora das valorizações seguintes</div></div>
+  </div>
+
+  <p>No centro desse ciclo, o investidor decide pelo desconforto da volatilidade imediata, deixando em segundo plano o retorno esperado, os fundamentos e a adequação dos investimentos ao planejamento.</p>
+
+  <!-- 5 RISCO COMPORTAMENTAL -->
+  <div class="section-title fade-in"><span class="section-icon">🧠</span> O maior risco nem sempre é a oscilação do mercado</div>
+
+  <p>Quando pensamos nos riscos de uma carteira, lembramos de volatilidade, crises, inflação, câmbio e juros. Existe outro, que recebe menos atenção: o <strong>risco comportamental</strong>, a possibilidade de o próprio investidor comprometer seus resultados com decisões inadequadas. Imagine alguém com uma carteira diversificada, com uma parcela em ações planejada para dez anos. Em uma correção, essa parcela cai 15%. Assustado, o investidor vende e migra para aplicações conservadoras. Meses depois, o mercado se recupera, e ele evitou novas oscilações negativas, mas também ficou de fora da recuperação.</p>
+
+  <div class="flow3 fade-in">
+    <div class="flow-card"><div class="flow-step">Antes</div><div class="flow-val">Plano de 10 anos</div><div class="flow-desc">parcela em ações, planejada para longo prazo</div></div>
+    <div class="seta">→</div>
+    <div class="flow-card"><div class="flow-step">Correção</div><div class="flow-val">−15%</div><div class="flow-desc">queda temporária, venda por desconforto</div></div>
+    <div class="seta">→</div>
+    <div class="flow-card fim"><div class="flow-step">Depois</div><div class="flow-val">Recuperação</div><div class="flow-desc">o mercado se recupera e o investidor já saiu</div></div>
+  </div>
+
+  <div class="warn-box fade-in"><p>Nem toda queda será temporária e nem todo investimento recupera seu valor. Existem perdas permanentes, deterioração de fundamentos e casos em que vender é a decisão correta. O que importa é separar uma mudança real na qualidade do investimento de uma reação emocional à oscilação de preços.</p></div>
+
+  <!-- 6 INFORMAÇÃO -->
+  <div class="section-title fade-in"><span class="section-icon">📡</span> Mais informação não significa melhor decisão</div>
+
+  <p>O resultado de 1997 parece contraditório: o grupo com mais informação terminou com menos ganhos. Existe, porém, uma diferença entre informação e análise relevante.</p>
+
+  <div class="duo fade-in">
+    <div class="duo-card a"><div class="k">Informação</div><div class="t">“A ação caiu 1,5% hoje”</div><p>Um dado isolado, que sozinho não diz se algo mudou de fato no investimento.</p></div>
+    <div class="duo-card b"><div class="k">Análise</div><div class="t">“Isso altera o valor da empresa?”</div><p>Avaliar se a queda muda o valor econômico, a geração de caixa ou a perspectiva de longo prazo.</p></div>
+  </div>
+
+  <p>Informações isoladas produzem ruído quando não são interpretadas dentro de um planejamento. O investidor pode seguir bem informado, e o ponto é separar o <strong>acompanhamento técnico da carteira</strong> da necessidade emocional de conferir o saldo o tempo todo. Com acompanhamento profissional, o monitoramento de riscos, liquidez, concentração, cenário e fundamentos fica com a assessoria, e o investidor não precisa transformar cada oscilação diária em uma nova decisão.</p>
+
+  <!-- 7 HORIZONTE -->
+  <div class="section-title fade-in"><span class="section-icon">🧭</span> O horizonte de investimento orienta a frequência de avaliação</div>
+
+  <p>Cada investimento tem uma finalidade. Recursos para despesas próximas exigem liquidez, previsibilidade e controle rigoroso de risco, e investimentos para aposentadoria, sucessão ou construção de riqueza por décadas permitem outra perspectiva. O erro está em usar a mesma régua de tempo para todos: uma ação comprada com horizonte de dez anos não deveria ser julgada pelo resultado da última semana, e recursos para uma obrigação do mês seguinte não deveriam ficar expostos a risco incompatível. Uma carteira eficiente apoia-se em três fatores:</p>
+
+  <div class="impl-grid fade-in">
+    <div class="impl-card"><div class="impl-num">1</div><div class="impl-tit">Objetivos bem definidos</div><div class="impl-txt">Cada parcela do patrimônio com uma finalidade: preservar capital, gerar renda, dar liquidez ou buscar crescimento.</div></div>
+    <div class="impl-card"><div class="impl-num">2</div><div class="impl-tit">Alocação adequada ao perfil</div><div class="impl-txt">O percentual em ativos de maior risco compatível com a capacidade financeira e emocional de suportar oscilações.</div></div>
+    <div class="impl-card"><div class="impl-num">3</div><div class="impl-tit">Disciplina de execução</div><div class="impl-txt">Uma estratégia acompanhada e revisada quando necessário, e que não é abandonada a cada movimento desfavorável.</div></div>
+  </div>
+
+  <!-- 8 HÁBITOS -->
+  <div class="section-title fade-in"><span class="section-icon">✅</span> Cinco hábitos para decidir melhor</div>
+
+  <div class="fade-in">
+    <div class="habito"><div class="n">1</div><div><b>Defina uma periodicidade para avaliar seus resultados</b><span>Para objetivos de longo prazo, avaliações mensais ou trimestrais costumam dar uma perspectiva mais adequada que a observação diária. A frequência ideal depende da carteira.</span></div></div>
+    <div class="habito"><div class="n">2</div><div><b>Diferencie volatilidade de deterioração dos fundamentos</b><span>Uma queda de preço não significa que o investimento perdeu a atratividade. Entenda o motivo da oscilação antes de decidir.</span></div></div>
+    <div class="habito"><div class="n">3</div><div><b>Evite decisões impulsivas</b><span>Antes de vender por causa de uma queda, pergunte: o que realmente mudou desde a decisão original?</span></div></div>
+    <div class="habito"><div class="n">4</div><div><b>Acompanhe o patrimônio de forma consolidada</b><span>Observar um ativo isolado distorce a percepção. Analise o conjunto dos investimentos, seus riscos e seus objetivos.</span></div></div>
+    <div class="habito"><div class="n">5</div><div><b>Estabeleça uma estratégia e respeite seu horizonte</b><span>O planejamento funciona melhor quando as decisões seguem critérios definidos antes, em vez de reagir ao comportamento recente dos preços.</span></div></div>
+  </div>
+
+  <!-- 9 ASSESSORIA -->
+  <div class="section-title fade-in"><span class="section-icon">🤝</span> O papel da assessoria: transformar informação em decisão</div>
+
+  <p>As plataformas digitais deram ao investidor um acesso a informações que antes era restrito a profissionais, um avanço importante. A disponibilidade de informação, porém, não elimina a necessidade de interpretação, planejamento e disciplina, e em um ambiente de excesso de notícias, cotações e opiniões, uma estratégia patrimonial estruturada ganha ainda mais relevância. A assessoria contribui para essa organização: ajuda a compreender os riscos assumidos, identificar oportunidades, avaliar mudanças de cenário e manter as decisões alinhadas aos objetivos. Isso exige revisões periódicas e, quando necessário, ajustes, e também a clareza de reconhecer quando a melhor decisão é manter uma estratégia que continua adequada.</p>
+
+  <div class="insight-box fade-in"><p>A frequência com que observamos nossos investimentos influencia a maneira como percebemos os riscos e as decisões que tomamos. Quanto menor o intervalo de avaliação, maior a exposição emocional às oscilações de curto prazo.</p></div>
+
+  <div class="conclusao fade-in">O experimento de 1997 segue atual quase três décadas depois. Olhar menos para a carteira, por si só, não aumenta a rentabilidade nem garante resultado positivo, e o benefício potencial está em reduzir decisões impulsivas e permitir que investimentos adequados sejam avaliados dentro de seus horizontes. Construir uma boa carteira é metade do trabalho, e a outra metade está na disciplina de dar tempo a uma boa estratégia. <strong>No mercado financeiro, o tempo pode ser um aliado do investidor, e para aproveitá-lo é preciso aceitar que nem toda oscilação exige uma reação.</strong></div>
+
+  <div class="method-box fade-in">
+    <div class="method-titulo">Nota metodológica e referências</div>
+    <p>A tabela e a calculadora usam um modelo simplificado (retornos normais, escalonamento proporcional ao tempo, 252 dias úteis por ano) e foram conferidas por cálculo: Φ(retorno × √t ÷ volatilidade) reproduz os valores de 93%, 77%, 67%, 58% e 54%. Os números do experimento de 1997 (59,1%, 30,4% e 33,8% no fundo conservador; 39% e 14% de rodadas negativas) vêm do artigo original. Material informativo e educacional. As simulações são hipotéticas, não constituem projeção de desempenho nem garantia de rentabilidade, e a adequação de cada estratégia depende do perfil, dos objetivos e das necessidades de cada investidor.</p>
+    <ul class="ref-list">
+      <li>THALER, R. H.; TVERSKY, A.; KAHNEMAN, D.; SCHWARTZ, A. (1997). The Effect of Myopia and Loss Aversion on Risk Taking: An Experimental Test. <i>The Quarterly Journal of Economics</i>, 112(2), 647–661. DOI: 10.1162/003355397555226</li>
+      <li>BENARTZI, S.; THALER, R. H. (1995). Myopic Loss Aversion and the Equity Premium Puzzle. <i>The Quarterly Journal of Economics</i>, 110(1), 73–92.</li>
+    </ul>
+  </div>
+
+</article>
+
+<footer>
+  <div class="footer-name">Fábio Vogelaar Carlucci</div>
+  <div class="footer-contact">+55 (16) 98148-8260<br><a href="mailto:fabio.carlucci@ficus.capital">fabio.carlucci@ficus.capital</a></div>
+</footer>
+<div style="position:relative;z-index:1;padding:0 8% 28px;text-align:center;font-size:0.65rem;color:rgba(245,237,224,0.2);letter-spacing:0.08em;">
+  Fontes: Thaler, Tversky, Kahneman e Schwartz (1997) · Benartzi e Thaler (1995)<br>
+  Conteúdo informativo e educacional. Rentabilidade passada não representa garantia de resultados futuros.
+</div>
+
+<script>
+const faders = document.querySelectorAll(".fade-in");
+const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting){ x.target.classList.add("visible"); obs.unobserve(x.target); } }), { threshold: 0.1 });
+faders.forEach(f => obs.observe(f));
+
+/* calculadora da frequência de consulta */
+(function(){
+  function erf(x){var s=x<0?-1:1;x=Math.abs(x);var t=1/(1+0.3275911*x);var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y}
+  function cdf(z){return 0.5*(1+erf(z/Math.SQRT2))}
+  function pPos(mu,sig,t){return cdf(mu*Math.sqrt(t)/sig)}
+  var F=[["Ano",1],["Trimestre",1/4],["Mês",1/12],["Semana",1/52],["Dia",1/252]], C=["g1","g2","g3","g4","g5"];
+  window.__FC__={pPos:pPos,cdf:cdf};
+  var mu=document.getElementById("c-mu"), sg=document.getElementById("c-sig"); if(!mu||!sg) return;
+  function num(v){v=String(v).trim().replace(",",".");var n=Number(v);return (v!==""&&isFinite(n))?n:NaN}
+  function render(){
+    var m=num(mu.value), s=num(sg.value), em=document.getElementById("c-mu-e"), es=document.getElementById("c-sig-e"), out=document.getElementById("c-out"), sum=document.getElementById("c-sum");
+    em.textContent=isNaN(m)?"Informe um número.":(m<-50||m>100?"Use um valor entre −50 e 100.":"");
+    es.textContent=isNaN(s)?"Informe um número.":(s<=0||s>100?"Use um valor maior que 0 e até 100.":"");
+    if(em.textContent||es.textContent){out.innerHTML="";sum.textContent="";return}
+    var h="", p=F.map(function(f){return Math.round(pPos(m/100,s/100,f[1])*100)});
+    F.forEach(function(f,i){h+='<div class="fq-row"><div class="fq-nome">'+f[0]+'</div><div class="fq-track"><div class="fq-fill '+C[i]+'" style="width:'+p[i]+'%"></div><div class="fq-half"></div></div><div class="fq-val">'+p[i]+'%</div></div>'});
+    out.innerHTML=h;
+    sum.innerHTML="Com retorno esperado de <b>"+String(m).replace(".",",")+"%</b> e volatilidade de <b>"+String(s).replace(".",",")+"%</b>, olhar a carteira todo dia mostra o saldo no positivo em cerca de <b>"+p[4]+"%</b> das consultas (e no negativo em "+(100-p[4])+"%), contra <b>"+p[0]+"%</b> no positivo para quem olha uma vez por ano.";
+  }
+  mu.addEventListener("input",render); sg.addEventListener("input",render); render();
+})();
+</script>
+</body>
+</html>
