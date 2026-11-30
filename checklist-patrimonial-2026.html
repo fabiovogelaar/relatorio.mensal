@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checklist Patrimonial 2026 — O que revisar antes de 31 de dezembro? | Fábio Carlucci</title>
+<meta name="description" content="Ferramenta interativa para identificar oportunidades de planejamento tributário, previdenciário, sucessório e financeiro antes do encerramento de 2026.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Checklist Patrimonial 2026 — O que revisar antes de 31 de dezembro?">
+<meta property="og:description" content="Ferramenta interativa com simuladores e diagnóstico personalizado para o encerramento de 2026.">
+<meta property="og:locale" content="pt_BR">
+<style>
+/* ===================== CHECKLIST PATRIMONIAL 2026 — estilos encapsulados em #cp-app ===================== */
+#cp-app{
+  --cp-navy:#14283F; --cp-navy2:#1d3a58; --cp-white:#fff; --cp-bg:#F5F7FA; --cp-gold:#B89960; --cp-gold-soft:#f3ecdf;
+  --cp-green:#27866D; --cp-green-soft:#e3f2ed; --cp-amber:#D49B35; --cp-amber-soft:#fbf1dc; --cp-red:#b4413a;
+  --cp-text:#1d2b3a; --cp-muted:#5d6b7a; --cp-line:#e1e6ec; --cp-radius:16px;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--cp-text); background:var(--cp-bg); line-height:1.55; -webkit-text-size-adjust:100%;
+  min-height:100vh; position:relative; overflow-x:hidden;
+}
+#cp-app *,#cp-app *::before,#cp-app *::after{box-sizing:border-box}
+#cp-app h1,#cp-app h2,#cp-app h3,#cp-app h4,#cp-app p{margin:0}
+#cp-app button{font:inherit;cursor:pointer}
+#cp-app a{color:var(--cp-navy2)}
+body{margin:0;background:#F5F7FA}
+
+/* topo */
+#cp-app .cp-top{background:var(--cp-navy);color:#fff;position:sticky;top:0;z-index:40;box-shadow:0 2px 14px rgba(10,20,35,.25)}
+#cp-app .cp-top-in{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+#cp-app .cp-logo{height:34px;max-width:140px;object-fit:contain;display:none}
+#cp-app .cp-logo.on{display:block}
+#cp-app .cp-brand{font-weight:700;letter-spacing:.01em;font-size:.95rem;line-height:1.2}
+#cp-app .cp-brand small{display:block;font-weight:400;color:#c9d3df;font-size:.7rem;letter-spacing:.04em}
+#cp-app .cp-top-prog{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:.74rem;color:#c9d3df}
+#cp-app .cp-mini-bar{width:96px;height:6px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+#cp-app .cp-mini-bar i{display:block;height:100%;background:var(--cp-gold);width:0;transition:width .6s ease}
+
+/* layout */
+#cp-app .cp-shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:26px;padding:22px 18px 110px}
+#cp-app .cp-side{position:sticky;top:76px;align-self:start;display:flex;flex-direction:column;gap:4px}
+#cp-app .cp-nav-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-radius:10px;padding:9px 12px;color:var(--cp-muted);font-size:.84rem;transition:background .2s,color .2s}
+#cp-app .cp-nav-btn:hover{background:#e9eef4;color:var(--cp-navy)}
+#cp-app .cp-nav-btn.on{background:var(--cp-navy);color:#fff}
+#cp-app .cp-nav-btn .dot{margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--cp-line)}
+#cp-app .cp-nav-btn .dot.done{background:var(--cp-green)}
+#cp-app .cp-nav-btn.on .dot{box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+#cp-app .cp-nav-sep{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:#8d99a8;padding:14px 12px 4px}
+#cp-app .cp-main{min-width:0}
+#cp-app .cp-view{display:none;animation:cpfade .35s ease}
+#cp-app .cp-view.on{display:block}
+@keyframes cpfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* cartões */
+#cp-app .cp-card{background:#fff;border:1px solid var(--cp-line);border-radius:var(--cp-radius);padding:22px;box-shadow:0 1px 2px rgba(20,40,63,.04)}
+#cp-app .cp-card + .cp-card{margin-top:16px}
+#cp-app .cp-eyebrow{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cp-gold);font-weight:700}
+#cp-app .cp-h1{font-size:clamp(1.55rem,4.2vw,2.35rem);line-height:1.15;color:var(--cp-navy);letter-spacing:-.01em;margin-top:6px}
+#cp-app .cp-h2{font-size:1.25rem;color:var(--cp-navy);margin-bottom:6px}
+#cp-app .cp-lead{color:var(--cp-muted);font-size:.95rem;margin-top:12px;max-width:62ch}
+#cp-app .cp-hero{background:linear-gradient(135deg,var(--cp-navy) 0%,#1d3a58 100%);color:#fff;border:0;padding:32px 28px;position:relative;overflow:hidden}
+#cp-app .cp-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(184,153,96,.35)}
+#cp-app .cp-hero .cp-h1{color:#fff}
+#cp-app .cp-hero .cp-lead{color:#d3dce7}
+#cp-app .cp-hero p+p{margin-top:10px}
+
+/* botões */
+#cp-app .cp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:1px solid transparent;padding:12px 20px;font-weight:600;font-size:.92rem;transition:transform .15s,box-shadow .2s,background .2s;min-height:46px}
+#cp-app .cp-btn:active{transform:scale(.98)}
+#cp-app .cp-btn.gold{background:var(--cp-gold);color:#fff;box-shadow:0 6px 16px rgba(184,153,96,.35)}
+#cp-app .cp-btn.gold:hover{background:#a8894f}
+#cp-app .cp-btn.navy{background:var(--cp-navy);color:#fff}
+#cp-app .cp-btn.navy:hover{background:var(--cp-navy2)}
+#cp-app .cp-btn.ghost{background:#fff;color:var(--cp-navy);border-color:var(--cp-line)}
+#cp-app .cp-btn.ghost:hover{border-color:var(--cp-navy)}
+#cp-app .cp-btn.danger{background:#fff;color:var(--cp-red);border-color:#e6c4c1}
+#cp-app .cp-btn.sm{padding:8px 14px;min-height:38px;font-size:.82rem}
+#cp-app .cp-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+
+/* indicadores */
+#cp-app .cp-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+#cp-app .cp-kpi{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:14px;text-align:center}
+#cp-app .cp-kpi b{display:block;font-size:1.7rem;color:#fff;line-height:1.1}
+#cp-app .cp-kpi span{font-size:.72rem;color:#cdd7e3}
+#cp-app .cp-count{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+#cp-app .cp-count .num{font-size:3rem;font-weight:800;color:var(--cp-navy);line-height:1;letter-spacing:-.02em}
+#cp-app .cp-count .lab{font-size:.88rem;color:var(--cp-muted)}
+#cp-app .cp-notice{background:var(--cp-amber-soft);border:1px solid #f0dcae;border-radius:12px;padding:12px 14px;font-size:.84rem;color:#6a4f14}
+#cp-app .cp-notice.info{background:#eaf1f8;border-color:#cfdceb;color:#27415f}
+#cp-app .cp-notice.ok{background:var(--cp-green-soft);border-color:#c3e0d6;color:#1c5a49}
+#cp-app .cp-note{font-size:.78rem;color:var(--cp-muted);margin-top:10px}
+
+/* perfil */
+#cp-app .cp-q{margin-top:22px}
+#cp-app .cp-q h3{font-size:1rem;color:var(--cp-navy);margin-bottom:4px}
+#cp-app .cp-q p{font-size:.8rem;color:var(--cp-muted);margin-bottom:10px}
+#cp-app .cp-chips{display:flex;flex-wrap:wrap;gap:8px}
+#cp-app .cp-chip{border:1px solid var(--cp-line);background:#fff;color:var(--cp-text);border-radius:99px;padding:9px 15px;font-size:.84rem;transition:all .18s;min-height:40px}
+#cp-app .cp-chip:hover{border-color:var(--cp-navy)}
+#cp-app .cp-chip[aria-pressed="true"]{background:var(--cp-navy);border-color:var(--cp-navy);color:#fff}
+#cp-app .cp-chip.skip[aria-pressed="true"]{background:var(--cp-muted);border-color:var(--cp-muted)}
+
+/* painel */
+#cp-app .cp-dash{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+#cp-app .cp-ring{width:132px;height:132px;position:relative}
+#cp-app .cp-ring svg{transform:rotate(-90deg)}
+#cp-app .cp-ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#cp-app .cp-ring .c b{font-size:1.7rem;color:var(--cp-navy);line-height:1}
+#cp-app .cp-ring .c span{font-size:.64rem;color:var(--cp-muted);text-transform:uppercase;letter-spacing:.1em}
+#cp-app .cp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#cp-app .cp-stat{border-radius:12px;padding:12px;text-align:center;background:var(--cp-bg)}
+#cp-app .cp-stat b{display:block;font-size:1.35rem;color:var(--cp-navy)}
+#cp-app .cp-stat span{font-size:.7rem;color:var(--cp-muted)}
+#cp-app .cp-stat.g b{color:var(--cp-green)} #cp-app .cp-stat.a b{color:var(--cp-amber)}
+
+/* módulos */
+#cp-app .cp-mod{background:#fff;border:1px solid var(--cp-line);border-radius:var(--cp-radius);margin-top:14px;overflow:hidden;transition:box-shadow .2s}
+#cp-app .cp-mod.open{box-shadow:0 8px 28px rgba(20,40,63,.09);border-color:#cdd6e0}
+#cp-app .cp-mod-h{display:flex;align-items:center;gap:14px;width:100%;background:transparent;border:0;text-align:left;padding:16px 18px}
+#cp-app .cp-mod-ic{flex:0 0 42px;height:42px;border-radius:12px;background:var(--cp-gold-soft);display:flex;align-items:center;justify-content:center;font-size:1.25rem}
+#cp-app .cp-mod-t{flex:1;min-width:0}
+#cp-app .cp-mod-t b{display:block;color:var(--cp-navy);font-size:.95rem;line-height:1.3}
+#cp-app .cp-mod-t small{color:var(--cp-muted);font-size:.74rem}
+#cp-app .cp-mod-bar{height:5px;border-radius:99px;background:var(--cp-line);overflow:hidden;margin-top:7px}
+#cp-app .cp-mod-bar i{display:block;height:100%;background:var(--cp-green);width:0;transition:width .5s ease}
+#cp-app .cp-badge{display:inline-block;border-radius:99px;font-size:.64rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;white-space:nowrap}
+#cp-app .cp-badge.alta{background:#fbe4e1;color:#9c2f28}
+#cp-app .cp-badge.media{background:var(--cp-amber-soft);color:#8a6310}
+#cp-app .cp-badge.cont{background:#e6edf5;color:#3b5573}
+#cp-app .cp-badge.ok{background:var(--cp-green-soft);color:#1c6a55}
+#cp-app .cp-chev{transition:transform .25s;color:var(--cp-muted)}
+#cp-app .cp-mod.open .cp-chev{transform:rotate(180deg)}
+#cp-app .cp-mod-b{display:none;padding:2px 18px 20px;border-top:1px solid var(--cp-line)}
+#cp-app .cp-mod.open .cp-mod-b{display:block}
+#cp-app .cp-mod-b h4{font-size:.92rem;color:var(--cp-navy);margin:18px 0 8px}
+#cp-app .cp-mod-b p{font-size:.88rem;color:#37475a;margin-top:8px}
+#cp-app .cp-why{background:var(--cp-bg);border-radius:12px;padding:12px 14px;font-size:.82rem;color:#37475a;margin-top:12px}
+
+/* tarefas */
+#cp-app .cp-task{border:1px solid var(--cp-line);border-radius:12px;padding:12px 14px;margin-top:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;transition:background .2s,border-color .2s}
+#cp-app .cp-task.c{background:var(--cp-green-soft);border-color:#bddcd0}
+#cp-app .cp-task.n{background:#f0f2f5;opacity:.82}
+#cp-app .cp-task .tx{flex:1 1 260px;font-size:.88rem;color:var(--cp-text)}
+#cp-app .cp-seg{display:inline-flex;border:1px solid var(--cp-line);border-radius:10px;overflow:hidden;background:#fff}
+#cp-app .cp-seg button{border:0;background:#fff;padding:8px 11px;font-size:.74rem;color:var(--cp-muted);min-height:36px;border-right:1px solid var(--cp-line)}
+#cp-app .cp-seg button:last-child{border-right:0}
+#cp-app .cp-seg button[aria-pressed="true"].p{background:var(--cp-amber-soft);color:#8a6310;font-weight:700}
+#cp-app .cp-seg button[aria-pressed="true"].c{background:var(--cp-green);color:#fff;font-weight:700}
+#cp-app .cp-seg button[aria-pressed="true"].n{background:#dfe4ea;color:#44505e;font-weight:700}
+
+/* info */
+#cp-app .cp-i{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--cp-gold);background:#fff;color:var(--cp-gold);font-size:.68rem;font-weight:700;margin-left:4px;padding:0;vertical-align:1px}
+#cp-app .cp-pop{background:var(--cp-navy);color:#eef2f7;border-radius:10px;padding:10px 12px;font-size:.78rem;margin:8px 0;line-height:1.45}
+#cp-app details{border:1px solid var(--cp-line);border-radius:12px;margin-top:8px;background:#fff}
+#cp-app summary{cursor:pointer;padding:11px 14px;font-size:.86rem;color:var(--cp-navy);font-weight:600;list-style:none;min-height:44px;display:flex;align-items:center}
+#cp-app summary::-webkit-details-marker{display:none}
+#cp-app summary::after{content:"+";margin-left:auto;color:var(--cp-gold);font-size:1.1rem}
+#cp-app details[open] summary::after{content:"–"}
+#cp-app details .in{padding:0 14px 14px;font-size:.84rem;color:#37475a}
+#cp-app details ul{margin:6px 0 0 18px;padding:0}
+#cp-app .cp-src a{display:block;font-size:.8rem;margin-top:4px;word-break:break-word}
+
+/* simuladores */
+#cp-app .cp-sim{background:linear-gradient(180deg,#fbfaf6,#f7f4ec);border:1px solid #eadfc8;border-radius:14px;padding:16px;margin-top:16px}
+#cp-app .cp-sim h4{margin:0 0 4px;color:var(--cp-navy)}
+#cp-app .cp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+#cp-app .cp-f label{display:block;font-size:.76rem;color:var(--cp-muted);margin-bottom:4px}
+#cp-app .cp-f input,#cp-app .cp-f select{width:100%;border:1px solid #cfd7e0;border-radius:10px;padding:11px 12px;font-size:16px;background:#fff;color:var(--cp-text);min-height:44px}
+#cp-app .cp-f input:focus,#cp-app .cp-f select:focus,#cp-app button:focus-visible,#cp-app summary:focus-visible{outline:2px solid var(--cp-gold);outline-offset:2px}
+#cp-app .cp-f .err{color:var(--cp-red);font-size:.72rem;margin-top:3px;min-height:1em}
+#cp-app .cp-res{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#cp-app .cp-r{background:#fff;border:1px solid #eadfc8;border-radius:12px;padding:12px}
+#cp-app .cp-r span{display:block;font-size:.7rem;color:var(--cp-muted)}
+#cp-app .cp-r b{font-size:1.15rem;color:var(--cp-navy)}
+#cp-app .cp-r.hl{background:var(--cp-navy);border-color:var(--cp-navy)}
+#cp-app .cp-r.hl span{color:#c3cfdc} #cp-app .cp-r.hl b{color:#fff}
+#cp-app .cp-prem{font-size:.74rem;color:var(--cp-muted);margin-top:10px;border-top:1px dashed #d9ccb0;padding-top:8px}
+#cp-app .cp-bar2{height:12px;border-radius:99px;background:#e8e0cf;overflow:hidden;margin-top:6px}
+#cp-app .cp-bar2 i{display:block;height:100%;background:var(--cp-gold);transition:width .5s}
+#cp-app .cp-dv-row{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:8px;align-items:end;margin-top:10px}
+#cp-app .cp-yn{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid #eadfc8;background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:.84rem;flex-wrap:wrap}
+#cp-app .cp-list{margin:8px 0 0 18px;padding:0;font-size:.85rem;color:#37475a}
+#cp-app .cp-list li{margin-top:5px}
+#cp-app .cp-donut{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:12px}
+#cp-app .cp-leg{font-size:.78rem;color:#37475a}
+#cp-app .cp-leg div{display:flex;align-items:center;gap:7px;margin-top:4px}
+#cp-app .cp-leg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+/* diagnóstico */
+#cp-app .cp-pr{border-left:4px solid var(--cp-line);background:#fff;border-radius:12px;padding:13px 15px;margin-top:10px;border-top:1px solid var(--cp-line);border-right:1px solid var(--cp-line);border-bottom:1px solid var(--cp-line)}
+#cp-app .cp-pr.alta{border-left-color:#c85a52} #cp-app .cp-pr.media{border-left-color:var(--cp-amber)} #cp-app .cp-pr.cont{border-left-color:#6b86a6}
+#cp-app .cp-pr b{font-size:.9rem;color:var(--cp-navy)}
+#cp-app .cp-pr p{font-size:.84rem;color:#37475a;margin-top:4px}
+#cp-app .cp-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#cp-app .cp-foot{margin-top:26px;padding:16px;font-size:.74rem;color:var(--cp-muted);border-top:1px solid var(--cp-line)}
+#cp-app .cp-assessor{background:linear-gradient(135deg,var(--cp-navy),var(--cp-navy2));color:#fff;border:0}
+#cp-app .cp-assessor .cp-h2{color:#fff} #cp-app .cp-assessor p{color:#d3dce7;font-size:.92rem;margin-top:8px}
+#cp-app .cp-sign{margin-top:14px;font-size:.88rem;color:#fff} #cp-app .cp-sign small{display:block;color:#c3cfdc}
+
+/* mobile nav + toast + modal */
+#cp-app .cp-bottom{display:none}
+#cp-app .cp-toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);background:var(--cp-navy);color:#fff;padding:11px 18px;border-radius:12px;font-size:.84rem;opacity:0;pointer-events:none;transition:all .3s;z-index:90;max-width:88vw;text-align:center}
+#cp-app .cp-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#cp-app .cp-modal{position:fixed;inset:0;background:rgba(10,20,35,.55);display:none;align-items:center;justify-content:center;z-index:95;padding:18px}
+#cp-app .cp-modal.on{display:flex}
+#cp-app .cp-modal .box{background:#fff;border-radius:16px;padding:22px;max-width:400px;width:100%}
+#cp-app .cp-modal h3{color:var(--cp-navy);font-size:1.05rem} #cp-app .cp-modal p{font-size:.86rem;color:var(--cp-muted);margin-top:8px}
+
+@media (max-width:900px){
+  #cp-app .cp-shell{grid-template-columns:1fr;padding:16px 14px 120px;gap:0}
+  #cp-app .cp-side{display:none}
+  #cp-app .cp-bottom{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--cp-line);z-index:50;padding:6px 6px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;box-shadow:0 -4px 18px rgba(20,40,63,.08)}
+  #cp-app .cp-bottom button{flex:1;background:transparent;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.62rem;color:var(--cp-muted);padding:6px 2px;min-height:52px;border-radius:10px}
+  #cp-app .cp-bottom button span{font-size:1.2rem;line-height:1}
+  #cp-app .cp-bottom button.on{color:var(--cp-navy);font-weight:700;background:var(--cp-gold-soft)}
+  #cp-app .cp-top-prog .txt{display:none}
+}
+@media (max-width:620px){
+  #cp-app .cp-grid,#cp-app .cp-res,#cp-app .cp-cols{grid-template-columns:1fr}
+  #cp-app .cp-dash{grid-template-columns:1fr;justify-items:center}
+  #cp-app .cp-dv-row{grid-template-columns:1fr 1fr}
+  #cp-app .cp-hero{padding:24px 18px}
+  #cp-app .cp-card{padding:18px 16px}
+  #cp-app .cp-seg{width:100%} #cp-app .cp-seg button{flex:1}
+  #cp-app .cp-kpi b{font-size:1.35rem}
+}
+
+/* impressão */
+#cp-app .cp-print{display:none}
+@media print{
+  body{background:#fff}
+  #cp-app{background:#fff;min-height:0}
+  #cp-app .cp-top,#cp-app .cp-shell,#cp-app .cp-bottom,#cp-app .cp-toast,#cp-app .cp-modal{display:none!important}
+  #cp-app .cp-print{display:block;padding:0;color:#111;font-size:11pt}
+  #cp-app .cp-print h1{font-size:19pt;color:#14283F;margin-bottom:4px}
+  #cp-app .cp-print h2{font-size:12.5pt;color:#14283F;margin:16px 0 6px;border-bottom:1.5px solid #B89960;padding-bottom:3px}
+  #cp-app .cp-print p,#cp-app .cp-print li{font-size:10pt;line-height:1.45}
+  #cp-app .cp-print table{width:100%;border-collapse:collapse;font-size:9.5pt;margin-top:6px}
+  #cp-app .cp-print th,#cp-app .cp-print td{border:1px solid #cfd6de;padding:4px 6px;text-align:left;vertical-align:top}
+  #cp-app .cp-print th{background:#f0f3f7}
+  #cp-app .cp-print .tag{font-weight:700}
+  #cp-app .cp-print section{page-break-inside:avoid}
+  @page{margin:14mm}
+}
+</style>
+</head>
+<body>
+<div id="cp-app" data-cp-version="1.0">
+
+  <!-- ÁREA DA LOGOMARCA: defina CONFIG.LOGO_URL no script para exibir a logomarca da Manchester Investimentos -->
+  <header class="cp-top">
+    <div class="cp-top-in">
+      <img class="cp-logo" id="cp-logo" alt="Logomarca">
+      <div class="cp-brand">Checklist Patrimonial 2026<small>Fábio Carlucci · Assessor de Investimentos</small></div>
+      <div class="cp-top-prog"><span class="txt" id="cp-top-txt">Progresso</span><div class="cp-mini-bar"><i id="cp-top-bar"></i></div><b id="cp-top-pct">0%</b></div>
+    </div>
+  </header>
+
+  <div class="cp-shell">
+    <aside class="cp-side" id="cp-side" aria-label="Navegação"></aside>
+    <main class="cp-main">
+
+      <!-- ETAPA 1 -->
+      <section class="cp-view" id="v-home" aria-labelledby="h-home">
+        <div class="cp-card cp-hero">
+          <div class="cp-eyebrow">Checklist Patrimonial 2026 · O que revisar antes de 31 de dezembro?</div>
+          <h1 class="cp-h1" id="h-home">Seu patrimônio está preparado para o encerramento de 2026?</h1>
+          <p class="cp-lead">O encerramento do ano é uma oportunidade importante para revisar decisões financeiras, avaliar benefícios tributários, organizar investimentos e fortalecer o planejamento sucessório.</p>
+          <p class="cp-lead">Algumas decisões precisam ser tomadas ainda em 2026 para produzir efeitos neste ano-calendário. Outras merecem atenção agora para que 2027 comece com uma estratégia patrimonial mais organizada. Preparamos esta ferramenta para ajudar você a identificar os principais pontos de atenção.</p>
+          <div class="cp-kpis" id="cp-kpis"></div>
+          <div class="cp-row"><button class="cp-btn gold" id="cp-start">Iniciar minha revisão patrimonial</button><button class="cp-btn ghost" id="cp-go-check" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.35)">Ir direto ao checklist</button></div>
+        </div>
+        <div class="cp-card"><div class="cp-count"><div><div class="cp-eyebrow">Contagem regressiva</div><div class="num" id="cp-days">—</div></div><div class="lab" id="cp-days-lab">dias para 31 de dezembro de 2026</div></div><div id="cp-closed"></div></div>
+        <div class="cp-card"><h2 class="cp-h2">Como funciona</h2><p class="cp-lead" style="margin-top:4px">Responda a um questionário rápido (todas as perguntas são opcionais), percorra os módulos do checklist, use os simuladores quando fizer sentido e receba um diagnóstico personalizado, que pode ser salvo em PDF para conversar com seu assessor.</p>
+          <div class="cp-notice info" style="margin-top:14px" id="cp-priv">Suas informações são utilizadas apenas para gerar sua análise neste dispositivo. Nenhum dado financeiro é enviado automaticamente ao assessor.</div></div>
+      </section>
+
+      <!-- ETAPA 2 -->
+      <section class="cp-view" id="v-perfil" aria-labelledby="h-perfil">
+        <div class="cp-card">
+          <div class="cp-eyebrow">Etapa 2 · Perfil</div>
+          <h2 class="cp-h1" id="h-perfil" style="font-size:1.6rem">Conte um pouco sobre você</h2>
+          <p class="cp-lead">As respostas ajustam a ordem dos módulos e as prioridades do diagnóstico, e nenhum assunto é ocultado. Todas as perguntas são opcionais, e você pode escolher “Prefiro não informar”.</p>
+          <div id="cp-quiz"></div>
+          <div class="cp-row"><button class="cp-btn gold" id="cp-to-check">Continuar para o checklist</button><button class="cp-btn ghost" id="cp-skip-q">Pular perguntas</button></div>
+        </div>
+      </section>
+
+      <!-- ETAPA 3 -->
+      <section class="cp-view" id="v-check" aria-labelledby="h-check">
+        <div class="cp-card">
+          <div class="cp-eyebrow">Etapa 3 · Painel e checklist</div>
+          <h2 class="cp-h1" id="h-check" style="font-size:1.6rem">Seu progresso</h2>
+          <div class="cp-dash" style="margin-top:16px">
+            <div class="cp-ring" id="cp-ring"></div>
+            <div><div class="cp-stats" id="cp-stats"></div><p class="cp-note" style="margin-top:12px">O percentual considera apenas tarefas aplicáveis. Itens marcados como “Não se aplica” não contam como concluídos e saem do cálculo.</p></div>
+          </div>
+        </div>
+        <div id="cp-mods"></div>
+        <div class="cp-row"><button class="cp-btn navy" id="cp-to-diag">Ver meu diagnóstico</button></div>
+      </section>
+
+      <!-- DIAGNÓSTICO -->
+      <section class="cp-view" id="v-diag" aria-labelledby="h-diag">
+        <div class="cp-card">
+          <div class="cp-eyebrow">Etapa 4 · Diagnóstico</div>
+          <h2 class="cp-h1" id="h-diag" style="font-size:1.6rem">Seu diagnóstico patrimonial de encerramento de 2026</h2>
+          <div id="cp-diag"></div>
+          <div class="cp-row"><button class="cp-btn gold" id="cp-pdf">Baixar meu diagnóstico em PDF</button><button class="cp-btn ghost" id="cp-copy2">Copiar resumo para o assessor</button></div>
+          <p class="cp-note">No navegador, escolha “Salvar como PDF” na janela de impressão.</p>
+        </div>
+      </section>
+
+      <!-- CONTATO -->
+      <section class="cp-view" id="v-contato" aria-labelledby="h-contato">
+        <div class="cp-card cp-assessor">
+          <div class="cp-eyebrow">Etapa 5 · Próximo passo</div>
+          <h2 class="cp-h2" id="h-contato" style="font-size:1.5rem;margin-top:6px">Identificou algum ponto que merece atenção?</h2>
+          <p>Uma análise patrimonial individualizada pode ajudar a avaliar oportunidades, compreender os impactos tributários e definir as decisões mais adequadas aos seus objetivos.</p>
+          <p>Se desejar aprofundar algum dos temas apresentados, entre em contato com seu assessor.</p>
+          <div class="cp-sign"><b>Fábio Carlucci</b><small>Manchester Investimentos | XP Investimentos</small></div>
+          <div class="cp-row"><button class="cp-btn gold" id="cp-contact">Conversar com meu assessor</button><button class="cp-btn ghost" id="cp-copy" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.35)">Copiar resumo não sensível</button></div>
+          <p style="font-size:.78rem;color:#b9c6d6">O resumo compartilhado contém apenas a quantidade de itens e os módulos com pendências. Nenhum valor patrimonial é incluído, e nada é enviado sem a sua ação.</p>
+        </div>
+        <div class="cp-card"><h2 class="cp-h2">Privacidade e dados</h2><p class="cp-lead" style="margin-top:4px" id="cp-store-msg"></p><div class="cp-row" style="margin-top:12px"><button class="cp-btn danger" id="cp-clear">Apagar meus dados deste dispositivo</button></div></div>
+      </section>
+
+      <div class="cp-foot" id="cp-foot"></div>
+    </main>
+  </div>
+
+  <nav class="cp-bottom" id="cp-bottom" aria-label="Navegação principal"></nav>
+  <div class="cp-toast" id="cp-toast" role="status" aria-live="polite"></div>
+  <div class="cp-modal" id="cp-modal" role="dialog" aria-modal="true"><div class="box"><h3>Apagar todos os dados?</h3><p>Suas respostas, marcações e simulações salvas neste dispositivo serão removidas. Essa ação não pode ser desfeita.</p><div class="cp-row"><button class="cp-btn danger" id="cp-yes">Apagar</button><button class="cp-btn ghost" id="cp-no">Cancelar</button></div></div></div>
+  <div class="cp-print" id="cp-print" aria-hidden="true"></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============ CONFIGURAÇÃO EDITÁVEL ============ */
+var CONFIG = {
+  LOGO_URL: "",            // ex.: "logo-manchester.png" (deixe vazio para ocultar)
+  WHATSAPP: "",            // somente dígitos com DDI+DDD, ex.: "5516999999999" (deixe vazio se não usar)
+  EMAIL: "",               // alternativa ao WhatsApp, ex.: "assessor@exemplo.com.br"
+  DEADLINE: {y:2026,m:12,d:31},
+  REVISAO_NORMATIVA: "novembro de 2026",
+  STORAGE_KEY: "cp2026_v1"
+};
+
+/* ============ CÁLCULOS (funções puras) ============ */
+/*CALC-START*/
+function parseBRL(s){
+  if(s===null||s===undefined) return NaN;
+  s=String(s).trim(); if(!s) return NaN;
+  s=s.replace(/[R$\s]/g,"");
+  if(s.indexOf(",")>-1){ s=s.replace(/\./g,"").replace(",","."); }
+  else if((s.match(/\./g)||[]).length>1){ s=s.replace(/\./g,""); }
+  else if(/^\d{1,3}(\.\d{3})+$/.test(s)){ s=s.replace(/\./g,""); }
+  var n=Number(s); return isFinite(n)?n:NaN;
+}
+function calcPGBL(renda,aportes,aliq,adic){
+  if(!(renda>=0)||!(aportes>=0)) return null;
+  var limite=renda*0.12, espaco=Math.max(0,limite-aportes);
+  var ad=(adic>0)?adic:0, comp=Math.min(ad,espaco), a=(aliq>0)?aliq:0;
+  return {limite:limite,espaco:espaco,complementar:comp,excedeAdic:Math.max(0,ad-espaco),
+    excessoJa:Math.max(0,aportes-limite),economia:comp*a/100,economiaMax:espaco*a/100,
+    uso:limite>0?Math.min(100,aportes/limite*100):0};
+}
+function calcVGBL(aportes,novo){
+  if(!(aportes>=0)||!(novo>=0)) return null;
+  var LIM=600000, T=0.05, total=aportes+novo;
+  var exTot=Math.max(0,total-LIM), exJa=Math.max(0,aportes-LIM), exInc=exTot-exJa;
+  return {total:total,excedente:exTot,iofTotal:exTot*T,iofJa:exJa*T,iofInc:exInc*T,liquidoNovo:novo-exInc*T,excedenteJa:exJa,excedenteInc:exInc};
+}
+function calcDivRow(div,retido){
+  if(!(div>=0)) return null;
+  var dev=div>50000?div*0.10:0, ret=(retido>=0)?retido:0;
+  return {retencao:dev,diferenca:dev-ret,acima:div>50000};
+}
+function aliquotaIRPFM(rend){
+  if(!(rend>=0)) return null;
+  if(rend<=600000) return 0;
+  if(rend>=1200000) return 10;
+  return rend/60000-10;
+}
+function calcIRPFM(rend,excl,imp,impInformado){
+  if(!(rend>=0)) return null;
+  var ex=(excl>0)?excl:0, base=Math.max(0,rend-ex), al=aliquotaIRPFM(base);
+  var out={base:base,aliquota:al,completo:false,adicional:null,devidoBruto:base*al/100};
+  if(impInformado && imp>=0){ out.completo=true; out.adicional=Math.max(0,out.devidoBruto-imp); }
+  return out;
+}
+function calcBalanco(a,p){
+  var sa=a.reduce(function(x,y){return x+(y>0?y:0)},0), sp=p.reduce(function(x,y){return x+(y>0?y:0)},0);
+  return {ativos:sa,passivos:sp,liquido:sa-sp};
+}
+function diasAte(hoje,alvo){
+  var a=Date.UTC(alvo.y,alvo.m-1,alvo.d), b=Date.UTC(hoje.y,hoje.m-1,hoje.d);
+  return Math.round((a-b)/86400000);
+}
+/*CALC-END*/
+
+/* ============ UTILIDADES ============ */
+var BRL=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
+var PCT=new Intl.NumberFormat("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:2});
+function money(n){return (n===null||n===undefined||isNaN(n))?"—":BRL.format(n)}
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function spToday(){
+  try{
+    var p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+    var o={}; p.forEach(function(x){o[x.type]=x.value});
+    return {y:+o.year,m:+o.month,d:+o.day};
+  }catch(e){var d=new Date();return {y:d.getFullYear(),m:d.getMonth()+1,d:d.getDate()}}
+}
+
+/* ============ CONTEÚDO ============ */
+var GLOSS={
+  rendtrib:"Rendimentos tributáveis são os que entram na base de cálculo do IRPF pela tabela progressiva (ex.: salários, pró-labore, aluguéis). Existem também rendimentos isentos e os sujeitos à tributação exclusiva ou definitiva. A classificação pode variar conforme a finalidade do cálculo (ex.: limite do PGBL x imposto mínimo).",
+  aliqmarg:"Alíquota marginal é a maior alíquota da tabela progressiva atingida pela sua renda. É ela que, de forma simplificada, mede quanto cada real a mais deduzido reduz de imposto. Não é a alíquota média do seu imposto.",
+  iof:"O IOF é um imposto federal sobre operações financeiras. Para o VGBL, incide 5% sobre o valor dos aportes anuais que exceder R$ 600 mil por pessoa física, somando todos os planos e seguradoras.",
+  itcmd:"O ITCMD é o imposto estadual sobre heranças e doações. As alíquotas, bases de cálculo e regras variam por estado e dependem do tipo de bem.",
+  irpfm:"O Imposto de Renda Mínimo (IRPFM) é a tributação mínima anual de rendas elevadas, instituída pela Lei 15.270/2025. Começa acima de R$ 600 mil anuais e chega a 10% a partir de R$ 1,2 milhão, apurado na declaração de ajuste anual.",
+  holding:"Holding patrimonial é uma sociedade criada para organizar e administrar bens da família (imóveis, participações, investimentos). Pode facilitar a gestão e a sucessão, mas tem custos e riscos e exige análise jurídica e tributária individual.",
+  usufruto:"Na doação com reserva de usufruto, o doador transfere a propriedade, mas mantém o direito de usar o bem ou receber seus frutos (como aluguéis) durante a vida.",
+  duration:"A diversificação distribui o patrimônio entre emissores, classes de ativos, prazos e países para reduzir a dependência de um único risco."
+};
+function info(k){return '<button type="button" class="cp-i" data-g="'+k+'" aria-label="O que é isso?" aria-expanded="false">i</button>'}
+
+var QUIZ=[
+  {id:"perfil",multi:true,t:"Qual é seu perfil?",opts:[["assal","Profissional assalariado"],["liberal","Profissional liberal ou autônomo"],["empresario","Empresário ou sócio de empresa"],["investidor","Investidor"],["aposentado","Aposentado"],["rural","Produtor rural"],["outro","Outro"]]},
+  {id:"renda",multi:false,t:"Faixa de rendimentos anuais",hint:"Rendimentos tributáveis e rendimentos relevantes para o imposto mínimo não são necessariamente iguais.",opts:[["r1","Até R$ 120 mil"],["r2","De R$ 120 mil a R$ 360 mil"],["r3","De R$ 360 mil a R$ 600 mil"],["r4","De R$ 600 mil a R$ 1,2 milhão"],["r5","Acima de R$ 1,2 milhão"]]},
+  {id:"patrimonio",multi:false,t:"Patrimônio financeiro aproximado",opts:[["p1","Até R$ 500 mil"],["p2","De R$ 500 mil a R$ 2 milhões"],["p3","De R$ 2 milhões a R$ 5 milhões"],["p4","De R$ 5 milhões a R$ 20 milhões"],["p5","Acima de R$ 20 milhões"]]},
+  {id:"produtos",multi:true,t:"Produtos ou estruturas que você possui",opts:[["pgbl","PGBL"],["vgbl","VGBL"],["acoes","Ações ou fundos imobiliários"],["rf","Investimentos de renda fixa"],["intl","Investimentos internacionais"],["empresa","Empresa ou participação societária"],["imoveis","Imóveis"],["holding","Holding patrimonial"],["seguro","Seguros de vida"],["outros","Outros"]]},
+  {id:"objetivos",multi:true,t:"Principais objetivos",opts:[["tributo","Reduzir legalmente a carga tributária"],["invest","Melhorar meus investimentos"],["aposent","Preparar minha aposentadoria"],["sucessao","Organizar a sucessão patrimonial"],["familia","Proteger minha família"],["lucros","Planejar a distribuição de lucros"],["organizar","Organizar patrimônio e dívidas"]]}
+];
+
+var MODS=[
+ {id:"m1",ic:"🏦",sim:"pgbl",t:"Você aproveitou o potencial benefício tributário do seu PGBL?",curto:"Previdência privada e PGBL",
+  intro:"Contribuições ao PGBL podem ser deduzidas da base de cálculo do IRPF até o limite de 12% dos rendimentos tributáveis computados na declaração de ajuste, respeitados os requisitos legais, entre eles o uso do modelo completo de declaração e a contribuição para o regime oficial de previdência (ou situação legal equivalente, como a de aposentado).",
+  prazo:"Prazo legal: o aporte precisa estar efetivado em 2026 para produzir efeito na declaração de 2027 (ano-calendário 2026). Prazo operacional recomendado: antecipar, pois cada instituição tem horários de corte e prazos de compensação. Confirme com ela a data de efetivação.",
+  tasks:["Calculei meus rendimentos tributáveis de 2026.","Verifiquei quanto já contribuí para o PGBL.","Calculei meu limite de dedução.","Avaliei a conveniência de complementar meus aportes.","Revisei os fundos e custos da previdência."],
+  pontos:["Utilização das deduções legais na declaração","Contribuição ao regime oficial de previdência ou situação equivalente","Limite de 12% dos rendimentos tributáveis","Importância do prazo de efetivação do aporte","Tributação sobre o valor total no resgate ou no recebimento do benefício","Avaliar prazo, liquidez, custos e regime tributário (progressivo ou regressivo)"],
+  exemplo:"Renda tributável de R$ 300.000: limite teórico de R$ 36.000. Com R$ 10.000 já aportados, o espaço disponível é de R$ 26.000. Com alíquota marginal hipotética de 27,5%, a economia simplificada sobre o aporte complementar seria de R$ 7.150.",
+  ben:"Diferimento de imposto: a dedução reduz o IR do ano, e o imposto incide mais tarde, sobre o valor total resgatado.",
+  riscos:"A economia tributária não é rendimento do investimento nem é garantida. Quem usa a declaração simplificada não deduz o PGBL. Há custos de administração e regras de liquidez e de resgate.",
+  faq:[["Posso deduzir mais de 12%?","Não. O excedente ao limite não é dedutível, mas continua sendo um aporte válido, sem o benefício na declaração."],["O PGBL serve para qualquer pessoa?","Depende do modelo de declaração, da renda tributável, do horizonte e da liquidez. Vale uma análise individual."]],
+  fontes:[["Lei 9.250/1995, art. 11 (dedução de previdência)","https://www.planalto.gov.br/ccivil_03/leis/l9250.htm"],["Receita Federal — Imposto de Renda","https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda"],["Susep — Previdência complementar aberta","https://www.gov.br/susep/pt-br"]]},
+ {id:"m2",ic:"🛡️",sim:"vgbl",t:"Seus aportes em VGBL e seus beneficiários estão adequados?",curto:"VGBL e sucessão",
+  intro:"No VGBL, não há dedução na declaração, e o imposto incide apenas sobre os rendimentos no resgate ou no recebimento. A designação de beneficiários e as características contratuais fazem do plano uma peça relevante do planejamento sucessório.",
+  prazo:"Em 2026, aplica-se IOF de 5% sobre o valor dos aportes anuais em VGBL que exceder R$ 600 mil por pessoa física, somando os planos de diferentes seguradoras (Decreto 12.499/2025). Verifique a legislação e eventuais decisões judiciais vigentes antes de decidir. A regra do IOF é distinta da tributação sucessória (ITCMD).",
+  tasks:["Conferi todos os aportes feitos em VGBL em 2026.","Verifiquei o limite anual de R$ 600 mil.","Revisei meus beneficiários.","Conferi os percentuais destinados a cada beneficiário.","Avaliei a adequação do VGBL ao meu planejamento sucessório."],
+  pontos:["Diferença entre PGBL e VGBL","Tributação do rendimento no VGBL","Designação e revisão de beneficiários","Relevância da previdência no planejamento sucessório","Conferir as características do contrato"],
+  exemplo:"Com R$ 500.000 já aportados em 2026 e um novo aporte de R$ 200.000, o total anual é de R$ 700.000. O excedente de R$ 100.000 gera IOF estimado de R$ 5.000, todo ele incremental ao novo aporte.",
+  ben:"Flexibilidade na indicação de beneficiários e diferimento do imposto sobre os rendimentos.",
+  riscos:"O IOF de 5% sobre o excedente é um custo imediato. O limite é agregado por CPF, de modo que a divisão entre instituições não altera o cálculo. Regras podem mudar por decreto ou decisão judicial.",
+  faq:[["O limite vale por seguradora?","Não. A soma considera todos os planos do mesmo CPF, em qualquer seguradora."],["IOF e ITCMD são a mesma coisa?","Não. O IOF incide sobre o aporte; o ITCMD é o imposto estadual sobre heranças e doações."]],
+  fontes:[["Decreto 12.499/2025 (IOF sobre VGBL)","https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/D12499.htm"],["Receita Federal — IOF","https://www.gov.br/receitafederal/pt-br"],["Susep","https://www.gov.br/susep/pt-br"]]},
+ {id:"m3",ic:"🏢",sim:"div",t:"Você revisou a estratégia de distribuição de lucros da sua empresa?",curto:"Dividendos e participações",
+  intro:"A Lei nº 15.270/2025 passou a prever retenção de 10% de IR sobre a totalidade dos lucros e dividendos pagos por uma mesma pessoa jurídica a uma mesma pessoa física residente no Brasil quando o montante ultrapassar R$ 50 mil no mesmo mês, observadas as hipóteses legais de exceção. Há ainda a tributação anual de altas rendas, com regras próprias (módulo 4).",
+  prazo:"Atenção ao marco temporal: o tratamento de transição para lucros de exercícios anteriores está vinculado a 31/12/2025, conforme a legislação específica. Aprovar distribuições até 31/12/2026 não garante, por si só, esse tratamento. Confirme com a contabilidade.",
+  tasks:["Consolidei os lucros e dividendos recebidos em 2026.","Verifiquei eventuais retenções de IR.","Analisei a necessidade de distribuição adicional.","Consultei a contabilidade sobre documentação e formalização.","Revisei o planejamento de retiradas para 2027."],
+  pontos:["Retenção de 10% quando os pagamentos mensais de uma mesma empresa à mesma pessoa física superam R$ 50 mil","Exceções e regras de transição previstas em lei","Documentação e formalização da distribuição","Efeitos no imposto mínimo de altas rendas"],
+  exemplo:"Uma empresa que paga R$ 80.000 de dividendos em um mês a um sócio residente tem, em princípio, retenção estimada de R$ 8.000 (10% sobre o total). Se pagar R$ 40.000, não há retenção por essa regra.",
+  ben:"Planejar o ritmo das retiradas ajuda a evitar retenções inesperadas e a organizar o fluxo de caixa pessoal.",
+  riscos:"Regras de exceção, regulamentação e transição exigem validação contábil. A estimativa da ferramenta é simplificada.",
+  faq:[["A retenção é definitiva?","Depende da apuração anual e das demais regras (como o imposto mínimo). Consulte a contabilidade."],["Vale somar empresas diferentes?","Pela regra de retenção, o limite de R$ 50 mil considera pagamentos de uma mesma pessoa jurídica a uma mesma pessoa física."]],
+  fontes:[["Lei 15.270/2025","https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/L15270.htm"],["Receita Federal — Tributação de lucros e dividendos","https://www.gov.br/receitafederal/pt-br"]]},
+ {id:"m4",ic:"📈",sim:"irpfm",t:"Sua renda anual pode estar sujeita à tributação mínima?",curto:"Imposto mínimo sobre altas rendas",
+  intro:"A tributação mínima aplica-se a rendas anuais elevadas: começa acima de R$ 600 mil, com alíquota que cresce gradualmente até 10% a partir de R$ 1,2 milhão. Considera rendimentos de diversas naturezas, admite exclusões previstas em lei e considera os tributos já pagos ou passíveis de dedução na apuração. O ajuste ocorre na declaração do ano-calendário de 2026.",
+  prazo:"Não há “aporte” a fazer até 31/12 por causa desta regra. A providência de fim de ano é consolidar os rendimentos de 2026, entender a base e discutir o impacto com a contabilidade. O ajuste é apurado na declaração de 2027.",
+  tasks:["Consolidei os rendimentos recebidos ao longo de 2026.","Identifiquei rendimentos sujeitos à regra do imposto mínimo.","Conferi as exclusões previstas na legislação.","Estimei a possibilidade de imposto adicional.","Solicitei análise tributária especializada, quando necessária."],
+  pontos:["Limite de R$ 600 mil de rendimentos anuais","Alíquota crescente até 10%","Rendimentos de diversas naturezas","Exclusões legais da base de cálculo","Tributos já pagos considerados na apuração"],
+  exemplo:"Entre R$ 600 mil e R$ 1,2 milhão, a alíquota estimada segue a fórmula (renda ÷ 60.000) − 10, em pontos percentuais. Para uma base de R$ 900.000, a alíquota estimada é de 5%. O imposto complementar depende também do imposto já pago.",
+  ben:"Antecipar a análise evita surpresas na declaração e permite planejar retiradas e distribuições.",
+  riscos:"O imposto mínimo não equivale a uma cobrança adicional de 10% sobre toda a renda: a alíquota depende da faixa, e o valor devido é abatido dos impostos já considerados. Sem os dados completos, a estimativa não é possível.",
+  faq:[["Todos os rendimentos entram na base?","Não necessariamente. Existem exclusões previstas em lei, e a classificação varia por tipo de rendimento."],["Posso estimar sozinho?","Apenas de forma preliminar. A apuração depende da legislação e de dados que só a contabilidade consolida."]],
+  fontes:[["Lei 15.270/2025","https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/L15270.htm"],["Receita Federal — Imposto de Renda","https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda"]]},
+ {id:"m5",ic:"👨‍👩‍👧",sim:"itcmd",t:"Seu planejamento sucessório está atualizado?",curto:"Doações e sucessão",
+  intro:"A sucessão patrimonial combina instrumentos como doação em vida, doação com reserva de usufruto, testamento, holding patrimonial, previdência privada, seguro de vida, organização de participações societárias e planejamento de liquidez para os herdeiros.",
+  prazo:"Não há prazo legal único. O ITCMD é estadual: a legislação do estado, o tipo de bem, a base de cálculo e a data do fato gerador determinam o resultado. Não é possível afirmar que doar em 2026 seja necessariamente mais vantajoso do que doar em 2027.",
+  tasks:["Tenho uma relação atualizada dos bens da família.","Revisei os beneficiários dos investimentos e seguros.","Avaliei a necessidade de um planejamento sucessório.","Consultei as regras de ITCMD do meu estado.","Verifiquei documentos, testamentos ou estruturas patrimoniais."],
+  pontos:["Doação em vida e doação com usufruto","Testamento","Holding patrimonial","Previdência privada e seguro de vida","Participações societárias","Liquidez para pagar impostos e custos do inventário"],
+  exemplo:"Uma família com patrimônio concentrado em imóveis e em uma empresa pode enfrentar falta de liquidez no inventário. Reservar liquidez e organizar beneficiários reduz esse risco.",
+  ben:"Maior previsibilidade, menos conflitos e organização da transmissão do patrimônio.",
+  riscos:"Estruturas societárias e doações têm custos, efeitos tributários e riscos jurídicos. Não devem ser adotadas sem avaliação por advogado e especialista tributário.",
+  faq:[["Qual a alíquota do ITCMD?","Varia por estado. A ferramenta não usa alíquota genérica: consulte a Secretaria de Fazenda do seu estado."],["Holding serve para todos?","Não. Depende do volume e da natureza do patrimônio, dos custos e dos objetivos familiares."]],
+  fontes:[["Secretarias estaduais de Fazenda (ITCMD) — via CONFAZ","https://www.confaz.fazenda.gov.br"],["Legislação federal — Planalto","https://www.planalto.gov.br/ccivil_03/"]]},
+ {id:"m6",ic:"📊",sim:"inv",t:"Sua carteira de investimentos está preparada para 2027?",curto:"Investimentos e eficiência tributária",
+  intro:"Uma revisão de fim de ano envolve diversificação, concentração por instituição e emissor, liquidez, risco de crédito, rentabilidade líquida, tributação, custos, fundos, ações, fundos imobiliários, investimentos internacionais e previdência.",
+  prazo:"Planejamento contínuo: a maior parte dessa revisão não depende da virada do ano, e o fim do ano é um bom momento para realizá-la.",
+  tasks:["Consolidei meus investimentos de todas as instituições.","Revisei a distribuição entre classes de ativos.","Verifiquei vencimentos e necessidades de liquidez.","Analisei custos e eficiência tributária.","Avaliei meus objetivos e a alocação para 2027."],
+  pontos:["Diversificação","Concentração por instituição e emissor","Liquidez e risco de crédito","Rentabilidade líquida de custos e impostos","Investimentos internacionais e previdência"],
+  exemplo:"Duas aplicações com a mesma taxa bruta podem ter resultados líquidos diferentes depois de custos, imposto e prazo.",
+  ben:"Visão consolidada, alocação alinhada aos objetivos e menos riscos ocultos.",
+  riscos:"Esta ferramenta não recomenda compra ou venda de ativos. Qualquer decisão exige avaliação de perfil, adequação, risco e horizonte.",
+  faq:[["A ferramenta indica produtos?","Não. Ela aponta pontos de atenção para conversar com seu assessor."],["Concentração é sempre ruim?","Depende do emissor, do risco, da garantia, da liquidez e do seu perfil."]],
+  fontes:[["CVM — Educação financeira","https://www.gov.br/cvm/pt-br"],["Banco Central — Cidadania financeira","https://www.bcb.gov.br/cidadaniafinanceira"]]},
+ {id:"m7",ic:"🧭",sim:"bal",t:"Sua família possui uma visão completa do patrimônio?",curto:"Organização patrimonial e familiar",
+  intro:"Ter um retrato atualizado do patrimônio, das dívidas, do fluxo de caixa e da proteção da família é a base de qualquer decisão de investimento ou de sucessão.",
+  prazo:"Planejamento contínuo. Atualizar os números no fim do ano facilita a declaração do IR e a definição de metas para 2027.",
+  tasks:["Atualizei meu patrimônio consolidado.","Organizei dívidas e financiamentos.","Revisei meu fluxo de caixa familiar.","Conferi seguros e proteção patrimonial.","Defini objetivos financeiros para 2027."],
+  pontos:["Patrimônio consolidado","Dívidas e financiamentos","Fluxo de caixa familiar","Seguros e proteção","Objetivos para 2027"],
+  exemplo:"Um balanço simples mostra o patrimônio líquido e o peso de cada classe, revelando concentrações em imóveis, em uma empresa ou em um único emissor.",
+  ben:"Clareza para decidir e para conversar com assessor, contador e advogado.",
+  riscos:"O balanço é estimativo e não substitui avaliação patrimonial formal.",
+  faq:[["Preciso colocar valores exatos?","Não. Estimativas servem para ter a visão geral."],["Os dados saem do meu aparelho?","Não. Ficam apenas neste dispositivo, se o navegador permitir armazenamento local."]],
+  fontes:[["Banco Central — Cidadania financeira","https://www.bcb.gov.br/cidadaniafinanceira"]]}
+];
+var TOTAL_TASKS=MODS.reduce(function(a,m){return a+m.tasks.length},0);
+
+/* ============ ESTADO ============ */
+var storageOK=true, S;
+function blank(){return {v:1,profile:{perfil:[],renda:"",patrimonio:"",produtos:[],objetivos:[],skip:{}},tasks:{},sims:{},open:"",started:false}}
+function load(){
+  S=blank();
+  try{
+    var raw=localStorage.getItem(CONFIG.STORAGE_KEY);
+    if(raw){var o=JSON.parse(raw); if(o&&o.v===1){S=o; S.profile=S.profile||blank().profile; S.profile.skip=S.profile.skip||{}; S.tasks=S.tasks||{}; S.sims=S.sims||{};}}
+  }catch(e){storageOK=false}
+}
+function save(){ if(!storageOK) return; try{localStorage.setItem(CONFIG.STORAGE_KEY,JSON.stringify(S))}catch(e){storageOK=false; msgStore()} }
+function msgStore(){
+  var el=$("#cp-store-msg"); if(!el) return;
+  el.textContent=storageOK?"Suas respostas são salvas apenas neste navegador, para você continuar de onde parou. Nada é enviado a servidores. Você pode apagar tudo quando quiser.":"O armazenamento local não está disponível neste navegador. A ferramenta continua funcionando durante esta sessão, mas as respostas não serão guardadas ao fechar a página.";
+}
+
+/* ============ REGRAS DE PRIORIDADE ============ */
+function has(arr,v){return (arr||[]).indexOf(v)>-1}
+function relevance(){
+  var P=S.profile, out={};
+  var answered=P.perfil.length||P.renda||P.patrimonio||P.produtos.length||P.objetivos.length;
+  var pat=P.patrimonio, renda=P.renda;
+  var patAlto=(pat==="p4"||pat==="p5"), patMedio=(pat==="p3"||patAlto);
+  var rendaAlta=(renda==="r4"||renda==="r5"), rendaMed=(renda==="r3");
+  var emp=has(P.perfil,"empresario")||has(P.produtos,"empresa");
+  function set(id,tier,why){out[id]={tier:tier,why:why}}
+  // M1
+  if(has(P.produtos,"pgbl")) set("m1","alta","Você informou possuir PGBL.");
+  else if((has(P.perfil,"assal")||has(P.perfil,"liberal")||emp)&&renda&&renda!=="r1") set("m1","alta","Perfil com rendimentos tributáveis e possível uso do PGBL.");
+  else if(has(P.objetivos,"aposent")||has(P.objetivos,"tributo")) set("m1","media","Objetivo ligado a aposentadoria ou carga tributária.");
+  else set("m1",answered?"cont":"media","Revisão geral de previdência.");
+  // M2
+  if(has(P.produtos,"vgbl")) set("m2","alta","Você informou possuir VGBL (atenção ao limite anual de aportes).");
+  else if(patMedio||has(P.objetivos,"sucessao")) set("m2","media","Patrimônio ou objetivo sucessório relevante.");
+  else set("m2","cont","Sem VGBL informado.");
+  // M3
+  if(emp) set("m3","alta","Você informou ser sócio ou ter participação em empresa.");
+  else if(has(P.objetivos,"lucros")) set("m3","media","Objetivo de planejar distribuição de lucros.");
+  else set("m3","cont","Sem participação societária informada.");
+  // M4
+  if(rendaAlta) set("m4","alta","Rendimentos anuais acima de R$ 600 mil.");
+  else if(rendaMed||emp) set("m4","media","Rendimentos próximos do limite ou perfil empresarial.");
+  else set("m4",answered?"cont":"media","Rendimentos abaixo do limite informado.");
+  // M5
+  if(patAlto&&(has(P.objetivos,"sucessao")||has(P.produtos,"holding")||has(P.produtos,"imoveis"))) set("m5","alta","Patrimônio elevado com foco em sucessão, imóveis ou holding.");
+  else if(patMedio||has(P.objetivos,"sucessao")||has(P.objetivos,"familia")||has(P.produtos,"holding")||has(P.produtos,"imoveis")||has(P.produtos,"seguro")) set("m5","media","Patrimônio, imóveis, holding ou objetivos familiares.");
+  else set("m5","cont","Planejamento contínuo.");
+  // M6
+  if(has(P.produtos,"intl")||has(P.objetivos,"invest")||patMedio) set("m6","media","Investimentos externos, objetivo de melhorar a carteira ou patrimônio relevante.");
+  else set("m6","cont","Planejamento contínuo.");
+  // M7
+  if(has(P.objetivos,"organizar")) set("m7","media","Objetivo de organizar patrimônio e dívidas.");
+  else set("m7","cont","Planejamento contínuo.");
+  return out;
+}
+var TIERRANK={alta:0,media:1,cont:2};
+var TIERLAB={alta:"Prioridade alta",media:"Prioridade média",cont:"Planejamento contínuo"};
+function orderedMods(){
+  var R=relevance();
+  return MODS.map(function(m,i){return {m:m,i:i,r:R[m.id]}}).sort(function(a,b){
+    var d=TIERRANK[a.r.tier]-TIERRANK[b.r.tier]; return d||a.i-b.i;
+  });
+}
+
+/* ============ PROGRESSO ============ */
+function tstate(id){return S.tasks[id]||"p"}
+function modStats(m){
+  var c=0,n=0,p=0; m.tasks.forEach(function(_,i){var s=tstate(m.id+"t"+(i+1)); if(s==="c")c++; else if(s==="n")n++; else p++});
+  var ap=m.tasks.length-n;
+  return {c:c,n:n,p:p,ap:ap,pct:ap?Math.round(c/ap*100):null,done:(ap>0&&c===ap)||(ap===0)};
+}
+function totals(){
+  var c=0,n=0,p=0; MODS.forEach(function(m){var s=modStats(m); c+=s.c;n+=s.n;p+=s.p});
+  var ap=TOTAL_TASKS-n; return {c:c,n:n,p:p,ap:ap,pct:ap?Math.round(c/ap*100):null};
+}
+
+/* ============ RENDER ============ */
+var VIEWS=["home","perfil","check","diag","contato"];
+var cur="home";
+function go(v,modId){
+  if(VIEWS.indexOf(v)<0) v="home";
+  cur=v;
+  $$(".cp-view").forEach(function(s){s.classList.toggle("on",s.id==="v-"+v)});
+  if(v==="check"){renderMods(); if(modId){openMod(modId,true)}}
+  if(v==="diag") renderDiag();
+  if(v==="perfil") renderQuiz();
+  renderNav(); renderProgress();
+  window.scrollTo({top:0,behavior:"smooth"});
+  try{ if(window.parent&&window.parent!==window) window.parent.postMessage({cpHeight:document.documentElement.scrollHeight},"*"); }catch(e){}
+}
+function renderNav(){
+  var side=$("#cp-side"), h='';
+  var items=[["home","🏠","Início"],["perfil","👤","Perfil"],["check","✅","Painel e checklist"]];
+  items.forEach(function(it){h+='<button class="cp-nav-btn'+(cur===it[0]?' on':'')+'" data-go="'+it[0]+'"><span>'+it[1]+'</span>'+it[2]+'</button>'});
+  h+='<div class="cp-nav-sep">Módulos</div>';
+  orderedMods().forEach(function(o){var s=modStats(o.m); h+='<button class="cp-nav-btn" data-mod="'+o.m.id+'"><span>'+o.m.ic+'</span>'+esc(o.m.curto)+'<i class="dot'+(s.done?' done':'')+'"></i></button>'});
+  h+='<div class="cp-nav-sep">Resultado</div>';
+  [["diag","📋","Diagnóstico"],["contato","💬","Contato"]].forEach(function(it){h+='<button class="cp-nav-btn'+(cur===it[0]?' on':'')+'" data-go="'+it[0]+'"><span>'+it[1]+'</span>'+it[2]+'</button>'});
+  side.innerHTML=h;
+  var b=$("#cp-bottom"), bh='';
+  [["home","🏠","Início"],["perfil","👤","Perfil"],["check","✅","Checklist"],["diag","📋","Diagnóstico"],["contato","💬","Contato"]].forEach(function(it){bh+='<button data-go="'+it[0]+'" class="'+(cur===it[0]?'on':'')+'"><span>'+it[1]+'</span>'+it[2]+'</button>'});
+  b.innerHTML=bh;
+}
+function renderProgress(){
+  var t=totals(), pct=t.pct===null?0:t.pct;
+  $("#cp-top-bar").style.width=pct+"%"; $("#cp-top-pct").textContent=(t.pct===null?"—":pct+"%");
+  var r=48, C=2*Math.PI*r;
+  $("#cp-ring").innerHTML='<svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="'+r+'" fill="none" stroke="#e6ebf1" stroke-width="12"/><circle cx="66" cy="66" r="'+r+'" fill="none" stroke="#27866D" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-pct/100)).toFixed(1)+'" style="transition:stroke-dashoffset .7s ease"/></svg><div class="c"><b>'+(t.pct===null?"—":pct+"%")+'</b><span>concluído</span></div>';
+  $("#cp-stats").innerHTML='<div class="cp-stat g"><b>'+t.c+'</b><span>Concluídas</span></div><div class="cp-stat a"><b>'+t.p+'</b><span>Pendentes</span></div><div class="cp-stat"><b>'+t.n+'</b><span>Não se aplicam</span></div>';
+  MODS.forEach(function(m){
+    var s=modStats(m), el=$("#bar-"+m.id), tx=$("#cnt-"+m.id), bd=$("#bd-"+m.id);
+    if(el) el.style.width=(s.pct===null?0:s.pct)+"%";
+    if(tx) tx.textContent=s.c+" de "+s.ap+" aplicáveis"+(s.n?" · "+s.n+" não se aplica":"");
+    if(bd){var R=relevance()[m.id]; bd.className="cp-badge "+(s.done?"ok":R.tier); bd.textContent=s.done?"Concluído":TIERLAB[R.tier]}
+  });
+  $$("#cp-side .cp-nav-btn[data-mod]").forEach(function(b){var m=MODS.filter(function(x){return x.id===b.getAttribute("data-mod")})[0]; var d=$(".dot",b); if(d) d.className="dot"+(modStats(m).done?" done":"")});
+}
+function renderHome(){
+  $("#cp-kpis").innerHTML='<div class="cp-kpi"><b>'+MODS.length+'</b><span>áreas de planejamento</span></div><div class="cp-kpi"><b>'+TOTAL_TASKS+'</b><span>pontos de verificação</span></div><div class="cp-kpi"><b>1</b><span>diagnóstico personalizado</span></div>';
+  var d=diasAte(spToday(),CONFIG.DEADLINE);
+  var num=$("#cp-days"), lab=$("#cp-days-lab"), cl=$("#cp-closed");
+  if(d>0){num.textContent=d; lab.textContent=(d===1?"dia":"dias")+" para 31 de dezembro de 2026"; cl.innerHTML=''}
+  else if(d===0){num.textContent="Hoje"; lab.textContent="é o último dia de 2026"; cl.innerHTML='<div class="cp-notice" style="margin-top:14px">Hoje é o último dia do ano-calendário. Providências que dependem de efetivação em 2026 podem não ser mais possíveis em função de horários de corte e prazos operacionais. Confirme diretamente com cada instituição.</div>'}
+  else{num.textContent="Encerrado"; lab.textContent="o período de 2026 terminou"; cl.innerHTML='<div class="cp-notice" style="margin-top:14px"><b>O período de 2026 foi encerrado.</b> Aportes e movimentações feitos agora passam a valer para 2027. Ainda podem ser realizadas a revisão patrimonial, a consolidação dos rendimentos de 2026, a conferência de informes e a preparação da declaração, e os módulos de planejamento contínuo seguem válidos. Regras e limites exigem atualização para o novo ano.</div>'}
+}
+function renderQuiz(){
+  var h='';
+  QUIZ.forEach(function(q){
+    var skipped=S.profile.skip[q.id];
+    h+='<div class="cp-q"><h3>'+q.t+(q.id==="renda"?info("rendtrib"):'')+'</h3>'+(q.hint?'<p>'+q.hint+'</p>':'<p>'+(q.multi?"Você pode escolher mais de uma opção.":"Escolha uma opção.")+'</p>')+'<div class="cp-chips" role="group" aria-label="'+esc(q.t)+'">';
+    q.opts.forEach(function(o){
+      var on=q.multi?has(S.profile[q.id],o[0]):S.profile[q.id]===o[0];
+      h+='<button type="button" class="cp-chip" data-q="'+q.id+'" data-v="'+o[0]+'" aria-pressed="'+(on&&!skipped)+'">'+o[1]+'</button>';
+    });
+    h+='<button type="button" class="cp-chip skip" data-q="'+q.id+'" data-v="__skip" aria-pressed="'+(!!skipped)+'">Prefiro não informar</button></div></div>';
+  });
+  $("#cp-quiz").innerHTML=h;
+}
+function renderMods(){
+  var h='';
+  orderedMods().forEach(function(o){
+    var m=o.m, s=modStats(m), R=o.r;
+    h+='<article class="cp-mod'+(S.open===m.id?' open':'')+'" id="mod-'+m.id+'"><button class="cp-mod-h" data-toggle="'+m.id+'" aria-expanded="'+(S.open===m.id)+'"><span class="cp-mod-ic">'+m.ic+'</span><span class="cp-mod-t"><span class="cp-badge '+(s.done?'ok':R.tier)+'" id="bd-'+m.id+'">'+(s.done?'Concluído':TIERLAB[R.tier])+'</span><b style="margin-top:6px">'+esc(m.t)+'</b><small id="cnt-'+m.id+'"></small><div class="cp-mod-bar"><i id="bar-'+m.id+'"></i></div></span><span class="cp-chev">▾</span></button><div class="cp-mod-b">'+modBody(m,R)+'</div></article>';
+  });
+  $("#cp-mods").innerHTML=h;
+  MODS.forEach(function(m){bindSim(m)});
+  renderProgress();
+}
+function modBody(m,R){
+  var h='<div class="cp-why"><b>Por que aparece para você:</b> '+esc(R.why)+'</div>';
+  h+='<p>'+esc(m.intro)+'</p>';
+  h+='<div class="cp-notice" style="margin-top:12px"><b>Prazos:</b> '+esc(m.prazo)+'</div>';
+  h+='<h4>Checklist</h4>';
+  m.tasks.forEach(function(t,i){
+    var id=m.id+"t"+(i+1), st=tstate(id);
+    h+='<div class="cp-task '+st+'" id="task-'+id+'"><div class="tx">'+esc(t)+'</div><div class="cp-seg" role="group" aria-label="Estado da tarefa"><button type="button" class="p" data-task="'+id+'" data-s="p" aria-pressed="'+(st==="p")+'">Pendente</button><button type="button" class="c" data-task="'+id+'" data-s="c" aria-pressed="'+(st==="c")+'">Concluída</button><button type="button" class="n" data-task="'+id+'" data-s="n" aria-pressed="'+(st==="n")+'">Não se aplica</button></div></div>';
+  });
+  h+='<h4>Pontos de atenção</h4><ul class="cp-list">'+m.pontos.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul>';
+  h+='<details><summary>Exemplo prático</summary><div class="in">'+esc(m.exemplo)+'</div></details>';
+  h+='<details><summary>Benefícios potenciais e limitações</summary><div class="in"><p><b>Benefícios:</b> '+esc(m.ben)+'</p><p><b>Riscos e limitações:</b> '+esc(m.riscos)+'</p></div></details>';
+  h+='<details><summary>Perguntas frequentes</summary><div class="in">'+m.faq.map(function(f){return '<p><b>'+esc(f[0])+'</b><br>'+esc(f[1])+'</p>'}).join('')+'</div></details>';
+  h+='<details class="cp-src"><summary>Fontes oficiais e referências</summary><div class="in">'+m.fontes.map(function(f){return '<a href="'+f[1]+'" target="_blank" rel="noopener">'+esc(f[0])+'</a>'}).join('')+'<p class="cp-note">Última revisão normativa: '+CONFIG.REVISAO_NORMATIVA+'.</p></div></details>';
+  h+=simHTML(m);
+  return h;
+}
+
+/* ---------- simuladores ---------- */
+function sv(k,f){return (S.sims[k]&&S.sims[k][f]!==undefined)?S.sims[k][f]:""}
+function setsv(k,f,v){S.sims[k]=S.sims[k]||{}; S.sims[k][f]=v; save()}
+function mf(k,f,label,ph){return '<div class="cp-f"><label for="'+k+'-'+f+'">'+label+'</label><input id="'+k+'-'+f+'" data-sim="'+k+'" data-f="'+f+'" inputmode="decimal" autocomplete="off" placeholder="'+(ph||"R$ 0,00")+'" value="'+esc(sv(k,f))+'"><div class="err" id="'+k+'-'+f+'-e"></div></div>'}
+function simHTML(m){
+  var k=m.sim, h='<div class="cp-sim" id="sim-'+k+'">';
+  if(k==="pgbl"){
+    h+='<h4>Simulador do limite de dedução do PGBL</h4><p style="font-size:.82rem;color:#5d6b7a">Estimativa simplificada e não constitui projeção definitiva de imposto.</p><div class="cp-grid">'+mf(k,"renda","Renda tributável anual "+info("rendtrib"))+mf(k,"aportes","Aportes realizados no PGBL em 2026")+
+      '<div class="cp-f"><label for="pgbl-aliq">Alíquota marginal de IR '+info("aliqmarg")+'</label><select id="pgbl-aliq" data-sim="pgbl" data-f="aliq">'+["0","7.5","15","22.5","27.5"].map(function(a){return '<option value="'+a+'"'+((sv("pgbl","aliq")||"27.5")===a?" selected":"")+'>'+a.replace(".",",")+'%</option>'}).join('')+'</select></div>'+mf(k,"adic","Contribuição adicional pretendida")+'</div><div id="res-pgbl"></div>';
+  }else if(k==="vgbl"){
+    h+='<h4>Simulador do IOF sobre aportes em VGBL '+info("iof")+'</h4><p style="font-size:.82rem;color:#5d6b7a">Limite anual de R$ 600 mil por pessoa física, somando todos os planos e seguradoras.</p><div class="cp-grid">'+mf(k,"aportes","Aportes em VGBL realizados em 2026")+mf(k,"novo","Novo aporte pretendido")+'</div><div id="res-vgbl"></div>';
+  }else if(k==="div"){
+    h+='<h4>Estimativa de retenção sobre dividendos no mês</h4><p style="font-size:.82rem;color:#5d6b7a">Para cada empresa pagadora, informe o total de dividendos pagos a você no mesmo mês.</p><div id="div-rows"></div><div class="cp-row" style="margin-top:12px"><button type="button" class="cp-btn ghost sm" data-adddiv="1">+ Adicionar empresa</button></div><div id="res-div"></div>';
+  }else if(k==="irpfm"){
+    h+='<h4>Teste de enquadramento no imposto mínimo '+info("irpfm")+'</h4><p style="font-size:.82rem;color:#5d6b7a">Etapa A estima a alíquota. Etapa B só estima o imposto complementar quando você informa o imposto já pago ou considerado.</p><div class="cp-grid">'+mf(k,"rend","Rendimentos anuais relevantes para a tributação mínima")+mf(k,"excl","Exclusões legais informadas (se houver)")+mf(k,"imp","Imposto pago ou considerado na apuração (se disponível)")+'</div><div id="res-irpfm"></div>';
+  }else if(k==="itcmd"){
+    var ufs=["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
+    h+='<h4>Avaliação de pontos para discussão sucessória '+info("itcmd")+'</h4><p style="font-size:.82rem;color:#5d6b7a">A ferramenta não calcula ITCMD. Ela gera uma lista de pontos para conversar com advogado e especialista tributário.</p><div class="cp-grid"><div class="cp-f"><label for="itcmd-uf">Estado relevante para a transmissão</label><select id="itcmd-uf" data-sim="itcmd" data-f="uf"><option value="">Selecione</option>'+ufs.map(function(u){return '<option'+(sv("itcmd","uf")===u?" selected":"")+'>'+u+'</option>'}).join('')+'</select></div>'+mf(k,"valor","Valor estimado dos bens")+
+      '<div class="cp-f"><label for="itcmd-ben">Número de beneficiários</label><input id="itcmd-ben" data-sim="itcmd" data-f="ben" inputmode="numeric" placeholder="Ex.: 3" value="'+esc(sv("itcmd","ben"))+'"></div></div>'+
+      [["imov","Existem imóveis"],["soc","Existe participação societária"],["plan","Já existe planejamento sucessório"]].map(function(q){var v=sv("itcmd",q[0]);return '<div class="cp-yn"><span>'+q[1]+'</span><div class="cp-seg" role="group" aria-label="'+q[1]+'"><button type="button" class="c" data-yn="itcmd" data-f="'+q[0]+'" data-v="s" aria-pressed="'+(v==="s")+'">Sim</button><button type="button" class="n" data-yn="itcmd" data-f="'+q[0]+'" data-v="n" aria-pressed="'+(v==="n")+'">Não</button></div></div>'}).join('')+'<div id="res-itcmd"></div>';
+  }else if(k==="inv"){
+    h+='<h4>Diagnóstico complementar da carteira</h4><p style="font-size:.82rem;color:#5d6b7a">Respostas simples geram pontos de atenção, sem recomendação de compra ou venda.</p>'+
+      [["liq","Preciso de liquidez nos próximos 12 meses?"],["conc","Possuo investimentos concentrados em poucas instituições?"],["intl","Tenho investimentos internacionais?"],["custo","Conheço o custo total dos meus investimentos?"],["alin","Minha carteira está alinhada aos meus objetivos?"]].map(function(q){var v=sv("inv",q[0]);return '<div class="cp-yn"><span>'+q[1]+'</span><div class="cp-seg" role="group" aria-label="'+q[1]+'"><button type="button" class="c" data-yn="inv" data-f="'+q[0]+'" data-v="s" aria-pressed="'+(v==="s")+'">Sim</button><button type="button" class="n" data-yn="inv" data-f="'+q[0]+'" data-v="n" aria-pressed="'+(v==="n")+'">Não</button></div></div>'}).join('')+'<div id="res-inv"></div>';
+  }else if(k==="bal"){
+    h+='<h4>Balanço patrimonial simplificado</h4><p style="font-size:.82rem;color:#5d6b7a">Valores estimados. Não substitui avaliação patrimonial formal.</p><div class="cp-eyebrow" style="margin-top:12px">Ativos</div><div class="cp-grid">'+mf(k,"inv","Investimentos financeiros")+mf(k,"imo","Imóveis")+mf(k,"emp","Participações empresariais")+mf(k,"out","Outros ativos")+'</div><div class="cp-eyebrow" style="margin-top:14px">Passivos</div><div class="cp-grid">'+mf(k,"fin","Financiamentos imobiliários")+mf(k,"emprest","Empréstimos")+mf(k,"outd","Outras dívidas")+'</div><div id="res-bal"></div>';
+  }
+  return h+'</div>';
+}
+function readMoney(k,f){var v=parseBRL(sv(k,f)); return v}
+function errField(k,f,msg){var e=$("#"+k+"-"+f+"-e"); if(e) e.textContent=msg||""}
+function chkMoney(k,f,label){
+  var raw=sv(k,f), v=parseBRL(raw);
+  if(raw===""||raw===undefined){errField(k,f,"");return NaN}
+  if(isNaN(v)){errField(k,f,"Valor inválido.");return NaN}
+  if(v<0){errField(k,f,"Não use valores negativos.");return NaN}
+  errField(k,f,""); return v;
+}
+function R(label,val,hl){return '<div class="cp-r'+(hl?' hl':'')+'"><span>'+label+'</span><b>'+val+'</b></div>'}
+function calcSim(k){
+  var el=$("#res-"+k); if(!el) return;
+  if(k==="pgbl"){
+    var renda=chkMoney("pgbl","renda"), ap=chkMoney("pgbl","aportes"), ad=chkMoney("pgbl","adic"), al=parseFloat(sv("pgbl","aliq")||"27.5");
+    if(isNaN(renda)){el.innerHTML='<p class="cp-note">Informe a renda tributável anual para calcular.</p>';return}
+    var r=calcPGBL(renda,isNaN(ap)?0:ap,al,isNaN(ad)?0:ad);
+    var h='<div class="cp-res">'+R("Limite teórico de dedução (12%)",money(r.limite))+R("Aportes já realizados",money(isNaN(ap)?0:ap))+R("Espaço disponível para novos aportes",money(r.espaco),true)+R("Aporte complementar dentro do limite",money(r.complementar))+R("Economia de IR estimada (aporte complementar)",money(r.economia),true)+R("Economia máxima estimada (todo o espaço)",money(r.economiaMax))+'</div>';
+    h+='<div class="cp-bar2" aria-hidden="true"><i style="width:'+r.uso.toFixed(0)+'%"></i></div><p class="cp-note">'+r.uso.toFixed(0)+'% do limite já utilizado.</p>';
+    if(r.excedeAdic>0) h+='<div class="cp-notice" style="margin-top:8px">O aporte pretendido excede o espaço disponível em '+money(r.excedeAdic)+'. Essa parcela não seria dedutível.</div>';
+    if(r.excessoJa>0) h+='<div class="cp-notice" style="margin-top:8px">Os aportes já realizados superam o limite teórico em '+money(r.excessoJa)+'.</div>';
+    h+='<p class="cp-prem"><b>Premissas:</b> limite de 12% dos rendimentos tributáveis informados; declaração no modelo completo; contribuição ao regime oficial de previdência ou situação equivalente; economia = valor dedutível × alíquota marginal selecionada. É uma aproximação e não um ganho financeiro garantido. O imposto é devido depois, no resgate ou no benefício.</p>';
+    el.innerHTML=h;
+  }else if(k==="vgbl"){
+    var a=chkMoney("vgbl","aportes"), n=chkMoney("vgbl","novo");
+    if(isNaN(a)&&isNaN(n)){el.innerHTML='<p class="cp-note">Informe os aportes de 2026 e/ou o novo aporte para calcular.</p>';return}
+    var r=calcVGBL(isNaN(a)?0:a,isNaN(n)?0:n);
+    el.innerHTML='<div class="cp-res">'+R("Total anual de aportes",money(r.total))+R("Parcela acima de R$ 600 mil",money(r.excedente))+R("IOF estimado sobre aportes já realizados",money(r.iofJa))+R("IOF incremental do novo aporte",money(r.iofInc),true)+R("IOF total estimado no ano",money(r.iofTotal))+R("Valor líquido do novo aporte após IOF",money(r.liquidoNovo),true)+'</div><p class="cp-prem"><b>Premissas:</b> IOF de 5% sobre o excedente de R$ 600.000 por CPF no ano-calendário de 2026, somando todos os planos e seguradoras (Decreto 12.499/2025). Confirme a regra vigente e as decisões judiciais antes de decidir. Este cálculo não trata do ITCMD.</p>';
+  }else if(k==="irpfm"){
+    var rd=chkMoney("irpfm","rend"), ex=chkMoney("irpfm","excl"), ip=chkMoney("irpfm","imp");
+    var raw=sv("irpfm","imp");
+    if(isNaN(rd)){el.innerHTML='<p class="cp-note">Informe os rendimentos anuais relevantes para fazer o teste.</p>';return}
+    var r=calcIRPFM(rd,isNaN(ex)?0:ex,isNaN(ip)?0:ip,raw!==""&&!isNaN(ip));
+    var h='<div class="cp-res">'+R("Base estimada (rendimentos − exclusões)",money(r.base))+R("Etapa A · alíquota mínima estimada",PCT.format(r.aliquota)+"%",true)+'</div>';
+    if(r.aliquota===0) h+='<div class="cp-notice ok" style="margin-top:10px">Com a base informada, a renda fica no limite de R$ 600 mil ou abaixo dele, sem incidência estimada do imposto mínimo.</div>';
+    if(r.completo){
+      h+='<div class="cp-res" style="margin-top:10px">'+R("Imposto mínimo bruto estimado",money(r.devidoBruto))+R("Etapa B · imposto adicional estimado",money(r.adicional),true)+'</div>';
+    }else if(r.aliquota>0){
+      h+='<div class="cp-notice" style="margin-top:10px">Não é possível estimar com segurança o imposto complementar apenas com esses dados. Informe o imposto já pago ou considerado na apuração, ou peça análise da contabilidade.</div>';
+    }
+    h+='<p class="cp-prem"><b>Premissas:</b> alíquota de 0% até R$ 600 mil; (base ÷ 60.000) − 10, em pontos percentuais, entre R$ 600 mil e R$ 1,2 milhão; 10% a partir de R$ 1,2 milhão (Lei 15.270/2025). O imposto mínimo não é uma cobrança adicional de 10% sobre toda a renda. A apuração real depende de exclusões, da natureza dos rendimentos e de tributos considerados em lei. Resultado apenas indicativo.</p>';
+    el.innerHTML=h;
+  }else if(k==="itcmd"){
+    var uf=sv("itcmd","uf"), val=parseBRL(sv("itcmd","valor")), ben=parseInt(sv("itcmd","ben"),10);
+    var pts=[];
+    pts.push("Confirmar com a Secretaria de Fazenda"+(uf?" de "+uf:" do estado relevante")+" as alíquotas, a base de cálculo e eventuais isenções do ITCMD, que variam por estado.");
+    if(sv("itcmd","imov")==="s") pts.push("Imóveis: verificar valor de referência para o ITCMD, regime de bens, matrícula atualizada, custos cartorários e a possibilidade de doação com reserva de usufruto.");
+    if(sv("itcmd","soc")==="s") pts.push("Participação societária: revisar contrato ou estatuto, acordos entre sócios, regras de sucessão na empresa e avaliação das quotas ou ações.");
+    if(sv("itcmd","plan")==="s") pts.push("Planejamento anterior: revisar se testamento, doações, beneficiários e estruturas continuam atuais após mudanças familiares, patrimoniais ou legais.");
+    if(sv("itcmd","plan")==="n") pts.push("Sem planejamento anterior: avaliar com advogado os instrumentos aplicáveis (testamento, doação, previdência, seguro, holding) e seus custos.");
+    if(!isNaN(ben)&&ben>1) pts.push("Com "+ben+" beneficiários: definir critérios de divisão, tratar de eventual desigualdade entre herdeiros e prever liquidez para evitar venda forçada de bens.");
+    if(!isNaN(val)&&val>0) pts.push("Estimar a liquidez necessária para impostos, custas e despesas de inventário em relação ao patrimônio informado ("+money(val)+").");
+    pts.push("Não presumir que doar em 2026 seja mais vantajoso do que doar em 2027: depende da legislação estadual, do tipo de bem e da data do fato gerador.");
+    el.innerHTML='<h4 style="margin-top:14px;color:#14283F">Pontos para discussão com advogado e especialista tributário</h4><ul class="cp-list">'+pts.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul>';
+  }else if(k==="inv"){
+    var q=S.sims.inv||{}, pts=[];
+    if(q.liq==="s") pts.push("Você pode precisar de liquidez em 12 meses: conferir vencimentos, prazos de resgate e carências, e evitar depender de ativos de longo prazo ou ilíquidos.");
+    if(q.conc==="s") pts.push("Há concentração em poucas instituições: revisar exposição por emissor e por instituição, inclusive em relação aos limites de cobertura do FGC.");
+    if(q.intl==="n") pts.push("Sem investimentos internacionais: avaliar, com seu assessor, se faz sentido reduzir a dependência de uma única economia e moeda.");
+    if(q.intl==="s") pts.push("Com investimentos internacionais: revisar custos, tributação, risco cambial e a regularização de declarações de bens no exterior, quando aplicável.");
+    if(q.custo==="n") pts.push("Custo total desconhecido: levantar taxas de administração, performance, corretagem, custódia e impostos para medir o retorno líquido.");
+    if(q.alin==="n") pts.push("Carteira possivelmente desalinhada aos objetivos: revisar perfil, horizonte e metas antes de qualquer mudança.");
+    if(!pts.length) pts.push(Object.keys(q).length?"Pelas respostas, não há pontos de atenção adicionais, e vale manter a revisão periódica.":"Responda às perguntas acima para ver os pontos de atenção.");
+    el.innerHTML='<h4 style="margin-top:14px;color:#14283F">Pontos de atenção</h4><ul class="cp-list">'+pts.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul><p class="cp-prem">Esta ferramenta não recomenda a compra ou a venda de ativos específicos. Qualquer decisão exige avaliação de perfil, adequação, risco, horizonte e demais informações.</p>';
+  }else if(k==="bal"){
+    var A=[["Investimentos","inv","#14283F"],["Imóveis","imo","#B89960"],["Participações","emp","#27866D"],["Outros ativos","out","#7e93ab"]], Pp=["fin","emprest","outd"];
+    var av=A.map(function(x){var v=chkMoney("bal",x[1]);return isNaN(v)?0:v}), pv=Pp.map(function(f){var v=chkMoney("bal",f);return isNaN(v)?0:v});
+    var b=calcBalanco(av,pv);
+    if(b.ativos===0&&b.passivos===0){el.innerHTML='<p class="cp-note">Preencha ao menos um valor para ver o balanço.</p>';return}
+    var h='<div class="cp-res" style="grid-template-columns:repeat(3,minmax(0,1fr))">'+R("Ativos totais",money(b.ativos))+R("Passivos totais",money(b.passivos))+R("Patrimônio líquido estimado",money(b.liquido),true)+'</div>';
+    if(b.ativos>0){
+      var C=2*Math.PI*44, off=0, arcs='';
+      A.forEach(function(x,i){var f=av[i]/b.ativos; if(f>0){arcs+='<circle cx="60" cy="60" r="44" fill="none" stroke="'+x[2]+'" stroke-width="22" stroke-dasharray="'+(f*C).toFixed(2)+' '+C.toFixed(2)+'" stroke-dashoffset="'+(-off*C).toFixed(2)+'" transform="rotate(-90 60 60)"/>'; off+=f}});
+      h+='<div class="cp-donut"><svg width="130" height="130" viewBox="0 0 120 120" role="img" aria-label="Composição dos ativos">'+arcs+'</svg><div class="cp-leg">'+A.map(function(x,i){return av[i]>0?'<div><i style="background:'+x[2]+'"></i>'+x[0]+': <b>'+PCT.format(av[i]/b.ativos*100)+'%</b></div>':''}).join('')+'</div></div>';
+      var top=0,ti=0; av.forEach(function(v,i){if(v>top){top=v;ti=i}});
+      if(top/b.ativos>=0.6) h+='<div class="cp-notice" style="margin-top:10px">Mais de 60% dos ativos informados estão concentrados em “'+A[ti][0]+'”. Vale discutir liquidez e diversificação.</div>';
+    }
+    if(b.liquido<0) h+='<div class="cp-notice" style="margin-top:10px">Os passivos informados superam os ativos. Revise os valores ou converse com seu assessor.</div>';
+    el.innerHTML=h+'<p class="cp-prem">Valores estimados, informados por você. O balanço não substitui avaliação patrimonial formal.</p>';
+  }else if(k==="div"){
+    var rows=(S.sims.div&&S.sims.div.rows)||[{n:"",v:"",r:""}], tot=0, ret=0, items='';
+    rows.forEach(function(r,i){
+      var dv=parseBRL(r.v), rr=parseBRL(r.r);
+      var ee=$("#dv-e-"+i); if(ee) ee.textContent=(r.v!==""&&(isNaN(dv)||dv<0))?"Valor inválido.":"";
+      var c=(r.v!==""&&!isNaN(dv)&&dv>=0)?calcDivRow(dv,isNaN(rr)?0:rr):null;
+      if(c){tot+=dv; ret+=c.retencao; items+='<div class="cp-r" style="margin-top:8px"><span>'+esc(r.n||("Empresa "+(i+1)))+'</span><b>'+(c.acima?"Retenção estimada: "+money(c.retencao):"Abaixo de R$ 50 mil: sem retenção por esta regra")+'</b>'+(r.r!==""&&!isNaN(rr)?'<span>Diferença frente ao informado como retido: '+money(c.diferenca)+'</span>':'')+'</div>'}
+    });
+    var h=items?'<div class="cp-res" style="margin-top:14px">'+R("Dividendos informados no mês",money(tot))+R("Retenção total estimada",money(ret),true)+'</div>'+items:'<p class="cp-note">Informe os dividendos de ao menos uma empresa.</p>';
+    el.innerHTML=h+'<p class="cp-prem"><b>Premissas:</b> retenção de 10% sobre o total pago por uma mesma pessoa jurídica a uma mesma pessoa física residente quando o valor do mês ultrapassa R$ 50.000 (Lei 15.270/2025). Existem exceções e regras de transição, e a regulamentação pode prever tratamentos específicos. Valide com a contabilidade.</p>';
+  }
+}
+function renderDivRows(){
+  var host=$("#div-rows"); if(!host) return;
+  var rows=(S.sims.div&&S.sims.div.rows)||[{n:"",v:"",r:""}];
+  host.innerHTML=rows.map(function(r,i){return '<div class="cp-dv-row"><div class="cp-f"><label for="dv-n-'+i+'">Empresa (opcional)</label><input id="dv-n-'+i+'" data-dv="'+i+'" data-f="n" placeholder="Identificador" value="'+esc(r.n)+'"></div><div class="cp-f"><label for="dv-v-'+i+'">Dividendos no mês</label><input id="dv-v-'+i+'" data-dv="'+i+'" data-f="v" inputmode="decimal" placeholder="R$ 0,00" value="'+esc(r.v)+'"><div class="err" id="dv-e-'+i+'"></div></div><div class="cp-f"><label for="dv-r-'+i+'">IR já retido (se houver)</label><input id="dv-r-'+i+'" data-dv="'+i+'" data-f="r" inputmode="decimal" placeholder="R$ 0,00" value="'+esc(r.r)+'"></div>'+(rows.length>1?'<button type="button" class="cp-btn ghost sm" data-deldiv="'+i+'" aria-label="Remover empresa">✕</button>':'<span></span>')+'</div>'}).join('');
+}
+function bindSim(m){
+  if(m.sim==="div") renderDivRows();
+  calcSim(m.sim);
+}
+
+/* ---------- ações do módulo ---------- */
+function openMod(id,scroll){
+  S.open=id; save();
+  $$(".cp-mod").forEach(function(e){var on=e.id==="mod-"+id; e.classList.toggle("open",on); var b=$(".cp-mod-h",e); if(b) b.setAttribute("aria-expanded",on)});
+  if(scroll){var el=$("#mod-"+id); if(el) setTimeout(function(){el.scrollIntoView({behavior:"smooth",block:"start"})},60)}
+}
+function setTask(id,s){
+  S.tasks[id]=s; save();
+  var box=$("#task-"+id); if(box){box.className="cp-task "+s; $$("button[data-task]",box).forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-s")===s)})}
+  renderProgress();
+}
+
+/* ---------- diagnóstico ---------- */
+function stepsFor(){
+  var P=S.profile, out=[], R=relevance();
+  function pend(m,i){return tstate(m+"t"+i)==="p"}
+  function add(tier,mod,txt){out.push({tier:tier,mod:mod,txt:txt})}
+  var m1=R.m1.tier, m2=R.m2.tier, m3=R.m3.tier, m4=R.m4.tier;
+  if((pend("m1",1)||pend("m1",2)||pend("m1",3)||pend("m1",4))&&m1!=="cont") add(m1,"m1",has(P.produtos,"pgbl")?"Você informou possuir PGBL e ainda não concluiu a verificação da sua contribuição. Recomenda-se calcular o limite de dedução disponível e avaliar a conveniência de um aporte antes do encerramento do ano, confirmando com a instituição a data de efetivação.":"Você pode ter rendimentos tributáveis que justifiquem avaliar o PGBL. Recomenda-se calcular o limite de dedução e estudar a conveniência do aporte antes do encerramento do ano.");
+  if((pend("m2",1)||pend("m2",2))&&(has(P.produtos,"vgbl")||m2!=="cont")) add(m2,"m2",has(P.produtos,"vgbl")?"Você informou possuir VGBL. Recomenda-se somar todos os aportes de 2026, em todas as seguradoras, e conferir o limite anual de R$ 600 mil antes de qualquer novo aporte.":"Vale entender como o VGBL e a escolha de beneficiários se encaixam no seu planejamento sucessório.");
+  if(pend("m2",3)||pend("m2",4)) if(has(P.produtos,"vgbl")||has(P.produtos,"pgbl")) add("media","m2","Revise os beneficiários e os percentuais indicados nos planos de previdência, especialmente se houve mudanças familiares.");
+  if((pend("m3",1)||pend("m3",2)||pend("m3",4))&&(m3!=="cont")) add(m3,"m3","Você informou ser sócio de empresa ou ter participação societária. Recomenda-se conferir as distribuições realizadas em 2026, as retenções eventualmente efetuadas e a possível incidência da tributação mínima, com apoio da contabilidade.");
+  if((pend("m4",1)||pend("m4",2)||pend("m4",4))&&m4!=="cont") add(m4,"m4",(P.renda==="r4"||P.renda==="r5")?"Seus rendimentos anuais informados estão acima de R$ 600 mil. Recomenda-se consolidar os rendimentos de 2026, identificar exclusões aplicáveis e estimar, com especialista, o possível imposto mínimo a ser apurado na declaração de 2027.":"Consolide seus rendimentos de 2026 e verifique, com apoio especializado, se a regra do imposto mínimo pode se aplicar.");
+  var m5=R.m5.tier; if((pend("m5",1)||pend("m5",2)||pend("m5",3)||pend("m5",5))&&m5!=="cont") add(m5,"m5","Atualize a relação de bens, os beneficiários e os documentos sucessórios. Converse com advogado e especialista tributário sobre os instrumentos adequados e consulte as regras de ITCMD do seu estado.");
+  else if(pend("m5",4)) add("cont","m5","Consulte as regras de ITCMD do estado relevante para a transmissão do seu patrimônio.");
+  var m6=R.m6.tier; if(pend("m6",1)||pend("m6",2)||pend("m6",3)||pend("m6",4)||pend("m6",5)) add(m6,"m6",has(P.produtos,"intl")?"Consolide todos os investimentos, inclusive os internacionais, e revise custos, tributação e concentração antes de definir a alocação de 2027.":"Consolide os investimentos de todas as instituições e revise distribuição, liquidez, custos e eficiência tributária para 2027.");
+  var m7=R.m7.tier; if(pend("m7",1)||pend("m7",2)||pend("m7",3)||pend("m7",4)||pend("m7",5)) add(m7,"m7","Atualize o patrimônio consolidado, as dívidas, o fluxo de caixa e os seguros, e defina objetivos financeiros para 2027.");
+  out.sort(function(a,b){return TIERRANK[a.tier]-TIERRANK[b.tier]});
+  return out;
+}
+function simSummary(){
+  var L=[], s=S.sims||{};
+  var pr=parseBRL(sv("pgbl","renda")), pa=parseBRL(sv("pgbl","aportes")), pd=parseBRL(sv("pgbl","adic"));
+  var r=(pr>=0)?calcPGBL(pr,pa>=0?pa:0,parseFloat(sv("pgbl","aliq")||"27.5"),pd>=0?pd:0):null;
+  if(r) L.push(["PGBL","Limite teórico de dedução "+money(r.limite)+"; espaço disponível "+money(r.espaco)+"; economia de IR estimada sobre o aporte complementar "+money(r.economia)+" (aproximação simplificada)."]);
+  var a=parseBRL(sv("vgbl","aportes")), n=parseBRL(sv("vgbl","novo")), okA=a>=0, okN=n>=0;
+  if(okA||okN){var v=calcVGBL(okA?a:0,okN?n:0); L.push(["VGBL","Total anual de aportes "+money(v.total)+"; excedente sobre R$ 600 mil "+money(v.excedente)+"; IOF total estimado "+money(v.iofTotal)+"; IOF incremental do novo aporte "+money(v.iofInc)+"."])}
+  var rd=parseBRL(sv("irpfm","rend")); if(rd>=0){var ex=parseBRL(sv("irpfm","excl")), ip=parseBRL(sv("irpfm","imp")); var q=calcIRPFM(rd,ex>=0?ex:0,ip>=0?ip:0,sv("irpfm","imp")!==""&&ip>=0); L.push(["Imposto mínimo","Base estimada "+money(q.base)+"; alíquota mínima estimada "+PCT.format(q.aliquota)+"%"+(q.completo?"; imposto adicional estimado "+money(q.adicional):"; imposto complementar não estimado por falta de dados.")])}
+  var rows=(s.div&&s.div.rows)||[], dt=0, dr=0, any=false; rows.forEach(function(x){var dv=parseBRL(x.v); if(!isNaN(dv)&&dv>=0){any=true; var c=calcDivRow(dv,parseBRL(x.r)||0); dt+=dv; dr+=c.retencao}});
+  if(any) L.push(["Dividendos","Dividendos informados no mês "+money(dt)+"; retenção total estimada "+money(dr)+"."]);
+  var bal=["inv","imo","emp","out"].map(function(f){return parseBRL(sv("bal",f))||0}), pas=["fin","emprest","outd"].map(function(f){return parseBRL(sv("bal",f))||0}), b=calcBalanco(bal,pas);
+  if(b.ativos||b.passivos) L.push(["Balanço patrimonial","Ativos "+money(b.ativos)+"; passivos "+money(b.passivos)+"; patrimônio líquido estimado "+money(b.liquido)+"."]);
+  return L;
+}
+function renderDiag(){
+  var t=totals(), mods=MODS.map(function(m){return {m:m,s:modStats(m)}});
+  var adv=mods.slice().filter(function(x){return x.s.pct!==null&&x.s.c>0}).sort(function(a,b){return b.s.pct-a.s.pct}).slice(0,2);
+  var att=mods.slice().filter(function(x){return x.s.p>0}).sort(function(a,b){return (a.s.pct===null?0:a.s.pct)-(b.s.pct===null?0:b.s.pct)}).slice(0,2);
+  var R=relevance(), h='';
+  h+='<div class="cp-stats" style="margin-top:16px"><div class="cp-stat g"><b>'+t.c+'</b><span>Concluídas</span></div><div class="cp-stat a"><b>'+t.p+'</b><span>Pendentes</span></div><div class="cp-stat"><b>'+t.n+'</b><span>Não se aplicam</span></div></div>';
+  h+='<p class="cp-lead" style="margin-top:12px">Conclusão entre tarefas aplicáveis: <b>'+(t.pct===null?"não calculável":t.pct+"%")+'</b> ('+t.c+' de '+t.ap+').</p>';
+  h+='<div class="cp-cols" style="margin-top:12px"><div class="cp-card" style="padding:14px"><h3 style="font-size:.9rem;color:#14283F">Módulos mais avançados</h3><ul class="cp-list">'+(adv.length?adv.map(function(x){return '<li>'+esc(x.m.curto)+' ('+x.s.pct+'%)</li>'}).join(''):'<li>Nenhum módulo com tarefas concluídas ainda.</li>')+'</ul></div><div class="cp-card" style="padding:14px;margin-top:0"><h3 style="font-size:.9rem;color:#14283F">Módulos que exigem maior atenção</h3><ul class="cp-list">'+(att.length?att.map(function(x){return '<li>'+esc(x.m.curto)+' ('+x.s.p+' pendente'+(x.s.p>1?'s':'')+')</li>'}).join(''):'<li>Nenhuma pendência.</li>')+'</ul></div></div>';
+  h+='<h2 class="cp-h2" style="margin-top:24px">Classificação de prioridades</h2><p class="cp-note" style="margin-top:0">Gerada por regras a partir do seu perfil e das suas respostas, sem pontuação financeira.</p>';
+  ["alta","media","cont"].forEach(function(tier){
+    var list=orderedMods().filter(function(o){return o.r.tier===tier});
+    h+='<div class="cp-eyebrow" style="margin-top:16px">'+TIERLAB[tier]+'</div>';
+    if(!list.length) h+='<p class="cp-note">Nenhum módulo nesta categoria.</p>';
+    list.forEach(function(o){var s=modStats(o.m); h+='<div class="cp-pr '+tier+'"><b>'+o.m.ic+' '+esc(o.m.curto)+'</b> <span class="cp-badge '+(s.done?"ok":tier)+'" style="margin-left:6px">'+(s.done?"Concluído":s.c+"/"+s.ap)+'</span><p>'+esc(o.r.why)+'</p></div>'});
+  });
+  var st=stepsFor();
+  h+='<h2 class="cp-h2" style="margin-top:26px">Próximas providências</h2>';
+  h+=st.length?st.map(function(x){var m=MODS.filter(function(q){return q.id===x.mod})[0]; return '<div class="cp-pr '+x.tier+'"><b>'+m.ic+' '+esc(m.curto)+'</b><p>'+esc(x.txt)+'</p></div>'}).join(''):'<div class="cp-notice ok">Não há providências pendentes pelas respostas atuais. Mantenha a revisão periódica e converse com seu assessor sobre eventuais dúvidas.</div>';
+  var sims=simSummary();
+  if(sims.length){h+='<h2 class="cp-h2" style="margin-top:26px">Resultados das simulações</h2>'+sims.map(function(x){return '<div class="cp-pr cont"><b>'+x[0]+'</b><p>'+esc(x[1])+'</p></div>'}).join('')}
+  h+='<p class="cp-note" style="margin-top:18px">Os resultados são estimativas baseadas nas informações fornecidas e nas premissas indicadas, e não substituem orientação jurídica, contábil, tributária ou avaliação individualizada de investimentos.</p>';
+  $("#cp-diag").innerHTML=h;
+}
+function nonSensitiveSummary(){
+  var t=totals(), pend=MODS.filter(function(m){return modStats(m).p>0}).map(function(m){return m.curto});
+  var R=relevance(), altos=MODS.filter(function(m){return R[m.id].tier==="alta"&&modStats(m).p>0}).map(function(m){return m.curto});
+  return "Olá! Fiz o Checklist Patrimonial 2026. Concluí "+t.c+" de "+t.ap+" itens aplicáveis"+(t.pct!==null?" ("+t.pct+"%)":"")+". "+(altos.length?"Módulos de prioridade alta com pendências: "+altos.join(", ")+". ":"")+(pend.length?"Temas com pendências: "+pend.join(", ")+". ":"Sem pendências nos módulos. ")+"Gostaria de conversar sobre os pontos de atenção.";
+}
+function toast(msg){var t=$("#cp-toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.remove("on")},3200)}
+function copyText(txt){
+  if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(txt).then(function(){toast("Resumo copiado. Cole na conversa com seu assessor.")}).catch(function(){fallbackCopy(txt)})}
+  fallbackCopy(txt);
+}
+function fallbackCopy(txt){
+  var ta=document.createElement("textarea"); ta.value=txt; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select();
+  var ok=false; try{ok=document.execCommand("copy")}catch(e){} document.body.removeChild(ta);
+  toast(ok?"Resumo copiado. Cole na conversa com seu assessor.":"Não foi possível copiar automaticamente. Selecione e copie o texto manualmente.");
+}
+function contactAssessor(){
+  var txt=nonSensitiveSummary();
+  if(CONFIG.WHATSAPP){window.open("https://wa.me/"+CONFIG.WHATSAPP+"?text="+encodeURIComponent(txt),"_blank","noopener"); return}
+  if(CONFIG.EMAIL){window.location.href="mailto:"+CONFIG.EMAIL+"?subject="+encodeURIComponent("Checklist Patrimonial 2026")+"&body="+encodeURIComponent(txt); return}
+  copyText(txt); toast("Contato não configurado: o resumo foi copiado para você enviar ao seu assessor.");
+}
+
+/* ---------- relatório de impressão ---------- */
+var LAB={perfil:{assal:"Assalariado",liberal:"Profissional liberal ou autônomo",empresario:"Empresário ou sócio",investidor:"Investidor",aposentado:"Aposentado",rural:"Produtor rural",outro:"Outro"}};
+function labelOf(qid,v){var q=QUIZ.filter(function(x){return x.id===qid})[0]; var o=q.opts.filter(function(x){return x[0]===v})[0]; return o?o[1]:v}
+function profLine(qid){var q=QUIZ.filter(function(x){return x.id===qid})[0]; if(S.profile.skip[qid]) return "Prefiro não informar"; var v=S.profile[qid]; if(q.multi) return v.length?v.map(function(x){return labelOf(qid,x)}).join(", "):"Não informado"; return v?labelOf(qid,v):"Não informado"}
+function buildPrint(){
+  var t=totals(), now=new Date().toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo"}), h='';
+  h+='<h1>Seu diagnóstico patrimonial de encerramento de 2026</h1><p><b>Checklist Patrimonial 2026</b> · Gerado em '+now+'</p>';
+  h+='<h2>Resumo do perfil informado</h2><table>'+QUIZ.map(function(q){return '<tr><th style="width:34%">'+q.t+'</th><td>'+esc(profLine(q.id))+'</td></tr>'}).join('')+'</table>';
+  h+='<h2>Visão geral</h2><p>Concluídas: <b>'+t.c+'</b> · Pendentes: <b>'+t.p+'</b> · Não se aplicam: <b>'+t.n+'</b> · Conclusão entre tarefas aplicáveis: <b>'+(t.pct===null?"não calculável":t.pct+"%")+'</b></p>';
+  h+='<h2>Checklist e estados</h2>';
+  orderedMods().forEach(function(o){
+    var m=o.m, s=modStats(m);
+    h+='<section><p><b>'+esc(m.t)+'</b> <span class="tag">['+TIERLAB[o.r.tier]+']</span></p><table><tr><th>Tarefa</th><th style="width:16%">Estado</th></tr>'+m.tasks.map(function(x,i){var st=tstate(m.id+"t"+(i+1)); return '<tr><td>'+esc(x)+'</td><td>'+(st==="c"?"Concluída":st==="n"?"Não se aplica":"Pendente")+'</td></tr>'}).join('')+'</table></section>';
+  });
+  var sims=simSummary();
+  h+='<h2>Resultados das simulações</h2>'+(sims.length?'<ul>'+sims.map(function(x){return '<li><b>'+x[0]+':</b> '+esc(x[1])+'</li>'}).join('')+'</ul>':'<p>Nenhuma simulação preenchida.</p>');
+  var pts=orderedMods().filter(function(o){return o.r.tier!=="cont"&&modStats(o.m).p>0});
+  h+='<h2>Principais pontos de atenção</h2>'+(pts.length?'<ul>'+pts.map(function(o){return '<li><b>'+esc(o.m.curto)+'</b> ('+TIERLAB[o.r.tier]+'): '+esc(o.r.why)+'</li>'}).join('')+'</ul>':'<p>Sem pontos de prioridade alta ou média pendentes.</p>');
+  var st=stepsFor();
+  h+='<h2>Próximas providências</h2>'+(st.length?'<ol>'+st.map(function(x){return '<li>'+esc(x.txt)+'</li>'}).join('')+'</ol>':'<p>Sem providências pendentes pelas respostas atuais.</p>');
+  h+='<h2>Notas metodológicas e limitações</h2><p>Os resultados são estimativas baseadas nas informações fornecidas e nas premissas indicadas em cada simulador. Não substituem orientação jurídica, contábil, tributária ou avaliação individualizada de investimentos. As prioridades são geradas por regras simples a partir das respostas. Última revisão normativa: '+CONFIG.REVISAO_NORMATIVA+'. Principais referências: Lei 9.250/1995; Lei 15.270/2025; Decreto 12.499/2025; legislação estadual de ITCMD. As informações permanecem neste dispositivo e nada foi enviado automaticamente.</p>';
+  h+='<h2>Identificação profissional</h2><p><b>Fábio Carlucci</b> · Assessor de Investimentos · Manchester Investimentos | XP Investimentos</p>';
+  $("#cp-print").innerHTML=h;
+}
+
+/* ============ EVENTOS ============ */
+function init(){
+  load(); storageOK=storageOK&&testStorage();
+  msgStore();
+  if(CONFIG.LOGO_URL){var lg=$("#cp-logo"); lg.src=CONFIG.LOGO_URL; lg.classList.add("on")}
+  $("#cp-foot").innerHTML='<b>Aviso:</b> esta ferramenta possui caráter exclusivamente informativo e educacional. Os resultados apresentados são estimativas baseadas nas informações fornecidas e nas premissas indicadas. Não substituem orientação jurídica, contábil, tributária ou avaliação individualizada de investimentos. Última revisão normativa: '+CONFIG.REVISAO_NORMATIVA+'.';
+  renderHome(); renderNav(); renderProgress();
+  go(S.started?"check":"home");
+
+  document.addEventListener("click",function(e){
+    var t=e.target; if(!t.closest) return;
+    var b;
+    if((b=t.closest("[data-go]"))){go(b.getAttribute("data-go")); return}
+    if((b=t.closest("[data-mod]"))){S.open=b.getAttribute("data-mod"); save(); go("check",S.open); return}
+    if((b=t.closest("[data-toggle]"))){var id=b.getAttribute("data-toggle"); if(S.open===id){S.open="";save();$$(".cp-mod").forEach(function(x){x.classList.remove("open")}); b.setAttribute("aria-expanded","false")}else openMod(id,false); return}
+    if((b=t.closest("[data-task]"))){setTask(b.getAttribute("data-task"),b.getAttribute("data-s")); return}
+    if((b=t.closest("[data-q]"))){
+      var qid=b.getAttribute("data-q"), v=b.getAttribute("data-v"), q=QUIZ.filter(function(x){return x.id===qid})[0], P=S.profile;
+      if(v==="__skip"){P.skip[qid]=!P.skip[qid]; if(P.skip[qid]){P[qid]=q.multi?[]:""}}
+      else{
+        P.skip[qid]=false;
+        if(q.multi){var i=P[qid].indexOf(v); if(i>-1)P[qid].splice(i,1); else P[qid].push(v)}
+        else P[qid]=(P[qid]===v)?"":v;
+      }
+      save(); renderQuiz(); renderNav(); return;
+    }
+    if((b=t.closest("[data-yn]"))){setsv(b.getAttribute("data-yn"),b.getAttribute("data-f"),b.getAttribute("data-v")); $$('[data-yn="'+b.getAttribute("data-yn")+'"][data-f="'+b.getAttribute("data-f")+'"]').forEach(function(x){x.setAttribute("aria-pressed",x===b)}); calcSim(b.getAttribute("data-yn")); return}
+    if((b=t.closest("[data-adddiv]"))){S.sims.div=S.sims.div||{rows:[{n:"",v:"",r:""}]}; S.sims.div.rows.push({n:"",v:"",r:""}); save(); renderDivRows(); calcSim("div"); return}
+    if((b=t.closest("[data-deldiv]"))){S.sims.div.rows.splice(+b.getAttribute("data-deldiv"),1); save(); renderDivRows(); calcSim("div"); return}
+    if((b=t.closest(".cp-i"))){
+      var nxt=b.nextElementSibling, open=nxt&&nxt.classList&&nxt.classList.contains("cp-pop");
+      $$(".cp-pop").forEach(function(p){p.parentNode.removeChild(p)}); $$(".cp-i").forEach(function(x){x.setAttribute("aria-expanded","false")});
+      if(!open){var pop=document.createElement("div"); pop.className="cp-pop"; pop.setAttribute("role","note"); pop.textContent=GLOSS[b.getAttribute("data-g")]||""; b.parentNode.insertBefore(pop,b.nextSibling); b.setAttribute("aria-expanded","true")}
+      return;
+    }
+  });
+  document.addEventListener("input",function(e){
+    var t=e.target;
+    if(t.getAttribute&&t.getAttribute("data-sim")){var k=t.getAttribute("data-sim"); setsv(k,t.getAttribute("data-f"),t.value); calcSim(k)}
+    if(t.getAttribute&&t.getAttribute("data-dv")!==null&&t.hasAttribute("data-dv")){var i=+t.getAttribute("data-dv"); S.sims.div=S.sims.div||{rows:[{n:"",v:"",r:""}]}; S.sims.div.rows[i][t.getAttribute("data-f")]=t.value; save(); calcSim("div")}
+  });
+  document.addEventListener("change",function(e){
+    var t=e.target;
+    if(t.getAttribute&&t.getAttribute("data-sim")&&t.tagName==="SELECT"){setsv(t.getAttribute("data-sim"),t.getAttribute("data-f"),t.value); calcSim(t.getAttribute("data-sim"))}
+  });
+  document.addEventListener("focusout",function(e){
+    var t=e.target; if(!t||!t.getAttribute) return;
+    if(t.hasAttribute("data-sim")&&t.tagName==="INPUT"&&t.inputMode==="decimal"){var v=parseBRL(t.value); if(!isNaN(v)&&v>=0){t.value=money(v)}}
+    if(t.hasAttribute("data-dv")&&(t.getAttribute("data-f")==="v"||t.getAttribute("data-f")==="r")){var v2=parseBRL(t.value); if(!isNaN(v2)&&v2>=0){t.value=money(v2); var i=+t.getAttribute("data-dv"); S.sims.div.rows[i][t.getAttribute("data-f")]=t.value; save()}}
+  });
+  $("#cp-start").addEventListener("click",function(){S.started=true;save();go("perfil")});
+  $("#cp-go-check").addEventListener("click",function(){S.started=true;save();go("check")});
+  $("#cp-to-check").addEventListener("click",function(){S.started=true;save();go("check")});
+  $("#cp-skip-q").addEventListener("click",function(){S.started=true;save();go("check")});
+  $("#cp-to-diag").addEventListener("click",function(){go("diag")});
+  $("#cp-pdf").addEventListener("click",function(){buildPrint(); setTimeout(function(){window.print()},80)});
+  $("#cp-copy").addEventListener("click",function(){copyText(nonSensitiveSummary())});
+  $("#cp-copy2").addEventListener("click",function(){copyText(nonSensitiveSummary())});
+  $("#cp-contact").addEventListener("click",contactAssessor);
+  $("#cp-clear").addEventListener("click",function(){$("#cp-modal").classList.add("on")});
+  $("#cp-no").addEventListener("click",function(){$("#cp-modal").classList.remove("on")});
+  $("#cp-yes").addEventListener("click",function(){
+    try{localStorage.removeItem(CONFIG.STORAGE_KEY)}catch(e){}
+    S=blank(); $("#cp-modal").classList.remove("on"); renderHome(); go("home"); toast("Dados apagados deste dispositivo.");
+  });
+  window.addEventListener("beforeprint",buildPrint);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"){$("#cp-modal").classList.remove("on")}});
+}
+function testStorage(){try{var k="__cp_t";localStorage.setItem(k,"1");localStorage.removeItem(k);return true}catch(e){return false}}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
+
+/* exposição mínima para testes automatizados */
+window.__CP_TEST__={parseBRL:parseBRL,calcPGBL:calcPGBL,calcVGBL:calcVGBL,calcDivRow:calcDivRow,aliquotaIRPFM:aliquotaIRPFM,calcIRPFM:calcIRPFM,calcBalanco:calcBalanco,diasAte:diasAte,totalTasks:TOTAL_TASKS};
+})();
+</script>
+</body>
+</html>
