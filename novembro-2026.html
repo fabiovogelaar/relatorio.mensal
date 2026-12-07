@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatório Mensal — Novembro 2026 | Fábio Carlucci</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DBQSDSDRF3"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-DBQSDSDRF3");</script>
+<style>
+  :root {
+    --verde-escuro: #1a2e25;
+    --dourado: #c9a84c;
+    --dourado-claro: #e2c47a;
+    --creme: #f5ede0;
+    --texto-claro: rgba(245,237,224,0.85);
+    --texto-muted: rgba(245,237,224,0.45);
+    --azul: #4a90d9;
+    --verde-gain: #3dbf8a;
+    --vermelho: #c94545;
+    --laranja: #e07a35;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background-color: var(--verde-escuro); color: var(--creme); font-family: "Jost", sans-serif; font-weight: 300; overflow-x: hidden; }
+  body::before {
+    content: ""; position: fixed; inset: 0;
+    background-image: radial-gradient(ellipse at 15% 15%, rgba(201,168,76,0.07) 0%, transparent 55%), radial-gradient(ellipse at 85% 85%, rgba(47,82,64,0.4) 0%, transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0;
+  }
+  .back-link { position: relative; z-index: 10; display: inline-flex; align-items: center; gap: 8px; padding: 28px 8%; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--texto-muted); text-decoration: none; transition: color 0.2s; }
+  .back-link:hover { color: var(--dourado); }
+  .back-link::before { content: "←"; font-size: 0.9rem; }
+  .hero { position: relative; z-index: 1; padding: 20px 8% 64px; border-bottom: 1px solid rgba(201,168,76,0.15); }
+  .hero-tag { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.35em; text-transform: uppercase; color: var(--dourado); display: flex; align-items: center; gap: 12px; margin-bottom: 20px; opacity: 0; animation: fadeUp 0.7s ease 0.1s forwards; }
+  .hero-tag::before { content: ""; width: 30px; height: 1px; background: var(--dourado); }
+  .hero-eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--texto-muted); margin-bottom: 16px; opacity: 0; animation: fadeUp 0.7s ease 0.2s forwards; }
+  h1 { font-family: "Cormorant Garamond", serif; font-size: clamp(3rem, 8vw, 6rem); font-weight: 300; line-height: 1.05; color: var(--creme); opacity: 0; animation: fadeUp 0.7s ease 0.3s forwards; }
+  h1 strong { font-weight: 700; color: var(--dourado-claro); display: block; }
+  .hero-month { font-size: clamp(0.8rem, 2vw, 0.95rem); letter-spacing: 0.3em; text-transform: uppercase; color: var(--texto-muted); margin-top: 16px; opacity: 0; animation: fadeUp 0.7s ease 0.5s forwards; }
+  .hero-assinatura { margin-top: 36px; opacity: 0; animation: fadeUp 0.7s ease 0.65s forwards; }
+  .assinatura-svg { width: 140px; height: auto; opacity: 0.85; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .section { position: relative; z-index: 1; padding: 64px 8%; max-width: 900px; margin: 0 auto; }
+  .section-tag { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.35em; text-transform: uppercase; color: var(--dourado); display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .section-tag::before { content: ""; width: 30px; height: 1px; background: var(--dourado); }
+  .section-title { font-family: "Cormorant Garamond", serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 600; line-height: 1.15; color: var(--creme); margin-bottom: 36px; }
+  .divider { width: calc(100% - 16%); height: 1px; margin: 0 8%; background: linear-gradient(90deg, rgba(201,168,76,0.3) 0%, transparent 100%); }
+  .pills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 580px) { .pills-grid { grid-template-columns: 1fr; } }
+  .pill { background: rgba(255,255,255,0.03); border: 1px solid rgba(201,168,76,0.2); border-left: 3px solid var(--dourado); border-radius: 4px; padding: 20px 22px; transition: background 0.3s, transform 0.3s; }
+  .pill:hover { background: rgba(201,168,76,0.07); transform: translateY(-2px); }
+  .pill-icon { font-size: 1.1rem; margin-bottom: 7px; display: block; }
+  .pill-title { font-weight: 600; font-size: 0.75rem; letter-spacing: 0.08em; color: var(--dourado); margin-bottom: 7px; }
+  .pill-text { font-size: 0.88rem; color: var(--texto-claro); line-height: 1.65; }
+  .block { margin-bottom: 40px; }
+  .block-title { font-family: "Cormorant Garamond", serif; font-size: 1.35rem; font-weight: 600; color: var(--dourado-claro); margin-bottom: 10px; border-bottom: 1px solid rgba(201,168,76,0.15); padding-bottom: 8px; }
+  .block-text { font-size: 0.95rem; color: var(--texto-claro); line-height: 1.85; }
+  .block-text strong { font-weight: 600; color: var(--creme); }
+  .implicacao { margin-top: 12px; padding: 14px 18px; background: rgba(201,168,76,0.07); border-left: 2px solid rgba(201,168,76,0.4); border-radius: 2px; font-size: 0.86rem; color: var(--texto-claro); line-height: 1.7; }
+  .implicacao strong { color: var(--dourado); font-weight: 600; }
+
+  .inflacao-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+  @media (max-width: 480px) { .inflacao-grid { grid-template-columns: 1fr; } }
+  .inflacao-card { border-radius: 6px; padding: 18px 16px; text-align: center; background: rgba(61,191,138,0.07); border: 1px solid rgba(61,191,138,0.2); }
+  .inflacao-label { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--verde-gain); margin-bottom: 8px; }
+  .inflacao-val { font-family: "Cormorant Garamond", serif; font-size: 1.8rem; font-weight: 700; color: var(--verde-gain); line-height: 1; margin-bottom: 4px; }
+  .inflacao-desc { font-size: 0.75rem; color: var(--texto-muted); line-height: 1.4; }
+
+  .desemprego-card { background: linear-gradient(135deg, rgba(201,168,76,0.12) 0%, rgba(47,82,64,0.3) 100%); border: 1px solid rgba(201,168,76,0.3); border-radius: 8px; padding: 24px 28px; margin: 24px 0; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+  .desemprego-number { font-family: "Cormorant Garamond", serif; font-size: 3rem; font-weight: 700; color: var(--dourado); line-height: 1; }
+  .desemprego-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--texto-muted); margin-top: 4px; }
+  .desemprego-desc { font-size: 0.88rem; color: var(--texto-claro); line-height: 1.7; flex: 1; min-width: 200px; }
+
+  .fed-box { background: rgba(74,144,217,0.07); border: 1px solid rgba(74,144,217,0.2); border-left: 3px solid var(--azul); border-radius: 4px; padding: 24px 26px; margin: 24px 0; }
+  .fed-title { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--azul); margin-bottom: 12px; }
+  .fed-votos { display: flex; align-items: center; gap: 16px; margin-top: 12px; flex-wrap: wrap; }
+  .fed-voto-bloco { text-align: center; }
+  .fed-voto-num { font-family: "Cormorant Garamond", serif; font-size: 2rem; font-weight: 700; line-height: 1; }
+  .fed-voto-bloco.manter .fed-voto-num { color: var(--verde-gain); }
+  .fed-voto-bloco.subir .fed-voto-num { color: #e07070; }
+  .fed-voto-label { font-size: 0.68rem; color: var(--texto-muted); margin-top: 4px; max-width: 120px; }
+
+  .copom-box { background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.22); border-left: 3px solid var(--dourado); border-radius: 4px; padding: 24px 26px; margin: 24px 0; }
+  .copom-title { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dourado); margin-bottom: 14px; }
+  .copom-serie { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .copom-item { flex: 1; min-width: 90px; text-align: center; background: rgba(0,0,0,0.15); border-radius: 6px; padding: 12px 8px; }
+  .copom-item.atual { background: rgba(201,168,76,0.18); border: 1px solid rgba(201,168,76,0.4); }
+  .copom-mes { font-size: 0.6rem; color: var(--texto-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .copom-val { font-family: "Cormorant Garamond", serif; font-size: 1.15rem; font-weight: 700; color: var(--dourado-claro); margin-top: 3px; }
+
+  .bc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 24px 0; }
+  @media (max-width: 560px) { .bc-grid { grid-template-columns: 1fr 1fr; } }
+  .bc-card { border-radius: 6px; padding: 16px 12px; text-align: center; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); }
+  .bc-pais { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--texto-muted); margin-bottom: 6px; }
+  .bc-acao { font-size: 0.78rem; font-weight: 600; margin-bottom: 4px; color: var(--dourado); }
+  .bc-taxa { font-size: 0.68rem; color: var(--texto-muted); }
+
+  .mercado-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+  @media (max-width: 480px) { .mercado-grid { grid-template-columns: 1fr; } }
+  .mercado-card { border-radius: 6px; padding: 18px 16px; text-align: center; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
+  .mercado-label { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--texto-muted); margin-bottom: 8px; }
+  .mercado-val { font-family: "Cormorant Garamond", serif; font-size: 1.7rem; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+  .mercado-val.neg { color: #e07070; }
+  .mercado-val.pos { color: var(--verde-gain); }
+  .mercado-desc { font-size: 0.74rem; color: var(--texto-muted); line-height: 1.4; }
+
+  .nvidia-box { background: rgba(74,144,217,0.07); border: 1px solid rgba(74,144,217,0.2); border-left: 3px solid var(--azul); border-radius: 4px; padding: 24px 26px; margin: 24px 0; }
+  .nvidia-title { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--azul); margin-bottom: 14px; }
+  .nvidia-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+  @media (max-width: 500px) { .nvidia-grid { grid-template-columns: 1fr; } }
+  .nvidia-item { background: rgba(0,0,0,0.15); border-radius: 6px; padding: 14px 10px; text-align: center; }
+  .nvidia-val { font-family: "Cormorant Garamond", serif; font-size: 1.3rem; font-weight: 700; color: #7db3ea; line-height: 1; margin-bottom: 4px; }
+  .nvidia-label { font-size: 0.66rem; color: var(--texto-muted); line-height: 1.35; }
+
+  .alert-box { border-radius: 6px; padding: 22px 24px; margin-bottom: 28px; }
+  .alert-box.info { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
+  .alert-box.ai { background: rgba(74,144,217,0.07); border: 1px solid rgba(74,144,217,0.2); border-left: 3px solid var(--azul); }
+  .alert-title { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; }
+  .alert-box.info .alert-title { color: var(--dourado); }
+  .alert-box.ai .alert-title { color: var(--azul); }
+  .alert-text { font-size: 0.9rem; color: var(--texto-claro); line-height: 1.75; }
+
+  .destaques-list { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+  .destaque-item { display: flex; align-items: flex-start; gap: 16px; padding: 18px 20px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 5px; transition: border-color 0.25s, background 0.25s; }
+  .destaque-item:hover { border-color: rgba(201,168,76,0.2); background: rgba(201,168,76,0.04); }
+  .destaque-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+  .destaque-titulo { font-size: 0.8rem; font-weight: 600; color: var(--dourado); margin-bottom: 4px; }
+  .destaque-desc { font-size: 0.84rem; color: var(--texto-claro); line-height: 1.6; }
+
+  .glossario-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
+  @media (max-width: 580px) { .glossario-grid { grid-template-columns: 1fr; } }
+  .glossario-item { padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .glossario-term { font-weight: 600; font-size: 0.78rem; color: var(--dourado); margin-bottom: 4px; }
+  .glossario-def { font-size: 0.8rem; color: var(--texto-muted); line-height: 1.6; }
+
+  .side-nav { position: fixed; right: 24px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 12px; z-index: 100; }
+  .side-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(201,168,76,0.3); transition: background 0.3s, transform 0.3s; cursor: pointer; }
+  .side-dot.active { background: var(--dourado); transform: scale(1.5); }
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+  footer { position: relative; z-index: 1; border-top: 1px solid rgba(201,168,76,0.12); padding: 40px 8%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  .footer-name { font-family: "Cormorant Garamond", serif; font-size: 1.1rem; font-weight: 300; color: var(--texto-muted); }
+  .footer-contact { font-size: 0.75rem; color: rgba(245,237,224,0.25); line-height: 1.9; text-align: right; }
+  .footer-contact a { color: var(--dourado); text-decoration: none; }
+  @media (max-width: 768px) { .side-nav { display: none; } .hero,.section { padding-left: 5%; padding-right: 5%; } footer { padding: 32px 5%; flex-direction: column; } .footer-contact { text-align: left; } .desemprego-card { flex-direction: column; gap: 16px; } }
+
+  .grafico-wrap { background: rgba(10,20,16,0.7); border: 1px solid rgba(201,168,76,0.18); border-radius: 12px; padding: 24px 20px 16px; margin: 28px 0; }
+  .grafico-titulo { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dourado); margin-bottom: 4px; }
+  .grafico-sub { font-size: 0.74rem; color: var(--texto-muted); margin-bottom: 14px; }
+  .grafico-nota { font-size: 0.64rem; color: rgba(245,237,224,0.28); margin-top: 10px; line-height: 1.5; }
+  .ch-svg { width: 100%; height: auto; display: block; }
+  .tl { margin: 26px 0 8px; }
+  .tl-item { position: relative; padding-left: 34px; padding-bottom: 22px; border-left: 2px solid rgba(201,168,76,0.25); }
+  .tl-item:last-child { border-left-color: transparent; padding-bottom: 0; }
+  .tl-dot { position: absolute; left: -9px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--dourado); border: 3px solid var(--verde-escuro); }
+  .tl-item.up .tl-dot { background: #5fd0a6; } .tl-item.dn .tl-dot { background: #e07070; }
+  .tl-data { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--texto-muted); margin-bottom: 2px; }
+  .tl-tit { font-family: "Cormorant Garamond", serif; font-size: 1.12rem; font-weight: 700; color: var(--dourado-claro); margin-bottom: 3px; }
+  .tl-txt { font-size: 0.84rem; color: var(--texto-claro); line-height: 1.6; }
+  .rk-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .rk-nome { flex: 0 0 130px; font-size: 0.76rem; color: var(--texto-claro); }
+  .rk-track { flex: 1; height: 24px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; }
+  .rk-fill { height: 100%; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; }
+  .rk-val { font-size: 0.72rem; font-weight: 700; color: #14261d; }
+  .c-neg { background: linear-gradient(90deg, #c94545, #e07070); } .c-pos { background: linear-gradient(90deg, #2f8f6f, #5fd0a6); } .c-neu { background: linear-gradient(90deg, #6e7672, #9aa19d); }
+  .upd-tag { display: inline-block; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--azul); border: 1px solid rgba(74,144,217,0.4); padding: 3px 8px; border-radius: 3px; margin-bottom: 14px; }
+  .data-base { margin-top: 18px; font-size: 0.7rem; color: var(--texto-muted); letter-spacing: 0.08em; opacity: 0; animation: fadeUp 0.7s ease 0.55s forwards; }
+</style>
+</head>
+<body>
+<nav class="side-nav">
+  <div class="side-dot active" data-section="hero"></div>
+  <div class="side-dot" data-section="resumo"></div>
+  <div class="side-dot" data-section="nacional"></div>
+  <div class="side-dot" data-section="global"></div>
+  <div class="side-dot" data-section="destaques"></div>
+  <div class="side-dot" data-section="glossario"></div>
+</nav>
+<a class="back-link" href="index.html">Voltar</a>
+<section class="hero" id="hero">
+  <div class="hero-tag">Relatório Mensal · Ficus Capital</div>
+  <div class="hero-eyebrow">Fábio Carlucci</div>
+  <h1>O que aconteceu<br><strong>em novembro?</strong></h1>
+  <p class="hero-month">Novembro de 2026</p>
+  <div class="data-base">Data-base: 30/11/2026</div>
+  <div class="hero-assinatura">
+    <svg class="assinatura-svg" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 40 C20 20, 35 15, 50 30 C60 40, 55 50, 45 48 C35 46, 38 35, 50 28 C65 20, 80 22, 90 32 C100 42, 95 52, 85 50 C75 48, 77 38, 88 30 C100 22, 118 20, 130 35 C140 48, 135 55, 122 52" stroke="rgba(201,168,76,0.8)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M128 30 C138 18, 155 15, 168 25 C178 32, 180 42, 172 48" stroke="rgba(201,168,76,0.8)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <path d="M8 50 L195 50" stroke="rgba(201,168,76,0.2)" stroke-width="0.5"/>
+      <text x="8" y="58" font-family="Georgia, serif" font-size="7" fill="rgba(201,168,76,0.5)" letter-spacing="1">Fabio Carlucci</text>
+    </svg>
+  </div>
+</section>
+
+<div class="divider"></div>
+<section class="section fade-in" id="resumo">
+  <div class="section-tag">01</div>
+  <h2 class="section-title">Resumo<br>Executivo</h2>
+  <p class="block-text" style="margin-bottom:26px;">Novembro foi um mês de contrastes. No Brasil, a bolsa se recuperou e os prêmios de risco cederam em parte, com a escolha da futura equipe econômica no centro das atenções. No exterior, a inflação americana persistente, a perspectiva de juros altos e as dúvidas sobre os investimentos em inteligência artificial provocaram correção nas principais bolsas. Os mercados passaram a diferenciar expectativas de mudanças concretas: o Brasil foi premiado pela perspectiva de maior disciplina fiscal, enquanto o exterior exigiu evidências de retorno sobre os grandes investimentos em tecnologia.</p>
+  <div class="pills-grid">
+    <div class="pill fade-in"><span class="pill-icon">🧑‍💼</span><div class="pill-title">Trabuco indicado para a Fazenda</div><div class="pill-text">Anunciado em 26 de novembro, o presidente do conselho do Bradesco assume o ministério em janeiro de 2027. A escolha melhorou as expectativas fiscais.</div></div>
+    <div class="pill fade-in"><span class="pill-icon">📈</span><div class="pill-title">Ibovespa sobe 6,21% no mês</div><div class="pill-text">Fechou novembro aos 178.348 pontos, o melhor mês desde janeiro. No ano, o índice acumula alta de cerca de 10,7%.</div></div>
+    <div class="pill fade-in"><span class="pill-icon">💵</span><div class="pill-title">Dólar avança 2,28% e fecha a R$ 5,57</div><div class="pill-text">Mesmo com a queda forte na semana da indicação, o câmbio terminou o mês em alta, o que mostra uma melhora de confiança ainda seletiva.</div></div>
+    <div class="pill fade-in"><span class="pill-icon">🏦</span><div class="pill-title">Selic mantida em 13,75%</div><div class="pill-text">O Copom interrompeu os cortes em 4 de novembro, por unanimidade, diante de câmbio, expectativas de inflação e incertezas fiscais.</div></div>
+    <div class="pill fade-in"><span class="pill-icon">🇺🇸</span><div class="pill-title">Ata do Fed aponta mais aperto</div><div class="pill-text">A maioria dos dirigentes vê necessidade de nova alta de juros. S&amp;P 500 caiu cerca de 3,2% e Nasdaq, cerca de 3,8%.</div></div>
+    <div class="pill fade-in"><span class="pill-icon">🛢️</span><div class="pill-title">Petróleo recua quase 19%</div><div class="pill-text">O Brent devolveu parte da alta de outubro, aliviando a pressão inflacionária, embora os riscos geopolíticos sigam elevados.</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+<section class="section fade-in" id="nacional">
+  <div class="section-tag">02</div>
+  <h2 class="section-title">Visão<br>Nacional</h2>
+
+  <div class="block fade-in">
+    <div class="block-title">Da desconfiança ao alívio fiscal</div>
+    <p class="block-text">Depois da forte desvalorização de outubro, os investidores passaram a concentrar a atenção na equipe econômica que conduzirá o país a partir de 2027. O ponto de partida foi de desconfiança: a reeleição do presidente Lula havia aumentado as dúvidas sobre a capacidade do governo de estabilizar a dívida, controlar despesas e reduzir o custo de financiamento. A curva de juros incorporava prêmios elevados, e câmbio e bolsa oscilavam com força.</p>
+    <div class="tl">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-data">4 de novembro</div><div class="tl-tit">Copom mantém a Selic</div><div class="tl-txt">Decisão unânime de manter a taxa em 13,75% ao ano, interrompendo o ciclo de cortes.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-data">12 de novembro</div><div class="tl-tit">IPCA de outubro: 0,14%</div><div class="tl-txt">Forte desaceleração frente aos 0,82% de setembro, com energia, combustíveis e passagens aéreas em queda.</div></div>
+      <div class="tl-item up"><div class="tl-dot"></div><div class="tl-data">26 de novembro</div><div class="tl-tit">Trabuco na Fazenda</div><div class="tl-txt">O Ibovespa subiu 6,07% no dia, a 176.800 pontos, a maior alta diária desde o pregão seguinte ao primeiro turno. O dólar recuou a R$ 5,74 naquele pregão.</div></div>
+      <div class="tl-item up"><div class="tl-dot"></div><div class="tl-data">30 de novembro · fechamento</div><div class="tl-tit">Melhor mês desde janeiro</div><div class="tl-txt">Ibovespa em 178.348 pontos (+6,21% no mês). O dólar subiu 0,97% no último pregão, a R$ 5,57, interrompendo cinco quedas seguidas.</div></div>
+    </div>
+  </div>
+
+  <div class="grafico-wrap fade-in">
+    <div class="grafico-titulo">Ibovespa em novembro</div>
+    <div class="grafico-sub">Pontos de fechamento em datas-chave</div>
+    <svg class="ch-svg" viewBox="0 0 900 310" xmlns="http://www.w3.org/2000/svg">
+<line x1="60" y1="270" x2="860" y2="270" stroke="rgba(255,255,255,0.06)"/><text x="54" y="273" font-size="9" text-anchor="end" fill="rgba(245,237,224,0.4)">165 mil</text>
+<line x1="60" y1="230" x2="860" y2="230" stroke="rgba(255,255,255,0.06)"/><text x="54" y="233" font-size="9" text-anchor="end" fill="rgba(245,237,224,0.4)">170 mil</text>
+<line x1="60" y1="190" x2="860" y2="190" stroke="rgba(255,255,255,0.06)"/><text x="54" y="193" font-size="9" text-anchor="end" fill="rgba(245,237,224,0.4)">175 mil</text>
+<line x1="60" y1="150" x2="860" y2="150" stroke="rgba(255,255,255,0.06)"/><text x="54" y="153" font-size="9" text-anchor="end" fill="rgba(245,237,224,0.4)">180 mil</text>
+<polyline points="90,246.6 320,256.6 550,175.6 780,163.2" fill="none" stroke="#e2c47a" stroke-width="3" stroke-linejoin="round"/>
+<line x1="320" y1="256.6" x2="550" y2="175.6" stroke="#5fd0a6" stroke-width="3"/>
+<circle cx="90" cy="246.6" r="5.5" fill="#e2c47a"/><text x="90" y="232.6" font-size="12" font-weight="700" text-anchor="middle" fill="#f5ede0">167,9 mil</text><text x="90" y="296" font-size="10" text-anchor="middle" fill="rgba(245,237,224,0.5)">30/10</text>
+<circle cx="320" cy="256.6" r="5.5" fill="#e2c47a"/><text x="320" y="242.6" font-size="12" font-weight="700" text-anchor="middle" fill="#f5ede0">≈ 166,7 mil</text><text x="320" y="296" font-size="10" text-anchor="middle" fill="rgba(245,237,224,0.5)">25/11</text>
+<circle cx="550" cy="175.6" r="5.5" fill="#e2c47a"/><text x="550" y="161.6" font-size="12" font-weight="700" text-anchor="middle" fill="#f5ede0">176,8 mil</text><text x="550" y="296" font-size="10" text-anchor="middle" fill="rgba(245,237,224,0.5)">26/11</text>
+<circle cx="780" cy="163.2" r="5.5" fill="#e2c47a"/><text x="780" y="149.2" font-size="12" font-weight="700" text-anchor="middle" fill="#f5ede0">178,3 mil</text><text x="780" y="296" font-size="10" text-anchor="middle" fill="rgba(245,237,224,0.5)">30/11</text>
+<text x="435" y="200" font-size="11" font-weight="700" fill="#5fd0a6" text-anchor="middle">+6,07% em 26/11</text><text x="435" y="214" font-size="9" fill="rgba(245,237,224,0.5)" text-anchor="middle">efeito Trabuco</text>
+</svg>
+    <div class="grafico-nota">Fechamentos de 30/10, 26/11 e 30/11 conforme a B3. O nível de 25/11 é calculado a partir da alta de 6,07% de 26/11 e é aproximado.</div>
+  </div>
+
+  <div class="mercado-grid">
+    <div class="mercado-card"><div class="mercado-label">Ibovespa · mês</div><div class="mercado-val pos">+6,21%</div><div class="mercado-desc">178.348 pontos · melhor mês desde jan/2026</div></div>
+    <div class="mercado-card"><div class="mercado-label">Dólar · mês</div><div class="mercado-val neg">+2,28%</div><div class="mercado-desc">Fechou a R$ 5,57</div></div>
+    <div class="mercado-card"><div class="mercado-label">Ibovespa · 26/11</div><div class="mercado-val pos">+6,07%</div><div class="mercado-desc">Maior alta diária desde o 1º turno</div></div>
+    <div class="mercado-card"><div class="mercado-label">Fluxo estrangeiro</div><div class="mercado-val neg">−R$ 10,2 bi</div><div class="mercado-desc">Saldo na bolsa até 26/11</div></div>
+  </div>
+
+  <div class="grafico-wrap fade-in">
+    <div class="grafico-titulo">R$ 10 mil no início de novembro</div>
+    <div class="grafico-sub">Valor ao fim do mês, em cada ativo</div>
+    <div class="rk-row"><div class="rk-nome">Ibovespa</div><div class="rk-track"><div class="rk-fill c-pos" style="width:100%;"><span class="rk-val">R$ 10.621</span></div></div></div>
+    <div class="rk-row"><div class="rk-nome">Dólar</div><div class="rk-track"><div class="rk-fill c-pos" style="width:96.3%;"><span class="rk-val">R$ 10.228</span></div></div></div>
+    <div class="grafico-nota">Cálculo simples a partir das variações de +6,21% (Ibovespa) e +2,28% (dólar) em novembro, sem dividendos, custos ou impostos.</div>
+  </div>
+
+  <div class="implicacao" style="margin-top:0;"><strong>Implicação:</strong> a nomeação altera as expectativas sobre decisões futuras, mas não muda por si só a trajetória das contas públicas. Uma melhora duradoura depende de medidas concretas sobre orçamento, despesas obrigatórias e dívida. Quando a percepção de risco cai, os investidores aceitam remunerações menores para financiar o governo e pagam múltiplos maiores pelas empresas. O movimento inverso ocorre quando a credibilidade fiscal se deteriora.</div>
+
+  <div class="block fade-in" style="margin-top:40px;">
+    <div class="block-title">Copom: dilema entre atividade e inflação</div>
+    <p class="block-text">Em 4 de novembro, o Banco Central manteve a Selic em <strong>13,75% ao ano</strong>, por unanimidade, interrompendo a sequência de cortes do ano. A ata trouxe projeções de inflação de <strong>5,6% para 2026</strong>, <strong>4,7% para 2027</strong> e <strong>3,5% para o segundo trimestre de 2028</strong>, horizonte relevante da política monetária. Os juros altos já produzem efeitos sobre atividade e emprego, mas o aumento das expectativas de inflação e a deterioração das condições financeiras limitam o espaço para novos cortes.</p>
+    <div class="bc-grid" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="bc-card"><div class="bc-pais">🇧🇷 Copom</div><div class="bc-acao">Manteve</div><div class="bc-taxa">13,75% · 04/11</div></div>
+      <div class="bc-card"><div class="bc-pais">🇺🇸 Fed</div><div class="bc-acao">Sem reunião</div><div class="bc-taxa">3,75%–4,00%</div></div>
+      <div class="bc-card"><div class="bc-pais">🇬🇧 BoE</div><div class="bc-acao">Alta de 0,25 p.p.</div><div class="bc-taxa">4,00% · 05/11</div></div>
+    </div>
+  </div>
+
+  <div class="block fade-in">
+    <div class="block-title">Inflação: alívio corrente, alimentos pressionados</div>
+    <p class="block-text">O IPCA de outubro, divulgado em 12 de novembro, avançou apenas <strong>0,14%</strong>, bem abaixo dos 0,82% de setembro, com queda de energia elétrica, combustíveis e passagens aéreas. O IPCA-15 de novembro subiu <strong>0,22%</strong> (0,32% na prévia de outubro), e a inflação em 12 meses ficou em <strong>4,64%</strong>. A composição mostra que a melhora não é generalizada: alimentação e bebidas avançaram 1,51% no IPCA-15, enquanto transportes e habitação recuaram.</p>
+    <div class="inflacao-grid">
+      <div class="inflacao-card"><div class="inflacao-label">IPCA · Outubro</div><div class="inflacao-val">+0,14%</div><div class="inflacao-desc">vs. 0,82% em setembro</div></div>
+      <div class="inflacao-card"><div class="inflacao-label">IPCA-15 · Novembro</div><div class="inflacao-val">+0,22%</div><div class="inflacao-desc">4,64% em 12 meses</div></div>
+    </div>
+    <div class="implicacao"><strong>Implicação:</strong> inflação corrente moderada não significa inflação futura controlada. Câmbio depreciado, expectativas fiscais e novos choques externos podem comprometer a desinflação, o que mantém os títulos IPCA+ relevantes para preservar poder de compra em horizontes longos.</div>
+  </div>
+
+  <div class="block fade-in">
+    <div class="block-title">Emprego e atividade: desaceleração gradual</div>
+    <p class="block-text">A taxa de desemprego caiu para <strong>5,1%</strong> no trimestre encerrado em outubro, igualando a mínima da série. O Novo Caged, porém, registrou criação líquida de apenas <strong>3.271 empregos formais</strong> em outubro. Não há contradição: a PNAD mede o estoque de pessoas ocupadas, enquanto o Caged registra o saldo entre admissões e desligamentos no emprego formal. O contraste sugere perda gradual de ritmo nas contratações, sem deterioração expressiva da ocupação, o que pode ajudar a reduzir pressões salariais e a inflação de serviços. Indústria e serviços também mostraram perda de dinamismo diante dos juros elevados.</p>
+  </div>
+
+  <div class="block fade-in">
+    <div class="block-title">Fiscal: dívida em 83,7% do PIB</div>
+    <p class="block-text">O Governo Central registrou superávit primário de <strong>R$ 52,3 bilhões</strong> em outubro, resultado mensal favorável que não altera sozinho a tendência. A dívida bruta do governo geral chegou a <strong>83,7% do PIB</strong> (cerca de R$ 11,3 trilhões). Com juros altos, a estabilização exige resultados primários consistentes nos próximos anos, e a trajetória da dívida influencia diretamente o prêmio de risco e as taxas longas.</p>
+  </div>
+
+  <div class="block fade-in">
+    <div class="block-title">Renda fixa, crédito e bolsa</div>
+    <p class="block-text">Os pós-fixados seguem remunerando bem com a Selic em 13,75%, o que os torna a base para reservas de liquidez e recursos que aguardam oportunidades. Os títulos IPCA+ permanecem atrativos, mas a volatilidade recente mostrou o risco dos vencimentos longos: a queda dos prêmios pode gerar ganhos de marcação a mercado, e o movimento contrário, perdas temporárias relevantes. Nos prefixados, taxas altas podem ser oportunidades se juros e inflação recuarem, com exposição a novas pressões fiscais. No crédito privado, juros altos e atividade mais fraca exigem foco em qualidade, geração de caixa, garantias e liquidez.</p>
+    <p class="block-text">Na bolsa, a recuperação de 6,21% foi favorecida pela melhora das expectativas fiscais e pelo desempenho de setores sensíveis a juros, mas não foi homogênea. Empresas dependentes de crédito ainda precisam da confirmação de juros menores e atividade resiliente.</p>
+    <div class="implicacao"><strong>Implicação:</strong> preservar liquidez e disciplina de alocação. Pós-fixados como base, IPCA+ de qualidade para proteção de longo prazo, renda variável com análise de fundamentos, preço e diversificação, e exposição internacional para reduzir a dependência da economia brasileira.</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+<section class="section fade-in" id="global">
+  <div class="section-tag">03</div>
+  <h2 class="section-title">Visão<br>Global</h2>
+
+  <div class="block fade-in">
+    <div class="block-title">Ata do Fed: o debate passou a incluir novas altas</div>
+    <p class="block-text">Não houve reunião do FOMC em novembro, e a taxa permaneceu entre <strong>3,75% e 4,00%</strong>. A ata da reunião de outubro, divulgada em 18 de novembro, mostrou que praticamente todos os participantes consideravam provável a necessidade de novos aumentos para trazer a inflação à meta de 2%. Alguns dirigentes mencionaram elevações superiores a 0,25 ponto percentual se os indicadores seguirem mostrando resistência. O debate deixou de ser quando cortar e passou a incluir manutenção prolongada ou aperto adicional.</p>
+    <div class="fed-box">
+      <div class="fed-title">🇺🇸 Inflação e emprego nos EUA · dados de outubro</div>
+      <div class="fed-votos">
+        <div class="fed-voto-bloco manter"><div class="fed-voto-num">3,8%</div><div class="fed-voto-label">PCE em 12 meses (núcleo: 3,3%)</div></div>
+        <div class="fed-voto-bloco subir"><div class="fed-voto-num">165 mil</div><div class="fed-voto-label">vagas criadas · desemprego em 4,1%</div></div>
+      </div>
+    </div>
+    <p class="block-text">O CPI de outubro avançou 0,4% no mês, após 0,6% em setembro, com moderação, mas ainda pressionado por habitação e alimentos. O PCE subiu 0,3% no mês, distante da meta. Juros altos elevam a remuneração das Treasuries e o custo de oportunidade das ações, o que afeta sobretudo empresas de crescimento, cujos lucros estão concentrados em períodos futuros.</p>
+    <div class="implicacao"><strong>Implicação:</strong> a renda fixa americana oferece retorno nominal relevante em moeda forte, mas exige atenção a duration, risco de crédito e novas altas. Na renda variável, a seletividade ganha importância.</div>
+  </div>
+
+  <div class="alert-box info fade-in">
+    <div class="alert-title">🛢️ Petróleo recua quase 19%</div>
+    <p class="alert-text">Depois de superar US$ 110 por barril em outubro, o Brent caiu quase 19% em novembro (WTI, cerca de 21%), com a continuidade das exportações do Oriente Médio apesar de ataques a instalações e embarcações na região do Estreito de Hormuz. A queda alivia custos de transporte, produção e energia, mas os riscos geopolíticos seguem altos e novas interrupções poderiam reverter os preços rapidamente. Para o Brasil, o efeito é setorial: ajuda as expectativas de inflação e pode limitar resultados de empresas produtoras.</p>
+  </div>
+
+  <div class="alert-box ai fade-in">
+    <div class="alert-title">🤖 Inteligência artificial em correção</div>
+    <p class="alert-text">O S&amp;P 500 recuou cerca de 3,2% no mês e o Nasdaq-100, cerca de 3,8%, em um dos períodos mais difíceis do ano para tecnologia. Os investimentos em data centers, semicondutores, energia e infraestrutura digital passaram a ser avaliados com mais rigor quanto a consumo de caixa, financiamento, margens e retorno sobre o capital. A saída e posterior reintegração de Jensen Huang à liderança da Nvidia somou risco de governança ao setor. A tecnologia segue como fonte potencial de produtividade, mas o impacto positivo de uma inovação na economia não garante retorno igual a todos os investidores: preço de compra, geração de caixa e disciplina financeira seguem decisivos.</p>
+  </div>
+
+  <div class="block fade-in">
+    <div class="block-title">Política, Europa, Japão e China</div>
+    <p class="block-text">Nas eleições legislativas de 3 de novembro, o Partido Democrata conquistou maioria nas duas casas do Congresso, criando um governo dividido para a segunda metade do mandato de Donald Trump. Isso aumenta a possibilidade de maior fiscalização sobre big techs, inteligência artificial e criptoativos, e torna mais complexas as negociações sobre orçamento e teto da dívida. Na Europa, o Banco da Inglaterra elevou a taxa de 3,75% para <strong>4,00%</strong> em 5 de novembro, por causa da persistência da inflação e do choque energético, e o BCE manteve postura cautelosa. O Japão segue com taxa de 1,25%, relevante para fluxos e estratégias financiadas em ienes. Na China, o PMI industrial oficial subiu de 49,3 para <strong>49,4</strong>, ainda abaixo de 50, com a manufatura avançada e a tecnologia mais dinâmicas que o consumo e o setor imobiliário tradicional.</p>
+  </div>
+
+  <div class="implicacao" style="margin-bottom:28px;"><strong>Implicação para o investidor brasileiro:</strong> diversificação internacional equilibrada, com atenção a qualidade, liquidez e valuation. A correção em tecnologia pode abrir oportunidades de longo prazo, mas pede seletividade entre setores, regiões e classes de ativos. A exposição ao dólar segue como instrumento de proteção patrimonial para quem tem objetivos internacionais ou quer reduzir a concentração na economia brasileira.</div>
+</section>
+
+<div class="divider"></div>
+<section class="section fade-in" id="destaques">
+  <div class="section-tag">04</div>
+  <h2 class="section-title">O que vimos<br>em novembro</h2>
+  <div class="destaques-list fade-in">
+    <div class="destaque-item"><span class="destaque-icon">🧑‍💼</span><div><div class="destaque-titulo">Trabuco indicado para a Fazenda</div><div class="destaque-desc">A escolha para comandar a política econômica a partir de 2027 melhorou as expectativas fiscais e impulsionou os ativos brasileiros. Cumprir a expectativa depende de medidas concretas.</div></div></div>
+    <div class="destaque-item"><span class="destaque-icon">📈</span><div><div class="destaque-titulo">Ibovespa +6,21% e dólar +2,28%</div><div class="destaque-desc">Melhor mês da bolsa desde janeiro, com câmbio ainda em alta, o que mostra que a confiança se recuperou de forma seletiva.</div></div></div>
+    <div class="destaque-item"><span class="destaque-icon">🏦</span><div><div class="destaque-titulo">Copom manteve a Selic em 13,75%</div><div class="destaque-desc">O fim dos cortes, diante de expectativas de inflação mais altas, preserva a atratividade dos pós-fixados.</div></div></div>
+    <div class="destaque-item"><span class="destaque-icon">👷</span><div><div class="destaque-titulo">Inflação desacelerou e o emprego perdeu ritmo</div><div class="destaque-desc">IPCA-15 de 0,22% e apenas 3.271 vagas formais em outubro, com desemprego ainda em 5,1%.</div></div></div>
+    <div class="destaque-item"><span class="destaque-icon">🇺🇸</span><div><div class="destaque-titulo">Fed sinaliza mais aperto e bolsas recuam</div><div class="destaque-desc">A ata reforçou a possibilidade de novas altas, enquanto a correção em tecnologia pressionou S&amp;P 500 e Nasdaq.</div></div></div>
+  </div>
+  <div class="implicacao" style="margin-top:26px;"><strong>Conclusão do mês:</strong> a recuperação da bolsa brasileira mostrou que uma melhora na percepção de risco gera movimentos expressivos, mas a trajetória da dívida, os juros altos e a incerteza fiscal indicam que a confiança ainda precisa ser consolidada. A recomendação é preservar a capacidade de aproveitar oportunidades sem comprometer a segurança financeira, combinando liquidez, renda fixa de qualidade, proteção contra inflação, exposição seletiva a empresas com bons fundamentos e diversificação internacional.</div>
+</section>
+
+<div class="divider"></div>
+<section class="section fade-in" id="glossario">
+  <div class="section-tag">05</div>
+  <h2 class="section-title">Glossário</h2>
+  <div class="glossario-grid fade-in">
+    <div class="glossario-item"><div class="glossario-term">Selic</div><div class="glossario-def">Taxa básica de juros da economia brasileira, definida pelo Copom do Banco Central.</div></div>
+    <div class="glossario-item"><div class="glossario-term">CDI</div><div class="glossario-def">Taxa de referência da remuneração de diversas aplicações pós-fixadas.</div></div>
+    <div class="glossario-item"><div class="glossario-term">IPCA-15</div><div class="glossario-def">Prévia da inflação oficial, com período de coleta diferente do IPCA cheio.</div></div>
+    <div class="glossario-item"><div class="glossario-term">Duration</div><div class="glossario-def">Medida da sensibilidade do preço de um título às variações das taxas de juros.</div></div>
+    <div class="glossario-item"><div class="glossario-term">Marcação a mercado</div><div class="glossario-def">Atualização do valor de um ativo conforme os preços e taxas praticados no mercado.</div></div>
+    <div class="glossario-item"><div class="glossario-term">Prêmio de risco</div><div class="glossario-def">Remuneração adicional exigida pelo investidor para assumir determinado risco.</div></div>
+    <div class="glossario-item"><div class="glossario-term">Caged</div><div class="glossario-def">Cadastro que registra admissões e desligamentos no emprego formal brasileiro.</div></div>
+    <div class="glossario-item"><div class="glossario-term">PNAD Contínua</div><div class="glossario-def">Pesquisa do IBGE sobre emprego, desemprego e renda.</div></div>
+    <div class="glossario-item"><div class="glossario-term">Resultado primário</div><div class="glossario-def">Diferença entre receitas e despesas públicas antes do pagamento de juros da dívida.</div></div>
+    <div class="glossario-item"><div class="glossario-term">PCE</div><div class="glossario-def">Indicador de inflação usado pelo Fed como referência para sua meta.</div></div>
+    <div class="glossario-item"><div class="glossario-term">Treasuries</div><div class="glossario-def">Títulos públicos emitidos pelo governo dos Estados Unidos.</div></div>
+    <div class="glossario-item"><div class="glossario-term">Brent</div><div class="glossario-def">Referência internacional para os preços do petróleo.</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Fábio Vogelaar Carlucci</div>
+  <div class="footer-contact">+55 (16) 98148-8260<br><a href="mailto:fabio.carlucci@ficus.capital">fabio.carlucci@ficus.capital</a></div>
+</footer>
+<div style="position:relative;z-index:1;padding:0 8% 28px;text-align:center;font-size:0.65rem;color:rgba(245,237,224,0.2);letter-spacing:0.08em;">
+  Fontes: Banco Central do Brasil (Copom, estatísticas fiscais) · IBGE (IPCA, IPCA-15, PNAD) · Ministério do Trabalho (Novo Caged) · Tesouro Nacional · B3 · Federal Reserve (ata do FOMC) · Bureau of Labor Statistics · BEA · Banco da Inglaterra · Reuters · Agência Brasil · XP Research · Kinea<br>
+  Este relatório possui caráter informativo e educacional. Não constitui recomendação individual de investimento.
+</div>
+
+<script>
+const faders = document.querySelectorAll(".fade-in");
+const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting){ x.target.classList.add("visible"); obs.unobserve(x.target); } }), { threshold: 0.1 });
+faders.forEach(f => obs.observe(f));
+const dots = document.querySelectorAll(".side-dot");
+const sections = ["hero","resumo","nacional","global","destaques","glossario"];
+function updateDots() {
+  const sy = window.scrollY + window.innerHeight / 2;
+  sections.forEach((id,i) => {
+    const el = document.getElementById(id); if(!el) return;
+    const t = el.getBoundingClientRect().top + window.scrollY;
+    if(sy >= t && sy < t + el.offsetHeight) { dots.forEach(d => d.classList.remove("active")); if(dots[i]) dots[i].classList.add("active"); }
+  });
+}
+window.addEventListener("scroll", updateDots, { passive: true });
+dots.forEach((d,i) => d.addEventListener("click", () => { const el = document.getElementById(sections[i]); if(el) el.scrollIntoView({ behavior:"smooth" }); }));
+</script>
+</body>
+</html>
