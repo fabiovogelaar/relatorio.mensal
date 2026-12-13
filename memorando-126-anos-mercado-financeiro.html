@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>126 anos de mercado financeiro: o que a história ensina sobre patrimônio | Fábio Carlucci</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DBQSDSDRF3"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-DBQSDSDRF3");</script>
+<style>
+  :root {
+    --verde-escuro: #1a2e25;
+    --dourado: #c9a84c;
+    --dourado-claro: #e2c47a;
+    --creme: #f5ede0;
+    --texto-claro: rgba(245,237,224,0.85);
+    --texto-muted: rgba(245,237,224,0.45);
+    --azul: #4a90d9;
+    --verde-gain: #3dbf8a;
+    --vermelho: #c94545;
+    --roxo: #9a7ad9;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background-color: var(--verde-escuro); color: var(--creme); font-family: "Jost", sans-serif; font-weight: 300; overflow-x: hidden; }
+  body::before {
+    content: ""; position: fixed; inset: 0;
+    background-image: radial-gradient(ellipse at 10% 10%, rgba(201,168,76,0.06) 0%, transparent 55%), radial-gradient(ellipse at 90% 90%, rgba(47,82,64,0.35) 0%, transparent 55%);
+    pointer-events: none; z-index: 0;
+  }
+  .back-link { position: relative; z-index: 10; display: inline-flex; align-items: center; gap: 8px; padding: 28px 8%; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--texto-muted); text-decoration: none; transition: color 0.2s; }
+  .back-link:hover { color: var(--dourado); }
+  .back-link::before { content: "←"; font-size: 0.9rem; }
+
+  .hero { position: relative; z-index: 1; padding: 20px 8% 56px; max-width: 800px; margin: 0 auto; text-align: center; border-bottom: 1px solid rgba(201,168,76,0.15); }
+  .hero-tag { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.35em; text-transform: uppercase; color: var(--dourado); display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 24px; opacity: 0; animation: fadeUp 0.7s ease 0.1s forwards; }
+  .hero-tag::before, .hero-tag::after { content: ""; width: 26px; height: 1px; background: var(--dourado); }
+  h1 { font-family: "Cormorant Garamond", serif; font-size: clamp(1.85rem, 4.4vw, 2.9rem); font-weight: 300; line-height: 1.22; color: var(--creme); opacity: 0; animation: fadeUp 0.7s ease 0.2s forwards; }
+  h1 em { font-style: italic; color: var(--dourado-claro); }
+  .hero-sub { font-size: 1rem; color: var(--texto-muted); line-height: 1.75; margin: 18px auto 0; max-width: 620px; opacity: 0; animation: fadeUp 0.7s ease 0.35s forwards; }
+  .hero-date { font-size: 0.72rem; letter-spacing: 0.15em; color: var(--texto-muted); margin-top: 22px; opacity: 0; animation: fadeUp 0.7s ease 0.45s forwards; }
+  .hero-fonte { margin-top: 10px; font-size: 0.7rem; color: rgba(245,237,224,0.3); opacity: 0; animation: fadeUp 0.7s ease 0.55s forwards; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  article { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; padding: 56px 8% 88px; }
+  .lead { font-family: "Cormorant Garamond", serif; font-size: clamp(1.1rem, 2.5vw, 1.35rem); font-weight: 400; line-height: 1.8; color: var(--creme); margin-bottom: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(201,168,76,0.15); }
+  p { font-size: 0.97rem; line-height: 1.9; color: var(--texto-claro); margin-bottom: 24px; }
+  strong { font-weight: 600; color: var(--creme); }
+  .section-title { font-family: "Cormorant Garamond", serif; font-size: 1.45rem; font-weight: 600; color: var(--dourado-claro); margin: 54px 0 18px; padding-top: 42px; border-top: 1px solid rgba(201,168,76,0.12); display: flex; align-items: center; gap: 14px; }
+  .section-icon { font-size: 1.25rem; flex-shrink: 0; }
+
+  .stat-hero { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin: 32px 0; }
+  @media (max-width: 560px) { .stat-hero { grid-template-columns: 1fr; } }
+  .stat-card { border-radius: 8px; padding: 22px 16px; text-align: center; }
+  .stat-card.dourado { background: linear-gradient(135deg, rgba(201,168,76,0.14) 0%, rgba(47,82,64,0.4) 100%); border: 1px solid rgba(201,168,76,0.3); }
+  .stat-card.roxo { background: linear-gradient(135deg, rgba(154,122,217,0.12) 0%, rgba(47,82,64,0.4) 100%); border: 1px solid rgba(154,122,217,0.28); }
+  .stat-card.neutro { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
+  .stat-card-val { font-family: "Cormorant Garamond", serif; font-size: 1.9rem; font-weight: 700; line-height: 1; margin-bottom: 8px; }
+  .stat-card.dourado .stat-card-val { color: var(--dourado); }
+  .stat-card.roxo .stat-card-val { color: var(--roxo); }
+  .stat-card.neutro .stat-card-val { color: var(--texto-claro); }
+  .stat-card-desc { font-size: 0.75rem; color: var(--texto-muted); line-height: 1.5; }
+
+  .grafico-wrap { background: rgba(10,20,16,0.7); border: 1px solid rgba(255,255,255,0.07); border-radius: 8px; padding: 24px 20px 16px; margin: 32px 0; }
+  .grafico-titulo { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dourado); margin-bottom: 4px; }
+  .grafico-sub { font-size: 0.72rem; color: var(--texto-muted); margin-bottom: 16px; }
+  .grafico-nota { font-size: 0.65rem; color: rgba(245,237,224,0.25); margin-top: 12px; line-height: 1.4; }
+  .grafico-legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; }
+  .leg-item { display: flex; align-items: center; gap: 6px; font-size: 0.7rem; color: var(--texto-claro); }
+  .leg-line { width: 16px; height: 2px; border-radius: 1px; flex-shrink: 0; }
+  .chart-svg { width: 100%; height: auto; display: block; }
+
+  .table-wrap { overflow-x: auto; margin: 24px 0; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; background: rgba(10,20,16,0.5); }
+  .seq-table { width: 100%; border-collapse: collapse; min-width: 480px; font-size: 0.82rem; }
+  .seq-table th { text-align: left; color: var(--dourado); font-weight: 600; padding: 11px 14px; border-bottom: 1px solid rgba(201,168,76,0.25); font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .seq-table td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); color: var(--texto-claro); }
+  .seq-table tr:last-child td { border-bottom: none; }
+  .seq-table tr.final td { background: rgba(201,168,76,0.08); color: var(--dourado-claro); font-weight: 600; }
+
+  .fatores-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 24px 0; }
+  @media (max-width: 500px) { .fatores-grid { grid-template-columns: 1fr; } }
+  .fator-tag { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 14px 15px; font-size: 0.82rem; color: var(--texto-claro); display: flex; align-items: flex-start; gap: 8px; }
+  .fator-tag::before { content: "▸"; color: var(--dourado); flex-shrink: 0; }
+
+  /* BALDES */
+  .baldes-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 24px 0; }
+  @media (max-width: 560px) { .baldes-grid { grid-template-columns: 1fr; } }
+  .balde-card { border-radius: 8px; padding: 20px 16px; text-align: center; }
+  .balde-card.liq { background: rgba(74,144,217,0.08); border: 1px solid rgba(74,144,217,0.22); }
+  .balde-card.est { background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.22); }
+  .balde-card.cre { background: rgba(61,191,138,0.08); border: 1px solid rgba(61,191,138,0.22); }
+  .balde-titulo { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; }
+  .balde-card.liq .balde-titulo { color: #7db3ea; }
+  .balde-card.est .balde-titulo { color: var(--dourado); }
+  .balde-card.cre .balde-titulo { color: var(--verde-gain); }
+  .balde-desc { font-size: 0.78rem; color: var(--texto-claro); line-height: 1.55; }
+
+  /* PERGUNTAS */
+  .perguntas-list { display: flex; flex-direction: column; gap: 8px; margin: 24px 0; }
+  .pergunta-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 13px 16px; font-family: "Cormorant Garamond", serif; font-size: 0.98rem; font-style: italic; color: var(--dourado-claro); display: flex; gap: 10px; align-items: flex-start; }
+  .pergunta-item::before { content: "?"; font-family: "Jost", sans-serif; font-style: normal; font-weight: 700; color: var(--dourado); flex-shrink: 0; }
+
+  .insight-box { background: linear-gradient(135deg, rgba(201,168,76,0.1) 0%, rgba(26,46,37,0.4) 100%); border: 1px solid rgba(201,168,76,0.25); border-left: 3px solid var(--dourado); border-radius: 4px; padding: 26px 30px; margin: 34px 0; }
+  .insight-box p { font-family: "Cormorant Garamond", serif; font-size: 1.08rem; color: var(--creme); line-height: 1.8; margin: 0; }
+  .warn-box { background: linear-gradient(135deg, rgba(201,69,69,0.08) 0%, rgba(26,46,37,0.4) 100%); border: 1px solid rgba(201,69,69,0.22); border-left: 3px solid #c94545; border-radius: 4px; padding: 22px 26px; margin: 30px 0; }
+  .warn-box p { font-size: 0.88rem; color: var(--texto-claro); margin: 0; line-height: 1.7; }
+  .method-box { background: rgba(255,255,255,0.025); border: 1px dashed rgba(255,255,255,0.15); border-radius: 6px; padding: 20px 24px; margin: 32px 0; }
+  .method-box p { font-size: 0.8rem; color: var(--texto-muted); margin: 0; line-height: 1.65; }
+  .method-box .method-titulo { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--texto-muted); margin-bottom: 8px; }
+
+  .conclusao { font-family: "Cormorant Garamond", serif; font-size: 1.1rem; font-weight: 400; line-height: 1.85; color: var(--creme); margin-top: 48px; padding: 38px; border: 1px solid rgba(201,168,76,0.2); border-radius: 6px; background: rgba(255,255,255,0.02); position: relative; }
+  .conclusao::before { content: "\201C"; position: absolute; top: -10px; left: 32px; font-size: 5rem; color: rgba(201,168,76,0.15); font-family: "Cormorant Garamond", serif; line-height: 1; }
+
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+  footer { position: relative; z-index: 1; border-top: 1px solid rgba(201,168,76,0.12); padding: 40px 8%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  .footer-name { font-family: "Cormorant Garamond", serif; font-size: 1.1rem; font-weight: 300; color: var(--texto-muted); }
+  .footer-contact { font-size: 0.75rem; color: rgba(245,237,224,0.25); line-height: 1.9; text-align: right; }
+  .footer-contact a { color: var(--dourado); text-decoration: none; }
+  @media (max-width: 640px) { .back-link,.hero { padding-left: 5%; padding-right: 5%; } article { padding: 48px 5% 64px; } footer { padding: 32px 5%; flex-direction: column; } .footer-contact { text-align: left; } }
+
+  /* ===== ESPECÍFICO DESTE ARTIGO ===== */
+  .stat-hero.dois { grid-template-columns: repeat(3,1fr); }
+  .heat-wrap { background: linear-gradient(160deg, rgba(201,69,69,0.07) 0%, rgba(10,20,16,0.9) 60%); border: 1px solid rgba(201,69,69,0.28); border-radius: 12px; padding: 28px 20px 18px; margin: 40px 0; }
+  .heat-eyebrow { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #e07070; margin-bottom: 6px; }
+  .heat-titulo { font-family: "Cormorant Garamond", serif; font-size: 1.5rem; font-weight: 700; color: var(--creme); margin-bottom: 4px; }
+  .heat-sub { font-size: 0.78rem; color: var(--texto-muted); margin-bottom: 18px; }
+  .tiles { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; }
+  @media (max-width: 760px) { .tiles { grid-template-columns: repeat(7, 1fr); } }
+  .tile { border-radius: 4px; padding: 7px 2px 6px; text-align: center; display: flex; flex-direction: column; gap: 2px; border: 1px solid rgba(255,255,255,0.05); }
+  .tile .tk { font-size: 0.64rem; font-weight: 700; color: var(--creme); letter-spacing: 0.02em; }
+  .tile .dd { font-size: 0.56rem; color: rgba(245,237,224,0.78); }
+  @media (max-width: 760px) { .tile .tk { font-size: 0.7rem; } .tile .dd { font-size: 0.62rem; } }
+  .heat-legenda { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 0.66rem; color: var(--texto-muted); }
+  .heat-bar { flex: 1; max-width: 220px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, rgba(201,69,69,0.2), rgba(201,69,69,0.9)); }
+  .faixa-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .faixa-label { flex: 0 0 96px; font-size: 0.76rem; color: var(--texto-claro); }
+  .faixa-track { flex: 1; height: 22px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; }
+  .faixa-fill { height: 100%; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; background: linear-gradient(90deg, rgba(201,69,69,0.55), rgba(224,112,112,0.95)); }
+  .faixa-val { font-size: 0.7rem; font-weight: 700; color: var(--verde-escuro); }
+  .dolar-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; max-width: 360px; margin: 8px auto 6px; }
+  .dolar-sq { aspect-ratio: 1; border-radius: 3px; background: rgba(255,255,255,0.07); }
+  .dolar-sq.top10 { background: rgba(201,168,76,0.55); }
+  .dolar-sq.nvda { background: #e2c47a; }
+  .dolar-leg { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; font-size: 0.68rem; color: var(--texto-claro); margin-top: 12px; }
+  .dolar-leg span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .dolar-leg .l1::before { background: #e2c47a; } .dolar-leg .l2::before { background: rgba(201,168,76,0.55); } .dolar-leg .l3::before { background: rgba(255,255,255,0.12); }
+  .q3-chart { position: relative; height: 230px; display: flex; gap: 26px; padding: 0 10px; }
+  .q3-col { flex: 1; position: relative; height: 100%; }
+  .q3-bar { position: absolute; left: 6px; right: 6px; border-radius: 3px; }
+  .q3-bar.pos { background: linear-gradient(180deg, #e2c47a, #c9a84c); }
+  .q3-bar.neg { background: linear-gradient(0deg, #c94545, #e07070); }
+  .q3-bar.destaque { background: linear-gradient(180deg, #f5ede0, #cfc3ab); }
+  .q3-val { position: absolute; left: 0; right: 0; text-align: center; font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 1.05rem; color: var(--creme); }
+  .q3-zero { position: absolute; left: 0; right: 0; bottom: 100px; height: 1px; background: rgba(255,255,255,0.22); }
+  .q3-label { position: absolute; bottom: -30px; left: 0; right: 0; text-align: center; font-size: 0.68rem; color: var(--texto-muted); line-height: 1.25; }
+  .rec-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .rec-queda { flex: 0 0 64px; font-family: "Cormorant Garamond", serif; font-weight: 700; color: #e07070; font-size: 1.05rem; }
+  .rec-track { flex: 1; height: 22px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; }
+  .rec-fill { height: 100%; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; background: linear-gradient(90deg, var(--dourado), var(--dourado-claro)); }
+  .rec-val { font-size: 0.7rem; font-weight: 700; color: var(--verde-escuro); white-space: nowrap; }
+  .impl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0; }
+  @media (max-width: 600px) { .impl-grid { grid-template-columns: 1fr; } }
+  .impl-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-top: 2px solid var(--dourado); border-radius: 6px; padding: 18px 16px; }
+  .impl-num { font-family: "Cormorant Garamond", serif; font-size: 1.6rem; font-weight: 700; color: rgba(201,168,76,0.45); line-height: 1; margin-bottom: 6px; }
+  .impl-tit { font-size: 0.82rem; font-weight: 600; color: var(--dourado); margin-bottom: 6px; }
+  .impl-txt { font-size: 0.8rem; color: var(--texto-claro); line-height: 1.6; }
+  .ref-list { font-size: 0.78rem; color: var(--texto-muted); line-height: 1.7; margin: 8px 0 0 18px; }
+
+  /* ===== J.P. MORGAN LTCMA 2027 ===== */
+  .jpm-wrap { background: linear-gradient(160deg, rgba(201,168,76,0.10) 0%, rgba(10,20,16,0.92) 55%); border: 1px solid rgba(201,168,76,0.32); border-radius: 14px; padding: 30px 24px 22px; margin: 40px 0; box-shadow: 0 0 60px rgba(201,168,76,0.05); }
+  .jpm-eyebrow { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--dourado); margin-bottom: 6px; }
+  .jpm-titulo { font-family: "Cormorant Garamond", serif; font-size: 1.65rem; font-weight: 700; color: var(--creme); margin-bottom: 4px; }
+  .jpm-sub { font-size: 0.78rem; color: var(--texto-muted); margin-bottom: 26px; line-height: 1.5; }
+  .vbars { position: relative; height: 270px; display: flex; gap: 18px; padding: 0 6px 0 34px; border-bottom: 1px solid rgba(255,255,255,0.18); margin-bottom: 52px; }
+  .vgrid { position: absolute; left: 34px; right: 0; height: 1px; background: rgba(255,255,255,0.06); }
+  .vgrid span { position: absolute; left: -34px; top: -7px; font-size: 0.58rem; color: rgba(245,237,224,0.35); }
+  .vcol { flex: 1; position: relative; height: 100%; }
+  .vbar { position: absolute; left: 4px; right: 4px; bottom: 0; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, rgba(245,237,224,0.34), rgba(245,237,224,0.16)); }
+  .vbar.btc { background: linear-gradient(180deg, #f3d98f, #c9a84c); box-shadow: 0 0 28px rgba(226,196,122,0.35); }
+  .vval { position: absolute; left: 0; right: 0; text-align: center; font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 1.15rem; color: var(--creme); }
+  .vcol.b .vval { color: var(--dourado-claro); font-size: 1.4rem; }
+  .vlab { position: absolute; top: calc(100% + 10px); left: -4px; right: -4px; text-align: center; font-size: 0.7rem; color: var(--texto-claro); line-height: 1.25; }
+  .vlab small { display: block; font-size: 0.58rem; color: var(--texto-muted); margin-top: 2px; }
+  .vcol.b .vlab { color: var(--dourado-claro); font-weight: 600; }
+  @media (max-width: 560px) { .vbars { gap: 8px; padding-left: 28px; } .vgrid { left: 28px; } .vval { font-size: 0.9rem; } .vcol.b .vval { font-size: 1.05rem; } .vlab { font-size: 0.6rem; } .vlab small { display: none; } }
+  .rk-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .rk-nome { flex: 0 0 170px; font-size: 0.74rem; color: var(--texto-claro); line-height: 1.25; }
+  .rk-track { flex: 1; height: 22px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; }
+  .rk-fill { height: 100%; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; }
+  .rk-val { font-size: 0.7rem; font-weight: 700; color: #14261d; }
+  .c-dig { background: linear-gradient(90deg, #c9a84c, #f3d98f); }
+  .c-alt { background: linear-gradient(90deg, #7d63bd, #a48ae0); }
+  .c-imo { background: linear-gradient(90deg, #3d78b5, #6aa6e0); }
+  .c-acao { background: linear-gradient(90deg, #2f8f6f, #5fd0a6); }
+  .c-rf { background: linear-gradient(90deg, #c4682a, #eb9a5a); }
+  .c-prot { background: linear-gradient(90deg, #b9ad92, #e8dec6); }
+  .c-cash { background: linear-gradient(90deg, #6e7672, #9aa19d); }
+  .c-carteira { background: repeating-linear-gradient(45deg, #e2c47a, #e2c47a 6px, #c9a84c 6px, #c9a84c 12px); }
+  @media (max-width: 560px) { .rk-nome { flex-basis: 108px; font-size: 0.66rem; } }
+  .rk-leg { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; font-size: 0.66rem; color: var(--texto-claro); }
+  .rk-leg span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+  .line-svg { width: 100%; height: auto; display: block; }
+  .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 26px 0; }
+  @media (max-width: 560px) { .vs-grid { grid-template-columns: 1fr; } }
+  .vs-card { border-radius: 10px; padding: 26px 20px; text-align: center; }
+  .vs-card.ret { background: linear-gradient(135deg, rgba(201,168,76,0.16), rgba(47,82,64,0.4)); border: 1px solid rgba(201,168,76,0.32); }
+  .vs-card.risk { background: linear-gradient(135deg, rgba(201,69,69,0.14), rgba(47,82,64,0.4)); border: 1px solid rgba(201,69,69,0.3); }
+  .vs-label { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--texto-muted); margin-bottom: 8px; }
+  .vs-val { font-family: "Cormorant Garamond", serif; font-size: 3.1rem; font-weight: 700; line-height: 1; }
+  .vs-card.ret .vs-val { color: var(--dourado-claro); } .vs-card.risk .vs-val { color: #e07070; }
+  .vs-desc { font-size: 0.78rem; color: var(--texto-claro); margin-top: 8px; line-height: 1.5; }
+  .tab-wrap { overflow-x: auto; margin: 24px 0; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; background: rgba(10,20,16,0.5); }
+  .jtab { width: 100%; border-collapse: collapse; min-width: 480px; font-size: 0.82rem; }
+  .jtab th { text-align: left; color: var(--dourado); font-weight: 600; padding: 11px 14px; border-bottom: 1px solid rgba(201,168,76,0.25); font-size: 0.62rem; letter-spacing: 0.07em; text-transform: uppercase; }
+  .jtab td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); color: var(--texto-claro); }
+  .jtab tr:last-child td { border-bottom: none; }
+  .jtab td.hl { color: var(--dourado-claro); font-weight: 600; }
+  .jtab td.neg { color: #e07070; font-weight: 600; } .jtab td.pos { color: #7ecbb0; font-weight: 600; }
+  .stat-hero.quatro { grid-template-columns: repeat(4,1fr); }
+  @media (max-width: 700px) { .stat-hero.quatro { grid-template-columns: repeat(2,1fr); } }
+  .classe-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 24px 0; }
+  @media (max-width: 600px) { .classe-grid { grid-template-columns: 1fr; } }
+  .classe-card { border-radius: 8px; padding: 20px 18px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-left: 3px solid var(--cl, var(--dourado)); }
+  .classe-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .classe-nome { font-family: "Cormorant Garamond", serif; font-size: 1.1rem; font-weight: 700; color: var(--creme); }
+  .classe-ret { font-family: "Cormorant Garamond", serif; font-size: 1.7rem; font-weight: 700; color: var(--cl, var(--dourado)); line-height: 1; }
+  .classe-txt { font-size: 0.8rem; color: var(--texto-claro); line-height: 1.6; }
+  .classe-txt strong { color: var(--creme); }
+
+  /* ===== DÓLAR / CRISES ===== */
+  .ev-wrap { background: linear-gradient(160deg, rgba(201,168,76,0.09) 0%, rgba(10,20,16,0.92) 55%); border: 1px solid rgba(201,168,76,0.3); border-radius: 14px; padding: 28px 18px 20px; margin: 40px 0; }
+  .ev-scroll { overflow-x: auto; }
+  .ev-head, .ev-row { display: grid; grid-template-columns: minmax(190px,2.3fr) repeat(4, minmax(78px,1fr)); gap: 6px; align-items: center; min-width: 640px; }
+  .ev-head { padding: 0 10px 10px; font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--texto-muted); text-align: center; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 8px; }
+  .ev-head div:first-child { text-align: left; } .ev-head .brl { color: #7db3ea; }
+  .ev-row { padding: 9px 10px; margin-bottom: 5px; border-radius: 8px; background: rgba(255,255,255,0.035); }
+  .ev-row .nome { display: flex; flex-direction: column; gap: 3px; }
+  .ev-row .nome b { font-size: 0.86rem; font-weight: 600; color: var(--creme); }
+  .ev-row .nome span.dt { font-size: 0.64rem; color: var(--texto-muted); }
+  .ev-tag { display: inline-block; font-size: 0.52rem; font-weight: 700; letter-spacing: 0.1em; padding: 2px 6px; border-radius: 3px; margin-right: 8px; vertical-align: 1px; }
+  .ev-tag.g { background: rgba(122,140,160,0.25); color: #b9c7d6; } .ev-tag.b { background: rgba(201,168,76,0.22); color: var(--dourado-claro); }
+  .ev-row .v { text-align: center; font-family: "Cormorant Garamond", serif; font-size: 1.08rem; font-weight: 700; }
+  .v.neg { color: #e07070; } .v.pos { color: #5fd0a6; } .v.zero { color: var(--texto-muted); }
+  .ev-row .v.brl { background: rgba(74,144,217,0.12); border-radius: 6px; padding: 5px 0; }
+  .ev-nota { font-size: 0.62rem; color: rgba(245,237,224,0.3); margin-top: 12px; line-height: 1.5; }
+  .dv-bloco { margin-bottom: 14px; }
+  .dv-nome { font-size: 0.74rem; color: var(--texto-claro); margin-bottom: 4px; }
+  .dv-nome small { color: var(--texto-muted); font-size: 0.62rem; margin-left: 6px; }
+  .dv-row { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+  .dv-lab { flex: 0 0 62px; font-size: 0.6rem; color: var(--texto-muted); text-align: right; }
+  .dv-track { position: relative; flex: 1; height: 14px; }
+  .dv-track::before { content: ""; position: absolute; left: var(--z); top: -2px; bottom: -2px; width: 1px; background: rgba(255,255,255,0.22); }
+  .dv-bar { position: absolute; top: 1px; bottom: 1px; border-radius: 3px; }
+  .dv-bar.ib { background: linear-gradient(90deg, #c94545, #e07070); }
+  .dv-bar.sp { background: linear-gradient(90deg, #c9a84c, #f3d98f); }
+  .dv-bar.spn { background: linear-gradient(90deg, #8d7a3c, #c9a84c); }
+  .dv-bar.pt { background: linear-gradient(90deg, #4a90d9, #6aa6e0); }
+  .dv-val { position: absolute; top: -1px; font-size: 0.64rem; font-weight: 700; color: var(--creme); white-space: nowrap; }
+  .dv-leg { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.66rem; color: var(--texto-claro); margin-bottom: 16px; }
+  .dv-leg span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+  .flow3 { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: stretch; margin: 26px 0; }
+  @media (max-width: 640px) { .flow3 { grid-template-columns: 1fr; } .flow3 .seta { transform: rotate(90deg); justify-self: center; } }
+  .flow-card { border-radius: 10px; padding: 20px 14px; text-align: center; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.09); }
+  .flow-card.fim { background: linear-gradient(135deg, rgba(201,168,76,0.16), rgba(47,82,64,0.4)); border-color: rgba(201,168,76,0.35); }
+  .flow-step { font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--texto-muted); margin-bottom: 8px; }
+  .flow-val { font-family: "Cormorant Garamond", serif; font-size: 1.55rem; font-weight: 700; color: var(--creme); line-height: 1.1; }
+  .flow-card.fim .flow-val { color: var(--dourado-claro); }
+  .flow-desc { font-size: 0.7rem; color: var(--texto-claro); margin-top: 8px; line-height: 1.45; }
+  .seta { align-self: center; font-size: 1.4rem; color: var(--dourado); }
+  .formula-box { background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.2); border-radius: 8px; padding: 20px 24px; margin: 22px 0; text-align: center; font-family: "Cormorant Garamond", serif; font-size: 1.1rem; color: var(--dourado-claro); font-weight: 600; }
+  .pill-link { color: var(--dourado-claro); text-decoration: underline; text-decoration-color: rgba(226,196,122,0.4); }
+</style>
+</head>
+<style>
+.k-top{background:linear-gradient(90deg,#b8923a,#e2c47a)}.k-mid{background:linear-gradient(90deg,#2f8f6f,#5fd0a6)}.k-low{background:linear-gradient(90deg,#6e7672,#9aa19d)}.k-bad{background:linear-gradient(90deg,#c94545,#e07070)}
+.rk-fill.k-top,.rk-fill.k-mid,.rk-fill.k-low,.rk-fill.k-bad{min-width:78px}
+.rk-nome{flex:0 0 120px}
+.calc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 18px}
+.calc label{display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--texto-muted);margin-bottom:6px}
+.calc input{width:100%;box-sizing:border-box;background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.3);border-radius:6px;color:var(--creme);font:600 1rem Jost,sans-serif;padding:10px 12px}
+.calc-out{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.calc-out div{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.22);border-radius:8px;padding:16px 10px;text-align:center}
+.calc-out b{display:block;font:700 1.6rem "Cormorant Garamond",serif;color:var(--dourado-claro)}
+.calc-out span{font-size:.7rem;color:var(--texto-muted)}
+.era{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.era div{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:16px 14px;font-size:.8rem;color:var(--texto-claro);line-height:1.55}
+.era b{display:block;font:700 1.15rem "Cormorant Garamond",serif;color:var(--dourado-claro);margin-bottom:4px}
+@media(max-width:640px){.calc,.calc-out,.era{grid-template-columns:1fr}.rk-nome{flex-basis:92px}}
+</style>
+<body>
+<a class="back-link" href="index.html">Voltar</a>
+<header class="hero">
+  <div class="hero-tag">Artigo · Investimentos de Longo Prazo</div>
+  <h1>126 anos de mercado financeiro: <em>o que a história ensina</em> sobre construção de patrimônio</h1>
+  <p class="hero-sub">Uma reflexão sobre juros compostos, investimentos de longo prazo e a importância da diversificação internacional.</p>
+  <div class="hero-date">Dezembro de 2026</div>
+  <div class="hero-fonte">16 mercados acionários entre 1900 e 2026 · retornos reais, com dividendos reinvestidos</div>
+</header>
+<article>
+  <p class="lead">Ao olhar o mercado financeiro, a atenção costuma ir para o que acabou de acontecer: eleições, juros, inflação, conflitos. Ao ampliar o horizonte para <strong>126 anos</strong>, aparecem lições que a análise de curto prazo não mostra, e que atravessam duas guerras mundiais, a Grande Depressão, crises econômicas e revoluções tecnológicas.</p>
+
+  <div class="stat-hero quatro fade-in">
+    <div class="stat-card dourado"><div class="stat-card-val">3.655×</div><div class="stat-card-desc">poder de compra do capital no mercado americano desde 1900</div></div>
+    <div class="stat-card neutro"><div class="stat-card-val">1.955×</div><div class="stat-card-desc">carteira global diversificada, com pesos iguais</div></div>
+    <div class="stat-card neutro"><div class="stat-card-val">1,19× e 0,92×</div><div class="stat-card-desc">França e Portugal, praticamente sem ganho real em 126 anos</div></div>
+    <div class="stat-card dourado"><div class="stat-card-val">≈ 6% a 7%</div><div class="stat-card-desc">retorno real anual que, em gerações, produz resultados extraordinários</div></div>
+  </div>
+
+  <div class="section-title fade-in"><span class="section-icon">📈</span> O extraordinário poder dos juros compostos</div>
+  <p>Segundo o levantamento analisado, o capital investido no mercado acionário norte-americano multiplicou seu poder de compra por <strong>3.655 vezes</strong> entre 1900 e 2026, já descontada a inflação e com os dividendos reinvestidos. Outros mercados também tiveram resultados expressivos. O gráfico abaixo usa escala logarítmica nas barras, o mesmo recurso do gráfico original, porque a distância entre 0,92× e 3.655× não cabe em uma escala comum.</p>
+
+  <div class="grafico-wrap fade-in">
+    <div class="grafico-titulo">Multiplicação real do capital, 1900–2026</div>
+    <div class="grafico-sub">Poder de compra de R$ 1 investido em 1900, em cada mercado · barras em escala logarítmica</div>
+    <div class="rk-row"><div class="rk-nome">Estados Unidos</div><div class="rk-track"><div class="rk-fill k-top" style="width:99.0%;"><span class="rk-val">3.655×</span></div></div></div><div class="rk-row"><div class="rk-nome">Austrália</div><div class="rk-track"><div class="rk-fill k-mid" style="width:94.9%;"><span class="rk-val">2.540×</span></div></div></div><div class="rk-row"><div class="rk-nome">Carteira global</div><div class="rk-track"><div class="rk-fill k-top" style="width:92.0%;"><span class="rk-val">1.955×</span></div></div></div><div class="rk-row"><div class="rk-nome">Dinamarca</div><div class="rk-track"><div class="rk-fill k-mid" style="width:91.6%;"><span class="rk-val">1.874×</span></div></div></div><div class="rk-row"><div class="rk-nome">Suécia</div><div class="rk-track"><div class="rk-fill k-mid" style="width:90.5%;"><span class="rk-val">1.706×</span></div></div></div><div class="rk-row"><div class="rk-nome">Holanda</div><div class="rk-track"><div class="rk-fill k-mid" style="width:78.6%;"><span class="rk-val">583×</span></div></div></div><div class="rk-row"><div class="rk-nome">Finlândia</div><div class="rk-track"><div class="rk-fill k-mid" style="width:77.3%;"><span class="rk-val">519×</span></div></div></div><div class="rk-row"><div class="rk-nome">Reino Unido</div><div class="rk-track"><div class="rk-fill k-mid" style="width:76.9%;"><span class="rk-val">501×</span></div></div></div><div class="rk-row"><div class="rk-nome">Suíça</div><div class="rk-track"><div class="rk-fill k-mid" style="width:76.0%;"><span class="rk-val">462×</span></div></div></div><div class="rk-row"><div class="rk-nome">Espanha</div><div class="rk-track"><div class="rk-fill k-mid" style="width:64.2%;"><span class="rk-val">160×</span></div></div></div><div class="rk-row"><div class="rk-nome">Noruega</div><div class="rk-track"><div class="rk-fill k-mid" style="width:62.6%;"><span class="rk-val">139×</span></div></div></div><div class="rk-row"><div class="rk-nome">Alemanha</div><div class="rk-track"><div class="rk-fill k-low" style="width:56.2%;"><span class="rk-val">78×</span></div></div></div><div class="rk-row"><div class="rk-nome">Japão</div><div class="rk-track"><div class="rk-fill k-low" style="width:51.5%;"><span class="rk-val">51×</span></div></div></div><div class="rk-row"><div class="rk-nome">Bélgica</div><div class="rk-track"><div class="rk-fill k-low" style="width:45.9%;"><span class="rk-val">31×</span></div></div></div><div class="rk-row"><div class="rk-nome">Itália</div><div class="rk-track"><div class="rk-fill k-low" style="width:35.4%;"><span class="rk-val">12×</span></div></div></div><div class="rk-row"><div class="rk-nome">França</div><div class="rk-track"><div class="rk-fill k-bad" style="width:9.6%;"><span class="rk-val">1,19×</span></div></div></div><div class="rk-row"><div class="rk-nome">Portugal</div><div class="rk-track"><div class="rk-fill k-bad" style="width:6.8%;"><span class="rk-val">0,92×</span></div></div></div>
+    <div class="grafico-nota">Valores lidos do gráfico de @GLBinvestor (dados atribuídos à JST Macrohistory Database R6, ETFs de países, MSCI, OCDE e BCE). Cada país usa sua inflação local; a carteira global usa a inflação americana e rebalanceamento anual com pesos iguais.</div>
+  </div>
+
+  <div class="tab-wrap fade-in">
+    <table class="jtab">
+      <tr><th>Mercado</th><th>Multiplicação real</th><th>Retorno real anualizado*</th><th>R$ 10 mil de 1900 viraram</th></tr>
+      <tr><td>Estados Unidos</td><td>3.655×</td><td class="pos">6.73%</td><td>R$ 36.550.000</td></tr><tr><td>Austrália</td><td>2.540×</td><td class="pos">6.42%</td><td>R$ 25.400.000</td></tr><tr><td>Carteira global</td><td>1.955×</td><td class="pos">6.20%</td><td>R$ 19.550.000</td></tr><tr><td>Dinamarca</td><td>1.874×</td><td class="pos">6.16%</td><td>R$ 18.740.000</td></tr><tr><td>Suécia</td><td>1.706×</td><td class="pos">6.08%</td><td>R$ 17.060.000</td></tr><tr><td>Holanda</td><td>583×</td><td class="pos">5.18%</td><td>R$ 5.830.000</td></tr><tr><td>Finlândia</td><td>519×</td><td class="pos">5.09%</td><td>R$ 5.190.000</td></tr><tr><td>Reino Unido</td><td>501×</td><td class="pos">5.06%</td><td>R$ 5.010.000</td></tr><tr><td>Suíça</td><td>462×</td><td class="">4.99%</td><td>R$ 4.620.000</td></tr><tr><td>Espanha</td><td>160×</td><td class="">4.11%</td><td>R$ 1.600.000</td></tr><tr><td>Noruega</td><td>139×</td><td class="">3.99%</td><td>R$ 1.390.000</td></tr><tr><td>Alemanha</td><td>78×</td><td class="">3.52%</td><td>R$ 780.000</td></tr><tr><td>Japão</td><td>51×</td><td class="">3.17%</td><td>R$ 510.000</td></tr><tr><td>Bélgica</td><td>31×</td><td class="">2.76%</td><td>R$ 310.000</td></tr><tr><td>Itália</td><td>12×</td><td class="">1.99%</td><td>R$ 120.000</td></tr><tr><td>França</td><td>1.19×</td><td class="neg">0.14%</td><td>R$ 11.900</td></tr><tr><td>Portugal</td><td>0.92×</td><td class="neg">−0.07%</td><td>R$ 9.200</td></tr>
+    </table>
+  </div>
+  <div class="grafico-nota" style="margin-top:-10px;">*Taxas anualizadas aproximadas, calculadas a partir dos multiplicadores do gráfico em 126 anos: (multiplicador)^(1/126) − 1. A última coluna é ilustrativa, em poder de compra constante.</div>
+
+  <p>O aspecto mais marcante é que um retorno real de 6% a 7% ao ano, acumulado durante várias gerações, produz números dessa ordem. Esse é o mecanismo dos juros compostos: o patrimônio passa a crescer sobre o capital original e também sobre os rendimentos acumulados.</p>
+
+  <div class="grafico-wrap fade-in">
+    <div class="grafico-titulo">Simulador de juros compostos reais</div>
+    <div class="grafico-sub">Teste o efeito do tempo e da taxa sobre o poder de compra</div>
+    <div class="calc">
+      <div><label for="k-cap">Capital inicial (R$)</label><input id="k-cap" type="number" value="100000" min="0" step="1000"></div>
+      <div><label for="k-tx">Retorno real a.a. (%)</label><input id="k-tx" type="number" value="6.2" step="0.1"></div>
+      <div><label for="k-an">Prazo (anos)</label><input id="k-an" type="number" value="30" min="1" max="126" step="1"></div>
+    </div>
+    <div class="calc-out">
+      <div><b id="k-mult">–</b><span>multiplicação do poder de compra</span></div>
+      <div><b id="k-fin">–</b><span>valor final em poder de compra de hoje</span></div>
+      <div><b id="k-dob">–</b><span>anos para dobrar o capital</span></div>
+    </div>
+    <div class="grafico-nota">Exercício ilustrativo: retorno real constante, sem impostos, custos ou aportes. Os mercados reais oscilam muito ao longo do caminho. O valor padrão de 6,2% corresponde ao retorno real anualizado aproximado da carteira global do gráfico.</div>
+  </div>
+
+  <div class="section-title fade-in"><span class="section-icon">🏛️</span> Grandes crises não impediram a construção de riqueza</div>
+  <p>O período inclui alguns dos acontecimentos mais dramáticos da história moderna:</p>
+  <div class="era fade-in">
+    <div><b>1914–1918</b>Primeira Guerra Mundial</div><div><b>1929–1933</b>Grande Depressão</div><div><b>1939–1945</b>Segunda Guerra Mundial</div>
+    <div><b>Anos 1970</b>Crises do petróleo</div><div><b>2000</b>Bolha das empresas de tecnologia</div><div><b>2008 · 2020</b>Crise financeira global e pandemia de Covid-19</div>
+  </div>
+  <p>Em vários momentos, os investidores enfrentaram perdas expressivas, recessões e muita insegurança. Ainda assim, muitos mercados se recuperaram, superaram suas máximas e voltaram a gerar riqueza. Isso não quer dizer que toda crise seja passageira nem que todo investimento se recupere. Em mercados amplos e diversificados, a capacidade de adaptação das empresas, a inovação e o desenvolvimento econômico contribuíram para a geração de riqueza no longo prazo. O investidor precisa distinguir uma oscilação temporária de uma deterioração permanente do patrimônio.</p>
+
+  <div class="section-title fade-in"><span class="section-icon">🧭</span> Investir no longo prazo não basta</div>
+  <p>Talvez esta seja a lição mais importante do gráfico. Todos os mercados foram observados durante o mesmo período, e seus resultados foram profundamente diferentes. Estados Unidos e Austrália multiplicaram o poder de compra por milhares de vezes, enquanto França (1,19×) e Portugal (0,92×) praticamente não produziram crescimento real. Os números são sensíveis à metodologia de reconstrução dos índices históricos, mas ilustram um risco fundamental: a concentração geográfica dos investimentos.</p>
+
+  <div class="vs-grid fade-in">
+    <div class="vs-card ret"><div class="vs-label">Estados Unidos · 126 anos</div><div class="vs-val" style="font-size:2.3rem;">R$ 10 mil → R$ 36,6 mi</div><div class="vs-desc">Poder de compra constante, retorno real anualizado de cerca de 6,7%.</div></div>
+    <div class="vs-card risk"><div class="vs-label">Portugal · 126 anos</div><div class="vs-val" style="font-size:2.3rem;">R$ 10 mil → R$ 9,2 mil</div><div class="vs-desc">Poder de compra ligeiramente menor que o inicial, retorno real anualizado próximo de zero.</div></div>
+  </div>
+
+  <div class="insight-box fade-in"><p>O longo prazo potencializa os resultados de uma estratégia, mas não corrige uma alocação inadequada.</p></div>
+
+  <div class="section-title fade-in"><span class="section-icon">🌍</span> A importância da diversificação internacional</div>
+  <p>A carteira global do gráfico multiplicou o poder de compra por <strong>1.955 vezes</strong>. O resultado ficou abaixo do americano, mas a diversificação oferece uma vantagem estratégica: reduz a dependência do sucesso econômico de uma única nação. Olhando para trás, é fácil apontar os países vencedores. O desafio real é identificar, no presente, os protagonistas das próximas décadas. Em 1900, o Reino Unido ocupava posição de liderança no mercado acionário mundial, e ao longo do século seguinte os Estados Unidos assumiram esse papel. Não há garantia de que a configuração atual será a mesma daqui a 50 ou 100 anos.</p>
+  <p>Diversificar internacionalmente tem pouco a ver com buscar a maior rentabilidade possível. O objetivo é montar um patrimônio menos dependente de uma única economia, moeda, estrutura política ou ambiente institucional.</p>
+
+  <div class="section-title fade-in"><span class="section-icon">🇧🇷</span> O que isso significa para o investidor brasileiro</div>
+  <p>Grande parte das famílias brasileiras tem uma concentração patrimonial natural no próprio país. Imóveis, empresas, salários, aposentadorias, receitas e aplicações financeiras estão predominantemente ligados à economia brasileira e ao real. Essa concentração, muitas vezes involuntária, expõe diferentes fontes de riqueza aos mesmos riscos econômicos, políticos, fiscais e monetários.</p>
+  <p>Internacionalizar uma parcela do patrimônio amplia o universo de oportunidades, dá acesso a empresas e setores de outros países e reduz essa dependência. A ideia convive bem com investimentos no Brasil e com a confiança no desenvolvimento do país: o mundo oferece oportunidades além das nossas fronteiras, e a diversificação pode ter papel relevante na proteção patrimonial. A proporção adequada depende do perfil de risco, dos objetivos, das necessidades de liquidez e do horizonte de cada família.</p>
+
+  <div class="section-title fade-in"><span class="section-icon">👨‍👩‍👧‍👦</span> Construir patrimônio é pensar em gerações</div>
+  <p>Poucos investidores terão um horizonte individual de 126 anos. No patrimônio familiar, porém, esse prazo deixa de parecer tão distante: o que uma geração constrói pode contribuir para a educação, a segurança financeira e as oportunidades das seguintes. Sob essa perspectiva, investir passa a ser também um exercício de planejamento, responsabilidade e continuidade. Disciplina, reinvestimento dos rendimentos, diversificação, controle de riscos e planejamento sucessório são os elementos centrais dessa construção.</p>
+
+  <div class="conclusao fade-in">Mais de um século de história mostra que crises são inevitáveis, que o protagonismo econômico das nações muda e que os juros compostos têm enorme capacidade de transformar patrimônio. Ninguém consegue prever com precisão os melhores investimentos, países ou setores das próximas décadas. Dá para construir estratégias que não dependam de acertar essas previsões. <strong>Mais importante do que tentar antecipar o futuro é construir um patrimônio preparado para atravessá-lo.</strong></div>
+
+  <div class="method-box fade-in">
+    <div class="method-titulo">Fontes e nota metodológica</div>
+    <p>Gráfico elaborado por @GLBinvestor, com dados atribuídos à JST Macrohistory Database R6, ETFs de países, MSCI, OCDE e Banco Central Europeu. Referência complementar: UBS Global Investment Returns Yearbook 2026. O gráfico usa escala logarítmica, reinvestimento de dividendos e ajuste pela inflação local de cada país; a carteira global usa a inflação norte-americana e rebalanceamento anual com pesos iguais. Metodologias diferentes de reconstrução histórica podem produzir resultados distintos. Os retornos não representam necessariamente a experiência de um investidor brasileiro após conversão cambial, custos e tributação. As taxas anualizadas foram calculadas a partir dos multiplicadores do gráfico. Este artigo tem caráter informativo e educacional.</p>
+  </div>
+  <p style="margin-top:28px;font-size:.85rem;color:var(--texto-muted);"><strong style="color:var(--creme);">Fabio Vogelaar Carlucci</strong><br>Assessor de Investimentos</p>
+</article>
+<footer>
+  <div class="footer-name">Fábio Vogelaar Carlucci</div>
+  <div class="footer-contact">+55 (16) 98148-8260<br><a href="mailto:fabio.carlucci@ficus.capital">fabio.carlucci@ficus.capital</a></div>
+</footer>
+<div style="position:relative;z-index:1;padding:0 8% 28px;text-align:center;font-size:0.65rem;color:rgba(245,237,224,0.2);letter-spacing:0.08em;">
+  Conteúdo informativo e educacional. Não constitui recomendação individualizada de investimento. Rentabilidade passada não representa garantia de rentabilidade futura.
+</div>
+
+<script>
+const faders = document.querySelectorAll(".fade-in");
+const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting){ x.target.classList.add("visible"); obs.unobserve(x.target); } }), { threshold: 0.1 });
+faders.forEach(f => obs.observe(f));
+</script>
+<style>@media (max-width: 640px) { .duas-col { grid-template-columns: 1fr !important; } }</style>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n){return n.toLocaleString("pt-BR",{maximumFractionDigits:0})}
+function up(){var c=parseFloat($("k-cap").value)||0,r=parseFloat($("k-tx").value),n=parseFloat($("k-an").value);
+if(isNaN(r)||isNaN(n)||n<0||r<=-100){$("k-mult").textContent=$("k-fin").textContent=$("k-dob").textContent="–";return}
+var m=Math.pow(1+r/100,n);$("k-mult").textContent=m>=100?f(m)+"×":m.toLocaleString("pt-BR",{maximumFractionDigits:2})+"×";
+$("k-fin").textContent="R$ "+f(c*m);$("k-dob").textContent=r>0?(Math.log(2)/Math.log(1+r/100)).toLocaleString("pt-BR",{maximumFractionDigits:1}):"–"}
+["k-cap","k-tx","k-an"].forEach(function(i){$(i).addEventListener("input",up)});up()})();
+</script>
+</body>
+</html>
