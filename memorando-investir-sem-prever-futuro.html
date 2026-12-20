@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Como investir quando ninguém consegue prever o futuro | Fábio Carlucci</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DBQSDSDRF3"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-DBQSDSDRF3");</script>
+<style>
+  :root {
+    --verde-escuro: #1a2e25;
+    --dourado: #c9a84c;
+    --dourado-claro: #e2c47a;
+    --creme: #f5ede0;
+    --texto-claro: rgba(245,237,224,0.85);
+    --texto-muted: rgba(245,237,224,0.45);
+    --azul: #4a90d9;
+    --verde-gain: #3dbf8a;
+    --vermelho: #c94545;
+    --roxo: #9a7ad9;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background-color: var(--verde-escuro); color: var(--creme); font-family: "Jost", sans-serif; font-weight: 300; overflow-x: hidden; }
+  body::before {
+    content: ""; position: fixed; inset: 0;
+    background-image: radial-gradient(ellipse at 10% 10%, rgba(201,168,76,0.06) 0%, transparent 55%), radial-gradient(ellipse at 90% 90%, rgba(47,82,64,0.35) 0%, transparent 55%);
+    pointer-events: none; z-index: 0;
+  }
+  .back-link { position: relative; z-index: 10; display: inline-flex; align-items: center; gap: 8px; padding: 28px 8%; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--texto-muted); text-decoration: none; transition: color 0.2s; }
+  .back-link:hover { color: var(--dourado); }
+  .back-link::before { content: "←"; font-size: 0.9rem; }
+
+  .hero { position: relative; z-index: 1; padding: 20px 8% 56px; max-width: 800px; margin: 0 auto; text-align: center; border-bottom: 1px solid rgba(201,168,76,0.15); }
+  .hero-tag { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.35em; text-transform: uppercase; color: var(--dourado); display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 24px; opacity: 0; animation: fadeUp 0.7s ease 0.1s forwards; }
+  .hero-tag::before, .hero-tag::after { content: ""; width: 26px; height: 1px; background: var(--dourado); }
+  h1 { font-family: "Cormorant Garamond", serif; font-size: clamp(1.85rem, 4.4vw, 2.9rem); font-weight: 300; line-height: 1.22; color: var(--creme); opacity: 0; animation: fadeUp 0.7s ease 0.2s forwards; }
+  h1 em { font-style: italic; color: var(--dourado-claro); }
+  .hero-sub { font-size: 1rem; color: var(--texto-muted); line-height: 1.75; margin: 18px auto 0; max-width: 620px; opacity: 0; animation: fadeUp 0.7s ease 0.35s forwards; }
+  .hero-date { font-size: 0.72rem; letter-spacing: 0.15em; color: var(--texto-muted); margin-top: 22px; opacity: 0; animation: fadeUp 0.7s ease 0.45s forwards; }
+  .hero-fonte { margin-top: 10px; font-size: 0.7rem; color: rgba(245,237,224,0.3); opacity: 0; animation: fadeUp 0.7s ease 0.55s forwards; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  article { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; padding: 56px 8% 88px; }
+  .lead { font-family: "Cormorant Garamond", serif; font-size: clamp(1.1rem, 2.5vw, 1.35rem); font-weight: 400; line-height: 1.8; color: var(--creme); margin-bottom: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(201,168,76,0.15); }
+  p { font-size: 0.97rem; line-height: 1.9; color: var(--texto-claro); margin-bottom: 24px; }
+  strong { font-weight: 600; color: var(--creme); }
+  .section-title { font-family: "Cormorant Garamond", serif; font-size: 1.45rem; font-weight: 600; color: var(--dourado-claro); margin: 54px 0 18px; padding-top: 42px; border-top: 1px solid rgba(201,168,76,0.12); display: flex; align-items: center; gap: 14px; }
+  .section-icon { font-size: 1.25rem; flex-shrink: 0; }
+
+  .stat-hero { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin: 32px 0; }
+  @media (max-width: 560px) { .stat-hero { grid-template-columns: 1fr; } }
+  .stat-card { border-radius: 8px; padding: 22px 16px; text-align: center; }
+  .stat-card.dourado { background: linear-gradient(135deg, rgba(201,168,76,0.14) 0%, rgba(47,82,64,0.4) 100%); border: 1px solid rgba(201,168,76,0.3); }
+  .stat-card.roxo { background: linear-gradient(135deg, rgba(154,122,217,0.12) 0%, rgba(47,82,64,0.4) 100%); border: 1px solid rgba(154,122,217,0.28); }
+  .stat-card.neutro { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
+  .stat-card-val { font-family: "Cormorant Garamond", serif; font-size: 1.9rem; font-weight: 700; line-height: 1; margin-bottom: 8px; }
+  .stat-card.dourado .stat-card-val { color: var(--dourado); }
+  .stat-card.roxo .stat-card-val { color: var(--roxo); }
+  .stat-card.neutro .stat-card-val { color: var(--texto-claro); }
+  .stat-card-desc { font-size: 0.75rem; color: var(--texto-muted); line-height: 1.5; }
+
+  .grafico-wrap { background: rgba(10,20,16,0.7); border: 1px solid rgba(255,255,255,0.07); border-radius: 8px; padding: 24px 20px 16px; margin: 32px 0; }
+  .grafico-titulo { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dourado); margin-bottom: 4px; }
+  .grafico-sub { font-size: 0.72rem; color: var(--texto-muted); margin-bottom: 16px; }
+  .grafico-nota { font-size: 0.65rem; color: rgba(245,237,224,0.25); margin-top: 12px; line-height: 1.4; }
+  .grafico-legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; }
+  .leg-item { display: flex; align-items: center; gap: 6px; font-size: 0.7rem; color: var(--texto-claro); }
+  .leg-line { width: 16px; height: 2px; border-radius: 1px; flex-shrink: 0; }
+  .chart-svg { width: 100%; height: auto; display: block; }
+
+  .table-wrap { overflow-x: auto; margin: 24px 0; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; background: rgba(10,20,16,0.5); }
+  .seq-table { width: 100%; border-collapse: collapse; min-width: 480px; font-size: 0.82rem; }
+  .seq-table th { text-align: left; color: var(--dourado); font-weight: 600; padding: 11px 14px; border-bottom: 1px solid rgba(201,168,76,0.25); font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .seq-table td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); color: var(--texto-claro); }
+  .seq-table tr:last-child td { border-bottom: none; }
+  .seq-table tr.final td { background: rgba(201,168,76,0.08); color: var(--dourado-claro); font-weight: 600; }
+
+  .fatores-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 24px 0; }
+  @media (max-width: 500px) { .fatores-grid { grid-template-columns: 1fr; } }
+  .fator-tag { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 14px 15px; font-size: 0.82rem; color: var(--texto-claro); display: flex; align-items: flex-start; gap: 8px; }
+  .fator-tag::before { content: "▸"; color: var(--dourado); flex-shrink: 0; }
+
+  /* BALDES */
+  .baldes-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 24px 0; }
+  @media (max-width: 560px) { .baldes-grid { grid-template-columns: 1fr; } }
+  .balde-card { border-radius: 8px; padding: 20px 16px; text-align: center; }
+  .balde-card.liq { background: rgba(74,144,217,0.08); border: 1px solid rgba(74,144,217,0.22); }
+  .balde-card.est { background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.22); }
+  .balde-card.cre { background: rgba(61,191,138,0.08); border: 1px solid rgba(61,191,138,0.22); }
+  .balde-titulo { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; }
+  .balde-card.liq .balde-titulo { color: #7db3ea; }
+  .balde-card.est .balde-titulo { color: var(--dourado); }
+  .balde-card.cre .balde-titulo { color: var(--verde-gain); }
+  .balde-desc { font-size: 0.78rem; color: var(--texto-claro); line-height: 1.55; }
+
+  /* PERGUNTAS */
+  .perguntas-list { display: flex; flex-direction: column; gap: 8px; margin: 24px 0; }
+  .pergunta-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 13px 16px; font-family: "Cormorant Garamond", serif; font-size: 0.98rem; font-style: italic; color: var(--dourado-claro); display: flex; gap: 10px; align-items: flex-start; }
+  .pergunta-item::before { content: "?"; font-family: "Jost", sans-serif; font-style: normal; font-weight: 700; color: var(--dourado); flex-shrink: 0; }
+
+  .insight-box { background: linear-gradient(135deg, rgba(201,168,76,0.1) 0%, rgba(26,46,37,0.4) 100%); border: 1px solid rgba(201,168,76,0.25); border-left: 3px solid var(--dourado); border-radius: 4px; padding: 26px 30px; margin: 34px 0; }
+  .insight-box p { font-family: "Cormorant Garamond", serif; font-size: 1.08rem; color: var(--creme); line-height: 1.8; margin: 0; }
+  .warn-box { background: linear-gradient(135deg, rgba(201,69,69,0.08) 0%, rgba(26,46,37,0.4) 100%); border: 1px solid rgba(201,69,69,0.22); border-left: 3px solid #c94545; border-radius: 4px; padding: 22px 26px; margin: 30px 0; }
+  .warn-box p { font-size: 0.88rem; color: var(--texto-claro); margin: 0; line-height: 1.7; }
+  .method-box { background: rgba(255,255,255,0.025); border: 1px dashed rgba(255,255,255,0.15); border-radius: 6px; padding: 20px 24px; margin: 32px 0; }
+  .method-box p { font-size: 0.8rem; color: var(--texto-muted); margin: 0; line-height: 1.65; }
+  .method-box .method-titulo { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--texto-muted); margin-bottom: 8px; }
+
+  .conclusao { font-family: "Cormorant Garamond", serif; font-size: 1.1rem; font-weight: 400; line-height: 1.85; color: var(--creme); margin-top: 48px; padding: 38px; border: 1px solid rgba(201,168,76,0.2); border-radius: 6px; background: rgba(255,255,255,0.02); position: relative; }
+  .conclusao::before { content: "\201C"; position: absolute; top: -10px; left: 32px; font-size: 5rem; color: rgba(201,168,76,0.15); font-family: "Cormorant Garamond", serif; line-height: 1; }
+
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+  footer { position: relative; z-index: 1; border-top: 1px solid rgba(201,168,76,0.12); padding: 40px 8%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  .footer-name { font-family: "Cormorant Garamond", serif; font-size: 1.1rem; font-weight: 300; color: var(--texto-muted); }
+  .footer-contact { font-size: 0.75rem; color: rgba(245,237,224,0.25); line-height: 1.9; text-align: right; }
+  .footer-contact a { color: var(--dourado); text-decoration: none; }
+  @media (max-width: 640px) { .back-link,.hero { padding-left: 5%; padding-right: 5%; } article { padding: 48px 5% 64px; } footer { padding: 32px 5%; flex-direction: column; } .footer-contact { text-align: left; } }
+
+  /* ===== ESPECÍFICO DESTE ARTIGO ===== */
+  .stat-hero.dois { grid-template-columns: repeat(3,1fr); }
+  .heat-wrap { background: linear-gradient(160deg, rgba(201,69,69,0.07) 0%, rgba(10,20,16,0.9) 60%); border: 1px solid rgba(201,69,69,0.28); border-radius: 12px; padding: 28px 20px 18px; margin: 40px 0; }
+  .heat-eyebrow { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #e07070; margin-bottom: 6px; }
+  .heat-titulo { font-family: "Cormorant Garamond", serif; font-size: 1.5rem; font-weight: 700; color: var(--creme); margin-bottom: 4px; }
+  .heat-sub { font-size: 0.78rem; color: var(--texto-muted); margin-bottom: 18px; }
+  .tiles { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; }
+  @media (max-width: 760px) { .tiles { grid-template-columns: repeat(7, 1fr); } }
+  .tile { border-radius: 4px; padding: 7px 2px 6px; text-align: center; display: flex; flex-direction: column; gap: 2px; border: 1px solid rgba(255,255,255,0.05); }
+  .tile .tk { font-size: 0.64rem; font-weight: 700; color: var(--creme); letter-spacing: 0.02em; }
+  .tile .dd { font-size: 0.56rem; color: rgba(245,237,224,0.78); }
+  @media (max-width: 760px) { .tile .tk { font-size: 0.7rem; } .tile .dd { font-size: 0.62rem; } }
+  .heat-legenda { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 0.66rem; color: var(--texto-muted); }
+  .heat-bar { flex: 1; max-width: 220px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, rgba(201,69,69,0.2), rgba(201,69,69,0.9)); }
+  .faixa-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .faixa-label { flex: 0 0 96px; font-size: 0.76rem; color: var(--texto-claro); }
+  .faixa-track { flex: 1; height: 22px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; }
+  .faixa-fill { height: 100%; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; background: linear-gradient(90deg, rgba(201,69,69,0.55), rgba(224,112,112,0.95)); }
+  .faixa-val { font-size: 0.7rem; font-weight: 700; color: var(--verde-escuro); }
+  .dolar-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; max-width: 360px; margin: 8px auto 6px; }
+  .dolar-sq { aspect-ratio: 1; border-radius: 3px; background: rgba(255,255,255,0.07); }
+  .dolar-sq.top10 { background: rgba(201,168,76,0.55); }
+  .dolar-sq.nvda { background: #e2c47a; }
+  .dolar-leg { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; font-size: 0.68rem; color: var(--texto-claro); margin-top: 12px; }
+  .dolar-leg span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .dolar-leg .l1::before { background: #e2c47a; } .dolar-leg .l2::before { background: rgba(201,168,76,0.55); } .dolar-leg .l3::before { background: rgba(255,255,255,0.12); }
+  .q3-chart { position: relative; height: 230px; display: flex; gap: 26px; padding: 0 10px; }
+  .q3-col { flex: 1; position: relative; height: 100%; }
+  .q3-bar { position: absolute; left: 6px; right: 6px; border-radius: 3px; }
+  .q3-bar.pos { background: linear-gradient(180deg, #e2c47a, #c9a84c); }
+  .q3-bar.neg { background: linear-gradient(0deg, #c94545, #e07070); }
+  .q3-bar.destaque { background: linear-gradient(180deg, #f5ede0, #cfc3ab); }
+  .q3-val { position: absolute; left: 0; right: 0; text-align: center; font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 1.05rem; color: var(--creme); }
+  .q3-zero { position: absolute; left: 0; right: 0; bottom: 100px; height: 1px; background: rgba(255,255,255,0.22); }
+  .q3-label { position: absolute; bottom: -30px; left: 0; right: 0; text-align: center; font-size: 0.68rem; color: var(--texto-muted); line-height: 1.25; }
+  .rec-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .rec-queda { flex: 0 0 64px; font-family: "Cormorant Garamond", serif; font-weight: 700; color: #e07070; font-size: 1.05rem; }
+  .rec-track { flex: 1; height: 22px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; }
+  .rec-fill { height: 100%; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; background: linear-gradient(90deg, var(--dourado), var(--dourado-claro)); }
+  .rec-val { font-size: 0.7rem; font-weight: 700; color: var(--verde-escuro); white-space: nowrap; }
+  .impl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0; }
+  @media (max-width: 600px) { .impl-grid { grid-template-columns: 1fr; } }
+  .impl-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-top: 2px solid var(--dourado); border-radius: 6px; padding: 18px 16px; }
+  .impl-num { font-family: "Cormorant Garamond", serif; font-size: 1.6rem; font-weight: 700; color: rgba(201,168,76,0.45); line-height: 1; margin-bottom: 6px; }
+  .impl-tit { font-size: 0.82rem; font-weight: 600; color: var(--dourado); margin-bottom: 6px; }
+  .impl-txt { font-size: 0.8rem; color: var(--texto-claro); line-height: 1.6; }
+  .ref-list { font-size: 0.78rem; color: var(--texto-muted); line-height: 1.7; margin: 8px 0 0 18px; }
+
+  /* ===== J.P. MORGAN LTCMA 2027 ===== */
+  .jpm-wrap { background: linear-gradient(160deg, rgba(201,168,76,0.10) 0%, rgba(10,20,16,0.92) 55%); border: 1px solid rgba(201,168,76,0.32); border-radius: 14px; padding: 30px 24px 22px; margin: 40px 0; box-shadow: 0 0 60px rgba(201,168,76,0.05); }
+  .jpm-eyebrow { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--dourado); margin-bottom: 6px; }
+  .jpm-titulo { font-family: "Cormorant Garamond", serif; font-size: 1.65rem; font-weight: 700; color: var(--creme); margin-bottom: 4px; }
+  .jpm-sub { font-size: 0.78rem; color: var(--texto-muted); margin-bottom: 26px; line-height: 1.5; }
+  .vbars { position: relative; height: 270px; display: flex; gap: 18px; padding: 0 6px 0 34px; border-bottom: 1px solid rgba(255,255,255,0.18); margin-bottom: 52px; }
+  .vgrid { position: absolute; left: 34px; right: 0; height: 1px; background: rgba(255,255,255,0.06); }
+  .vgrid span { position: absolute; left: -34px; top: -7px; font-size: 0.58rem; color: rgba(245,237,224,0.35); }
+  .vcol { flex: 1; position: relative; height: 100%; }
+  .vbar { position: absolute; left: 4px; right: 4px; bottom: 0; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, rgba(245,237,224,0.34), rgba(245,237,224,0.16)); }
+  .vbar.btc { background: linear-gradient(180deg, #f3d98f, #c9a84c); box-shadow: 0 0 28px rgba(226,196,122,0.35); }
+  .vval { position: absolute; left: 0; right: 0; text-align: center; font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 1.15rem; color: var(--creme); }
+  .vcol.b .vval { color: var(--dourado-claro); font-size: 1.4rem; }
+  .vlab { position: absolute; top: calc(100% + 10px); left: -4px; right: -4px; text-align: center; font-size: 0.7rem; color: var(--texto-claro); line-height: 1.25; }
+  .vlab small { display: block; font-size: 0.58rem; color: var(--texto-muted); margin-top: 2px; }
+  .vcol.b .vlab { color: var(--dourado-claro); font-weight: 600; }
+  @media (max-width: 560px) { .vbars { gap: 8px; padding-left: 28px; } .vgrid { left: 28px; } .vval { font-size: 0.9rem; } .vcol.b .vval { font-size: 1.05rem; } .vlab { font-size: 0.6rem; } .vlab small { display: none; } }
+  .rk-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .rk-nome { flex: 0 0 170px; font-size: 0.74rem; color: var(--texto-claro); line-height: 1.25; }
+  .rk-track { flex: 1; height: 22px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; }
+  .rk-fill { height: 100%; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; }
+  .rk-val { font-size: 0.7rem; font-weight: 700; color: #14261d; }
+  .c-dig { background: linear-gradient(90deg, #c9a84c, #f3d98f); }
+  .c-alt { background: linear-gradient(90deg, #7d63bd, #a48ae0); }
+  .c-imo { background: linear-gradient(90deg, #3d78b5, #6aa6e0); }
+  .c-acao { background: linear-gradient(90deg, #2f8f6f, #5fd0a6); }
+  .c-rf { background: linear-gradient(90deg, #c4682a, #eb9a5a); }
+  .c-prot { background: linear-gradient(90deg, #b9ad92, #e8dec6); }
+  .c-cash { background: linear-gradient(90deg, #6e7672, #9aa19d); }
+  .c-carteira { background: repeating-linear-gradient(45deg, #e2c47a, #e2c47a 6px, #c9a84c 6px, #c9a84c 12px); }
+  @media (max-width: 560px) { .rk-nome { flex-basis: 108px; font-size: 0.66rem; } }
+  .rk-leg { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; font-size: 0.66rem; color: var(--texto-claro); }
+  .rk-leg span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+  .line-svg { width: 100%; height: auto; display: block; }
+  .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 26px 0; }
+  @media (max-width: 560px) { .vs-grid { grid-template-columns: 1fr; } }
+  .vs-card { border-radius: 10px; padding: 26px 20px; text-align: center; }
+  .vs-card.ret { background: linear-gradient(135deg, rgba(201,168,76,0.16), rgba(47,82,64,0.4)); border: 1px solid rgba(201,168,76,0.32); }
+  .vs-card.risk { background: linear-gradient(135deg, rgba(201,69,69,0.14), rgba(47,82,64,0.4)); border: 1px solid rgba(201,69,69,0.3); }
+  .vs-label { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--texto-muted); margin-bottom: 8px; }
+  .vs-val { font-family: "Cormorant Garamond", serif; font-size: 3.1rem; font-weight: 700; line-height: 1; }
+  .vs-card.ret .vs-val { color: var(--dourado-claro); } .vs-card.risk .vs-val { color: #e07070; }
+  .vs-desc { font-size: 0.78rem; color: var(--texto-claro); margin-top: 8px; line-height: 1.5; }
+  .tab-wrap { overflow-x: auto; margin: 24px 0; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; background: rgba(10,20,16,0.5); }
+  .jtab { width: 100%; border-collapse: collapse; min-width: 480px; font-size: 0.82rem; }
+  .jtab th { text-align: left; color: var(--dourado); font-weight: 600; padding: 11px 14px; border-bottom: 1px solid rgba(201,168,76,0.25); font-size: 0.62rem; letter-spacing: 0.07em; text-transform: uppercase; }
+  .jtab td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); color: var(--texto-claro); }
+  .jtab tr:last-child td { border-bottom: none; }
+  .jtab td.hl { color: var(--dourado-claro); font-weight: 600; }
+  .jtab td.neg { color: #e07070; font-weight: 600; } .jtab td.pos { color: #7ecbb0; font-weight: 600; }
+  .stat-hero.quatro { grid-template-columns: repeat(4,1fr); }
+  @media (max-width: 700px) { .stat-hero.quatro { grid-template-columns: repeat(2,1fr); } }
+  .classe-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 24px 0; }
+  @media (max-width: 600px) { .classe-grid { grid-template-columns: 1fr; } }
+  .classe-card { border-radius: 8px; padding: 20px 18px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-left: 3px solid var(--cl, var(--dourado)); }
+  .classe-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .classe-nome { font-family: "Cormorant Garamond", serif; font-size: 1.1rem; font-weight: 700; color: var(--creme); }
+  .classe-ret { font-family: "Cormorant Garamond", serif; font-size: 1.7rem; font-weight: 700; color: var(--cl, var(--dourado)); line-height: 1; }
+  .classe-txt { font-size: 0.8rem; color: var(--texto-claro); line-height: 1.6; }
+  .classe-txt strong { color: var(--creme); }
+
+  /* ===== DÓLAR / CRISES ===== */
+  .ev-wrap { background: linear-gradient(160deg, rgba(201,168,76,0.09) 0%, rgba(10,20,16,0.92) 55%); border: 1px solid rgba(201,168,76,0.3); border-radius: 14px; padding: 28px 18px 20px; margin: 40px 0; }
+  .ev-scroll { overflow-x: auto; }
+  .ev-head, .ev-row { display: grid; grid-template-columns: minmax(190px,2.3fr) repeat(4, minmax(78px,1fr)); gap: 6px; align-items: center; min-width: 640px; }
+  .ev-head { padding: 0 10px 10px; font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--texto-muted); text-align: center; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 8px; }
+  .ev-head div:first-child { text-align: left; } .ev-head .brl { color: #7db3ea; }
+  .ev-row { padding: 9px 10px; margin-bottom: 5px; border-radius: 8px; background: rgba(255,255,255,0.035); }
+  .ev-row .nome { display: flex; flex-direction: column; gap: 3px; }
+  .ev-row .nome b { font-size: 0.86rem; font-weight: 600; color: var(--creme); }
+  .ev-row .nome span.dt { font-size: 0.64rem; color: var(--texto-muted); }
+  .ev-tag { display: inline-block; font-size: 0.52rem; font-weight: 700; letter-spacing: 0.1em; padding: 2px 6px; border-radius: 3px; margin-right: 8px; vertical-align: 1px; }
+  .ev-tag.g { background: rgba(122,140,160,0.25); color: #b9c7d6; } .ev-tag.b { background: rgba(201,168,76,0.22); color: var(--dourado-claro); }
+  .ev-row .v { text-align: center; font-family: "Cormorant Garamond", serif; font-size: 1.08rem; font-weight: 700; }
+  .v.neg { color: #e07070; } .v.pos { color: #5fd0a6; } .v.zero { color: var(--texto-muted); }
+  .ev-row .v.brl { background: rgba(74,144,217,0.12); border-radius: 6px; padding: 5px 0; }
+  .ev-nota { font-size: 0.62rem; color: rgba(245,237,224,0.3); margin-top: 12px; line-height: 1.5; }
+  .dv-bloco { margin-bottom: 14px; }
+  .dv-nome { font-size: 0.74rem; color: var(--texto-claro); margin-bottom: 4px; }
+  .dv-nome small { color: var(--texto-muted); font-size: 0.62rem; margin-left: 6px; }
+  .dv-row { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+  .dv-lab { flex: 0 0 62px; font-size: 0.6rem; color: var(--texto-muted); text-align: right; }
+  .dv-track { position: relative; flex: 1; height: 14px; }
+  .dv-track::before { content: ""; position: absolute; left: var(--z); top: -2px; bottom: -2px; width: 1px; background: rgba(255,255,255,0.22); }
+  .dv-bar { position: absolute; top: 1px; bottom: 1px; border-radius: 3px; }
+  .dv-bar.ib { background: linear-gradient(90deg, #c94545, #e07070); }
+  .dv-bar.sp { background: linear-gradient(90deg, #c9a84c, #f3d98f); }
+  .dv-bar.spn { background: linear-gradient(90deg, #8d7a3c, #c9a84c); }
+  .dv-bar.pt { background: linear-gradient(90deg, #4a90d9, #6aa6e0); }
+  .dv-val { position: absolute; top: -1px; font-size: 0.64rem; font-weight: 700; color: var(--creme); white-space: nowrap; }
+  .dv-leg { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.66rem; color: var(--texto-claro); margin-bottom: 16px; }
+  .dv-leg span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+  .flow3 { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: stretch; margin: 26px 0; }
+  @media (max-width: 640px) { .flow3 { grid-template-columns: 1fr; } .flow3 .seta { transform: rotate(90deg); justify-self: center; } }
+  .flow-card { border-radius: 10px; padding: 20px 14px; text-align: center; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.09); }
+  .flow-card.fim { background: linear-gradient(135deg, rgba(201,168,76,0.16), rgba(47,82,64,0.4)); border-color: rgba(201,168,76,0.35); }
+  .flow-step { font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--texto-muted); margin-bottom: 8px; }
+  .flow-val { font-family: "Cormorant Garamond", serif; font-size: 1.55rem; font-weight: 700; color: var(--creme); line-height: 1.1; }
+  .flow-card.fim .flow-val { color: var(--dourado-claro); }
+  .flow-desc { font-size: 0.7rem; color: var(--texto-claro); margin-top: 8px; line-height: 1.45; }
+  .seta { align-self: center; font-size: 1.4rem; color: var(--dourado); }
+  .formula-box { background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.2); border-radius: 8px; padding: 20px 24px; margin: 22px 0; text-align: center; font-family: "Cormorant Garamond", serif; font-size: 1.1rem; color: var(--dourado-claro); font-weight: 600; }
+  .pill-link { color: var(--dourado-claro); text-decoration: underline; text-decoration-color: rgba(226,196,122,0.4); }
+</style>
+</head>
+<style>
+.k-top{background:linear-gradient(90deg,#b8923a,#e2c47a)}.k-mid{background:linear-gradient(90deg,#2f8f6f,#5fd0a6)}.k-low{background:linear-gradient(90deg,#6e7672,#9aa19d)}.k-bad{background:linear-gradient(90deg,#c94545,#e07070)}
+.rk-fill{min-width:70px}.rk-nome{flex:0 0 150px}
+.quad{display:grid;grid-template-columns:34px 1fr 1fr;gap:8px;margin:20px 0}
+.quad .ax{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--texto-muted);display:flex;align-items:center;justify-content:center;text-align:center}
+.quad .hd{writing-mode:horizontal-tb}
+.q{border-radius:8px;padding:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.035);font-size:.78rem;color:var(--texto-claro);line-height:1.5}
+.q b{display:block;font:700 1.05rem "Cormorant Garamond",serif;margin-bottom:4px}
+.q.a{border-color:rgba(95,208,166,.35)}.q.a b{color:#5fd0a6}.q.b{border-color:rgba(226,196,122,.35)}.q.b b{color:var(--dourado-claro)}
+.q.c{border-color:rgba(74,144,217,.35)}.q.c b{color:#7fb4ea}.q.d{border-color:rgba(224,112,112,.35)}.q.d b{color:#e07070}
+.hm{width:100%;border-collapse:separate;border-spacing:3px;font-size:.78rem;min-width:560px}
+.hm th{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dourado);font-weight:600;padding:6px 4px;text-align:center}
+.hm th:first-child,.hm td:first-child{text-align:left;color:var(--texto-claro);padding-left:8px;white-space:nowrap}
+.hm td{text-align:center;padding:9px 4px;border-radius:4px;font-weight:600;color:#fff}
+.hm small{display:block;font-size:.55rem;color:var(--texto-muted);font-weight:400;letter-spacing:.04em;text-transform:none}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:end}
+.stk{display:flex;flex-direction:column;height:280px;border-radius:6px;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+.stk div{display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);min-height:0}
+.stk-t{text-align:center;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--texto-muted);margin-top:8px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:16px;font-size:.66rem;color:var(--texto-muted)}
+.lg span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--c);margin-right:6px}
+.cmp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.cmp div{border-radius:8px;padding:16px 8px;text-align:center;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}
+.cmp div.hi{background:rgba(201,168,76,.09);border-color:rgba(201,168,76,.35)}
+.cmp small{display:block;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-muted);margin-bottom:6px}
+.cmp b{display:block;font:700 1.55rem "Cormorant Garamond",serif;color:var(--creme)}.cmp span{font-size:.68rem;color:var(--texto-muted)}
+.steps{counter-reset:s;margin:22px 0}
+.steps div{counter-increment:s;position:relative;padding:12px 14px 12px 54px;margin-bottom:8px;border-radius:8px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);font-size:.86rem;color:var(--texto-claro);line-height:1.55}
+.steps div:before{content:counter(s);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--dourado);color:#14261d;font-weight:700;display:flex;align-items:center;justify-content:center}
+.regra{border-left:3px solid var(--dourado);background:rgba(201,168,76,.06);padding:12px 16px;margin:22px 0;border-radius:0 6px 6px 0;font:italic 1.02rem "Cormorant Garamond",serif;color:var(--creme);line-height:1.6}
+.regra small{display:block;font:600 .58rem Jost,sans-serif;letter-spacing:.2em;color:var(--dourado);text-transform:uppercase;font-style:normal;margin-bottom:3px}
+.calc{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+.calc label{display:flex;justify-content:space-between;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-muted);margin-bottom:6px}
+.calc label b{color:var(--dourado-claro);font-size:.8rem}
+.calc input[type=range]{width:100%;accent-color:#c9a84c}
+.calc-out{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.calc-out div{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.22);border-radius:8px;padding:14px 8px;text-align:center}
+.calc-out b{display:block;font:700 1.55rem "Cormorant Garamond",serif;color:var(--dourado-claro)}.calc-out span{font-size:.68rem;color:var(--texto-muted)}
+.fcard{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
+.fcard div{border-radius:8px;padding:14px;background:rgba(201,69,69,.06);border:1px solid rgba(201,69,69,.2);font-size:.78rem;color:var(--texto-claro);line-height:1.5}
+.fcard b{display:block;color:#e07070;font:700 1rem "Cormorant Garamond",serif;margin-bottom:3px}
+@media(max-width:640px){.cols,.fcard,.calc-out{grid-template-columns:1fr}.cmp{grid-template-columns:repeat(2,1fr)}.rk-nome{flex-basis:104px}.quad{grid-template-columns:1fr 1fr}.quad .ax{display:none}}
+</style>
+<body>
+<a class="back-link" href="index.html">Voltar</a>
+<header class="hero">
+  <div class="hero-tag">Artigo · Alocação de Ativos</div>
+  <h1>Como investir <em>quando ninguém consegue prever o futuro</em></h1>
+  <p class="hero-sub">O que ter na carteira em períodos de expansão, crises e inflação, testado ao longo de 35 anos.</p>
+  <div class="hero-date">Dezembro de 2026</div>
+  <div class="hero-fonte">Baseado no guia de @GLBInvestor · teste histórico de fevereiro de 1991 a abril de 2026</div>
+</header>
+<article>
+  <p class="lead">Uma nova tecnologia pode impulsionar todas as economias ou transformá-las. A inflação pode voltar ou desaparecer. Guerras começam sem aviso. A maioria das carteiras pressupõe, em silêncio, um desses futuros. A alternativa é montar uma carteira que <strong>não precise adivinhar qual deles vai ocorrer</strong>.</p>
+
+  <div class="stat-hero quatro fade-in">
+    <div class="stat-card dourado"><div class="stat-card-val">−77%</div><div class="stat-card-desc">queda real das ações dos EUA entre 1929 e 1932</div></div>
+    <div class="stat-card neutro"><div class="stat-card-val">34 anos</div><div class="stat-card-desc">para o índice do Japão voltar ao pico de 1989</div></div>
+    <div class="stat-card neutro"><div class="stat-card-val">+0,2 → +0,6</div><div class="stat-card-desc">correlação entre ações e títulos antes e depois da volta da inflação</div></div>
+    <div class="stat-card dourado"><div class="stat-card-val">−9% × −17%</div><div class="stat-card-desc">perda em 2022 da carteira de cinco classes e da carteira simples com 45% em ações</div></div>
+  </div>
+
+  <div class="section-title fade-in"><span class="section-icon">⏳</span> As décadas perdidas</div>
+  <p>Hoje a maioria das pessoas tem um índice de ações, uma escolha barata, simples e difícil de superar. Pouca gente sabe que pode levar mais de uma década para recuperar o dinheiro investido, e isso vale para o mercado vencedor do século, o americano. O índice global também não escapa: em 2000, uma carteira 60/40 global recuperou o pico anterior em menos de cinco anos, mas rende menos, e em 2022 ações e títulos caíram juntos.</p>
+
+  <div class="grafico-wrap fade-in">
+    <div class="grafico-titulo">Quanto tempo para voltar ao pico</div>
+    <div class="grafico-sub">Ações com dividendos e descontada a inflação · anos entre o início da queda e a recuperação</div>
+    <div class="rk-row"><div class="rk-nome">EUA 1929–45 (−77%)</div><div class="rk-track"><div class="rk-fill k-bad" style="width:100.0%;"><span class="rk-val">16 anos</span></div></div></div><div class="rk-row"><div class="rk-nome">EUA 1973–85 (−50%)</div><div class="rk-track"><div class="rk-fill k-bad" style="width:75.0%;"><span class="rk-val">12 anos</span></div></div></div><div class="rk-row"><div class="rk-nome">EUA 2000–13 (−50%)</div><div class="rk-track"><div class="rk-fill k-bad" style="width:81.3%;"><span class="rk-val">13 anos</span></div></div></div><div class="rk-row"><div class="rk-nome">Japão 1989–2023</div><div class="rk-track"><div class="rk-fill k-bad" style="width:100%;"><span class="rk-val">34 anos</span></div></div></div>
+    <div class="grafico-nota">Barras do Japão ajustadas para caber (34 anos); demais barras proporcionais entre si e ao Japão em 16/34. Fontes do guia: Robert Shiller (índice composto S&amp;P e CPI); Evidence Investor e Nippon.com para o Japão. Para a década de 1929, o guia aponta que o índice só recuperou o pico de forma definitiva em 1945.</div>
+  </div>
+
+  <div class="regra"><small>Regra</small>Se a sua carteira precisa que um futuro específico se concretize, ela é uma aposta.</div>
+
+  <div class="section-title fade-in"><span class="section-icon">🧭</span> Os quatro cenários econômicos</div>
+  <p>A Bridgewater, de Ray Dalio, montou o fundo All Weather a partir de um mapa simples. Os mercados são movidos, sobretudo, por duas surpresas: o crescimento sai mais forte ou mais fraco que o esperado, e a inflação sai mais alta ou mais baixa. Isso gera quatro cenários, e <strong>nenhum ativo vai bem em todos</strong>. Ações precisam de crescimento, títulos precisam de inflação baixa, commodities precisam de inflação, e ouro e seguimento de tendências tendem a ajudar quando algo dá errado.</p>
+  <div class="quad fade-in">
+    <div></div><div class="ax hd">Inflação baixa ou em queda</div><div class="ax hd">Inflação alta ou em alta</div>
+    <div class="ax">Crescimento forte</div>
+    <div class="q a"><b>Expansão</b>Ações · ações de tecnologia</div>
+    <div class="q b"><b>Superaquecimento</b>Commodities · ouro · mercados emergentes</div>
+    <div class="ax">Crescimento fraco</div>
+    <div class="q c"><b>Recessão</b>Títulos públicos · seguimento de tendências · ouro</div>
+    <div class="q d"><b>Estagflação</b>Ouro · commodities · títulos indexados à inflação · seguimento de tendências</div>
+  </div>
+  <div class="grafico-nota" style="margin-top:-8px;">Estrutura All Weather (Bridgewater). A seleção de ativos em cada quadrante é uma avaliação do autor do guia.</div>
+
+  <div class="section-title fade-in"><span class="section-icon">🧩</span> Cada ativo tem uma função</div>
+  <p>Desde 1900, os preços nos EUA subiram cerca de 40 vezes. As ações globais cresceram cerca de 80.000 vezes. Títulos, ouro e commodities ficaram entre 200 e 250 vezes, só cinco ou seis vezes acima da inflação. As ações são as grandes construtoras de patrimônio para o dinheiro que não será tocado por décadas, e os demais ativos têm outro papel: atravessar tempestades. O mapa de calor abaixo mostra o comportamento de cada um nos cinco períodos dos últimos 35 anos.</p>
+
+  <div class="grafico-wrap fade-in">
+    <div class="grafico-titulo">Cada ativo na sua tempestade</div>
+    <div class="grafico-sub">Variação total do pico ao vale nas três quedas, e retorno nos dois períodos de alta · em dólares</div>
+    <div style="overflow-x:auto"><table class="hm"><tr><th></th><th>Colapso<small>2000–02</small></th><th>Crise<small>2007–09</small></th><th>Inflação<small>2021–22</small></th><th>Expansão<small>2002–07</small></th><th>Calmaria<small>2010–19</small></th></tr><tr><td>Ações dos EUA</td><td style="background:rgba(201,69,69,0.59)">−45%</td><td style="background:rgba(201,69,69,0.62)">−50%</td><td style="background:rgba(201,69,69,0.40)">−19%</td><td style="background:rgba(47,143,111,0.88)">+99%</td><td style="background:rgba(47,143,111,0.97)">+258%</td></tr><tr><td>Ações de tecnologia</td><td style="background:rgba(201,69,69,0.79)">−81%</td><td style="background:rgba(201,69,69,0.62)">−50%</td><td style="background:rgba(201,69,69,0.49)">−30%</td><td style="background:rgba(47,143,111,0.97)">+128%</td><td style="background:rgba(47,143,111,0.97)">+416%</td></tr><tr><td>Ações globais</td><td style="background:rgba(201,69,69,0.59)">−45%</td><td style="background:rgba(201,69,69,0.65)">−55%</td><td style="background:rgba(201,69,69,0.42)">−21%</td><td style="background:rgba(47,143,111,0.97)">+159%</td><td style="background:rgba(47,143,111,0.97)">+134%</td></tr><tr><td>Ouro</td><td style="background:rgba(47,143,111,0.34)">+13%</td><td style="background:rgba(47,143,111,0.40)">+19%</td><td style="background:rgba(201,69,69,0.31)">−10%</td><td style="background:rgba(47,143,111,0.97)">+149%</td><td style="background:rgba(47,143,111,0.55)">+39%</td></tr><tr><td>Commodities</td><td style="background:rgba(47,143,111,0.39)">+18%</td><td style="background:rgba(201,69,69,0.57)">−41%</td><td style="background:rgba(47,143,111,0.37)">+16%</td><td style="background:rgba(47,143,111,0.89)">+102%</td><td style="background:rgba(201,69,69,0.55)">−39%</td></tr><tr><td>Títulos públicos</td><td style="background:rgba(47,143,111,0.54)">+37%</td><td style="background:rgba(47,143,111,0.38)">+17%</td><td style="background:rgba(201,69,69,0.39)">−18%</td><td style="background:rgba(47,143,111,0.39)">+18%</td><td style="background:rgba(47,143,111,0.61)">+48%</td></tr><tr><td>Títulos indexados</td><td style="background:rgba(47,143,111,0.45)">+25%</td><td style="background:rgba(110,118,114,0.10)">0%</td><td style="background:rgba(201,69,69,0.33)">−12%</td><td style="background:rgba(47,143,111,0.50)">+32%</td><td style="background:rgba(47,143,111,0.53)">+35%</td></tr><tr><td>Seguimento de tendências</td><td style="background:rgba(47,143,111,0.50)">+32%</td><td style="background:rgba(47,143,111,0.35)">+14%</td><td style="background:rgba(47,143,111,0.41)">+20%</td><td style="background:rgba(47,143,111,0.55)">+39%</td><td style="background:rgba(47,143,111,0.29)">+8%</td></tr></table></div>
+    <div class="grafico-nota">Retornos totais mensais em dólares dos EUA. Colapso: mar/2000–set/2002. Crise: out/2007–fev/2009. Inflação: dez/2021–out/2022. Expansão: out/2002–out/2007. Calmaria: 2010–2019. Os sinais das quedas foram restaurados a partir do texto do guia.</div>
+  </div>
+
+  <div class="fcard fade-in" style="margin-bottom:6px;">
+    <div style="background:rgba(61,191,138,.07);border-color:rgba(61,191,138,.25)"><b style="color:#5fd0a6">Ações: o motor</b>Sustentaram todas as expansões e a calmaria, e perderam cerca de metade do valor nas duas crises.</div>
+    <div style="background:rgba(74,144,217,.07);border-color:rgba(74,144,217,.25)"><b style="color:#7fb4ea">Tecnologia: a aposta no progresso</b>Solow atribuiu à tecnologia cerca de 7/8 do aumento da produção por hora nos EUA (1909–1949). Nordhaus estimou que os inovadores ficam com só 2% do valor criado.</div>
+    <div style="background:rgba(226,196,122,.07);border-color:rgba(226,196,122,.25)"><b style="color:var(--dourado-claro)">Títulos e ouro: amortecedores</b>Os títulos subiram nas duas crises de crescimento e caíram junto com as ações em 2022. O ouro subiu nas duas crises e na expansão, mas caiu em 2022 com os juros altos.</div>
+    <div style="background:rgba(154,122,217,.07);border-color:rgba(154,122,217,.25)"><b style="color:#b79cee">Commodities, indexados e tendências</b>Commodities e seguimento de tendências foram os únicos em alta em 2022. Tendências foi o único ativo que subiu nas três quedas, mas quase não cresceu na calmaria.</div>
+  </div>
+  <div class="regra"><small>Regra</small>Avalie cada ativo pela tempestade que ele ajuda você a atravessar.</div>
+
+  <div class="section-title fade-in"><span class="section-icon">⚖️</span> O teste justo</div>
+  <p>Vale a pena ter tudo isso? A comparação correta é com a carteira simples de ações e títulos globais que você manteria de qualquer forma, com a mesma participação em ações, rebalanceada todo janeiro e após taxas e custos. O guia testou duas carteiras de exemplo contra as suas equivalentes simples.</p>
+
+  <div class="grafico-wrap fade-in">
+    <div class="grafico-titulo">Quatro carteiras, 35 anos</div>
+    <div class="grafico-sub">Retorno anual × pior queda · fevereiro de 1991 a abril de 2026</div>
+    <div class="cmp">
+      <div><small>60/40 global</small><b>7,9%</b><span>pior queda 30%</span></div>
+      <div class="hi"><small>Prudente · 45% em ações</small><b>8,2%</b><span>pior queda 24%</span></div>
+      <div><small>Ações globais</small><b>9,2%</b><span>pior queda 55%</span></div>
+      <div class="hi"><small>Crescimento · 80% em ações</small><b>10,2%</b><span>pior queda 44%</span></div>
+    </div>
+    <div class="grafico-sub" style="margin-top:20px;">Crescimento de US$ 10.000 no período</div>
+    <div class="rk-row"><div class="rk-nome">60/40 global</div><div class="rk-track"><div class="rk-fill k-low" style="width:47.7%;"><span class="rk-val">US$ 148 mil</span></div></div></div><div class="rk-row"><div class="rk-nome">Prudente</div><div class="rk-track"><div class="rk-fill k-mid" style="width:51.6%;"><span class="rk-val">US$ 160 mil</span></div></div></div><div class="rk-row"><div class="rk-nome">Ações globais</div><div class="rk-track"><div class="rk-fill k-low" style="width:71.3%;"><span class="rk-val">US$ 221 mil</span></div></div></div><div class="rk-row"><div class="rk-nome">Crescimento</div><div class="rk-track"><div class="rk-fill k-top" style="width:100.0%;"><span class="rk-val">US$ 310 mil</span></div></div></div>
+    <div class="grafico-nota">Líquido de taxas e custos de negociação, antes dos impostos. O guia aponta que parte do ganho veio de tecnologia e ouro, duas apostas recompensadas em retrospecto. Sem a parcela de tecnologia, as carteiras de cinco classes ainda superam a simples em 0,6 a 0,8 ponto percentual ao ano.</div>
+  </div>
+
+  <div class="grafico-wrap fade-in">
+    <div class="grafico-titulo">Perda em cada tempestade</div>
+    <div class="grafico-sub">Queda máxima · menor é melhor</div>
+    <div class="rk-row"><div class="rk-nome">2000–02 · 60/40</div><div class="rk-track"><div class="rk-fill k-low" style="width:40.0%;"><span class="rk-val">18%</span></div></div></div><div class="rk-row"><div class="rk-nome">2000–02 · Prudente</div><div class="rk-track"><div class="rk-fill k-mid" style="width:31.1%;"><span class="rk-val">14%</span></div></div></div><div class="rk-row"><div class="rk-nome">2008 · 60/40</div><div class="rk-track"><div class="rk-fill k-low" style="width:66.7%;"><span class="rk-val">30%</span></div></div></div><div class="rk-row"><div class="rk-nome">2008 · Prudente</div><div class="rk-track"><div class="rk-fill k-mid" style="width:53.3%;"><span class="rk-val">24%</span></div></div></div><div class="rk-row"><div class="rk-nome">2020 · 60/40</div><div class="rk-track"><div class="rk-fill k-low" style="width:17.8%;"><span class="rk-val">8%</span></div></div></div><div class="rk-row"><div class="rk-nome">2020 · Prudente</div><div class="rk-track"><div class="rk-fill k-mid" style="width:20.0%;"><span class="rk-val">9%</span></div></div></div><div class="rk-row"><div class="rk-nome">2022 · 60/40</div><div class="rk-track"><div class="rk-fill k-low" style="width:48.9%;"><span class="rk-val">22%</span></div></div></div><div class="rk-row"><div class="rk-nome">2022 · Prudente</div><div class="rk-track"><div class="rk-fill k-mid" style="width:28.9%;"><span class="rk-val">13%</span></div></div></div>
+    <div class="grafico-nota">Em 2020 a 60/40 caiu menos (8% contra 9%). Contra a carteira simples com a mesma parcela em ações (45%), a prudente perdeu mais em 2000–02 (14% contra 8%), porque tem menos títulos públicos nas crises de crescimento. O maior benefício apareceu em 2022.</div>
+  </div>
+  <div class="regra"><small>Regra</small>Compare com a carteira que você teria mantido de qualquer forma.</div>
+
+  <div class="section-title fade-in"><span class="section-icon">🔥</span> A inflação é o cenário que a maioria das carteiras ignora</div>
+  <p>A carteira 60/40 funciona porque ações e títulos costumam andar em direções opostas. De 1991 a 2020 a correlação mensal foi de 0,2. Quando a inflação voltou, saltou para +0,6, e os dois caíram juntos. O simulador mostra por que isso importa, usando a fórmula da variância de uma carteira de dois ativos, com ações a 15% de volatilidade e títulos a 7,4%.</p>
+  <div class="grafico-wrap fade-in">
+    <div class="grafico-titulo">Simulador: correlação e risco da 60/40</div>
+    <div class="grafico-sub">σ² = w₁²σ₁² + w₂²σ₂² + 2·w₁w₂·ρ·σ₁σ₂</div>
+    <div class="calc"><div><label for="k-rho">Correlação ações × títulos (ρ) <b id="k-rhov">0,20</b></label><input id="k-rho" type="range" min="-0.4" max="0.9" step="0.05" value="0.2"></div></div>
+    <div class="calc-out"><div><b id="k-vol">–</b><span>volatilidade anual da carteira</span></div><div><b id="k-dif">–</b><span>diferença frente a ρ = 0,20</span></div><div><b id="k-cmp">–</b><span>risco em relação a ρ = −0,20</span></div></div>
+    <div class="grafico-nota">Cálculo próprio com os parâmetros do guia (ações 15%, títulos 7,4%, pesos 60/40). Com ρ = +0,6 a volatilidade é de 11,0%. O guia cita 8,9% para ρ = 0,2, mas essa conta resulta em 10,0%; o valor de 8,9% corresponde a ρ = −0,2. Por isso o simulador usa o cálculo direto da fórmula.</div>
+  </div>
+  <p>Em 2022, a carteira simples com 45% em ações perdeu 17% (22% após a inflação). A carteira de cinco classes perdeu 9%, porque commodities e seguimento de tendências subiram enquanto ações e títulos caíam.</p>
+  <div class="regra"><small>Regra</small>Tenha algo que suba quando ações e títulos caírem juntos.</div>
+
+  <div class="section-title fade-in"><span class="section-icon">🛑</span> Onde a estratégia falha</div>
+  <p>Cada um desses ativos tem uma fase em que parece uma escolha equivocada. Essas perdas são o preço da proteção, e o momento de avaliar um seguro é depois da tempestade.</p>
+  <div class="fcard fade-in">
+    <div><b>Crises de crescimento</b>Há menos títulos públicos, que sobem quando o crescimento desaba. Em 2000–02, a carteira de cinco classes com 45% em ações caiu 14%, contra 8% da simples.</div>
+    <div><b>Tecnologia</b>O Nasdaq 100 caiu cerca de 80% entre 2000 e 2002. A recuperação exige muito mais que a perda.</div>
+    <div><b>Seguimento de tendências</b>Cresceu menos de 1% ao ano na calmaria dos anos 2010, e seus fundos custam mais que os de índice.</div>
+    <div><b>Ouro e commodities</b>O ouro perdeu mais de 80% após a inflação do pico de 1980 a 2001. As commodities perderam quase três quartos entre 2008 e 2020.</div>
+  </div>
+
+  <div class="grafico-wrap fade-in">
+    <div class="grafico-titulo">Ganho necessário para voltar ao ponto de partida</div>
+    <div class="grafico-sub">g = L ÷ (1 − L)</div>
+    <div class="rk-row"><div class="rk-nome">Queda de 25%</div><div class="rk-track"><div class="rk-fill k-low" style="width:8.3%;"><span class="rk-val">+33%</span></div></div></div><div class="rk-row"><div class="rk-nome">Queda de 50%</div><div class="rk-track"><div class="rk-fill k-low" style="width:25.0%;"><span class="rk-val">+100%</span></div></div></div><div class="rk-row"><div class="rk-nome">Queda de 80%</div><div class="rk-track"><div class="rk-fill k-bad" style="width:100.0%;"><span class="rk-val">+400%</span></div></div></div>
+    <div class="calc" style="margin-top:18px"><div><label for="k-L">Teste uma perda <b id="k-Lv">30%</b></label><input id="k-L" type="range" min="5" max="90" step="1" value="30"></div></div>
+    <div class="calc-out" style="grid-template-columns:1fr"><div><b id="k-g">–</b><span>de alta necessários para recuperar</span></div></div>
+  </div>
+  <div class="regra"><small>Regra</small>Toda apólice de seguro parece um desperdício nos anos em que você não precisa dela.</div>
+
+  <div class="section-title fade-in"><span class="section-icon">📐</span> Quanto alocar em cada ativo</div>
+  <p>Um diversificador é um seguro, e o seguro é dimensionado pelo dano que pode causar: <strong>dano = parcela × pior queda</strong>. Fixando o maior dano que se aceita de um único ativo (D), a parcela máxima é w<sub>máx</sub> = D ÷ L. Nas carteiras de exemplo, nenhuma parcela isolada poderia causar mais de cerca de 4% de dano na prudente ou cerca de 12% na de crescimento. As ações são a exceção: como motor da carteira, sua parcela é definida pela pior queda da carteira inteira que o investidor consegue suportar.</p>
+  <div class="tab-wrap fade-in"><table class="jtab">
+    <tr><th>Ativo</th><th>Pior queda (período)</th><th>D = 5%</th><th>D = 10%</th><th>D = 20%</th></tr>
+    <tr><td>Ações de tecnologia</td><td>81% <span style="color:var(--texto-muted);font-size:.7rem">(2000–02)</span></td><td>6%</td><td class="hl">12%</td><td>25%</td></tr><tr><td>Ouro</td><td>42% <span style="color:var(--texto-muted);font-size:.7rem">(2011–15)</span></td><td>12%</td><td class="hl">24%</td><td>48%</td></tr><tr><td>Commodities</td><td>72% <span style="color:var(--texto-muted);font-size:.7rem">(2008–20)</span></td><td>7%</td><td class="hl">14%</td><td>28%</td></tr><tr><td>Títulos públicos</td><td>26% <span style="color:var(--texto-muted);font-size:.7rem">(2020–23)</span></td><td>19%</td><td class="hl">38%</td><td>77%</td></tr><tr><td>Títulos indexados à inflação</td><td>14% <span style="color:var(--texto-muted);font-size:.7rem">(2021–22)</span></td><td>36%</td><td class="hl">71%</td><td>sem limite</td></tr><tr><td>Seguimento de tendências</td><td>16% <span style="color:var(--texto-muted);font-size:.7rem">(2015–19)</span></td><td>31%</td><td class="hl">62%</td><td>sem limite</td></tr>
+  </table></div>
+  <div class="grafico-nota" style="margin-top:-10px;">Piores quedas entre 1991 e 2026. Tendências refere-se a um índice de vários fundos (fundos individuais caíram mais). A história anterior foi mais severa. Valores calculados como D ÷ L a partir das quedas exibidas.</div>
+  <div class="regra"><small>Regra</small>Dimensione cada parcela de modo que seu pior ano não possa afundar a carteira inteira.</div>
+
+  <div class="section-title fade-in"><span class="section-icon">🗓️</span> Rebalanceie pelo calendário e veja a estrutura completa</div>
+  <p>A carteira só continua preparada para todos os cenários se mantiver sua composição. Sem rebalanceamento desde 1991, a carteira prudente passou de 45% para <strong>82% em ações</strong>, com tecnologia indo de 5% para 32%, e a pior queda subiu de 24% para 34%. Deixar os vencedores correrem teria rendido mais (9,1% contra 8,2% ao ano), ao custo de uma carteira que já não era a escolhida. Rebalancear mantém o risco decidido.</p>
+  <div class="grafico-wrap fade-in">
+    <div class="grafico-titulo">Duas carteiras ilustrativas</div>
+    <div class="grafico-sub">Dentro das ações, cerca de 60% nos EUA (incluindo tecnologia) e 40% em outros mercados</div>
+    <div class="cols"><div><div class="stk"><div style="flex:15;background:#8c7fa8">15%</div><div style="flex:15;background:#a9bfa6">15%</div><div style="flex:10;background:#6f9780">10%</div><div style="flex:5;background:#dcc77f">5%</div><div style="flex:10;background:#c9a227">10%</div><div style="flex:5;background:#8eadc0">5%</div><div style="flex:15;background:#5b7d94">15%</div><div style="flex:5;background:#35566e">5%</div><div style="flex:20;background:#1f2f3a">20%</div></div><div class="stk-t">Prudente · 45% em ações</div></div><div><div class="stk"><div style="flex:5;background:#8c7fa8">5%</div><div style="flex:5;background:#dcc77f">5%</div><div style="flex:10;background:#c9a227">10%</div><div style="flex:10;background:#8eadc0">10%</div><div style="flex:20;background:#5b7d94">20%</div><div style="flex:15;background:#35566e">15%</div><div style="flex:35;background:#1f2f3a">35%</div></div><div class="stk-t">Crescimento · 80% em ações</div></div></div>
+    <div class="lg"><span style="--c:#1f2f3a">Ações dos EUA</span><span style="--c:#35566e">Ações de tecnologia</span><span style="--c:#5b7d94">Outros desenvolvidos</span><span style="--c:#8eadc0">Emergentes</span><span style="--c:#c9a227">Ouro</span><span style="--c:#dcc77f">Commodities</span><span style="--c:#6f9780">Títulos públicos</span><span style="--c:#a9bfa6">Indexados à inflação</span><span style="--c:#8c7fa8">Seguimento de tendências</span></div>
+    <div class="grafico-nota">Exemplos educacionais, não recomendações. A carteira de crescimento não tem títulos públicos, e ouro e seguimento de tendências são seus únicos amortecedores. A versão mais simples reúne três fundos (ações globais, ouro e títulos públicos), cobre crescimento e crises, mas não um choque inflacionário: perdeu cerca de 15% em 2022.</div>
+  </div>
+  <div class="regra"><small>Regra</small>Rebalanceie pelo calendário, nunca por uma sensação. Defina a composição em tempos tranquilos e deixe o calendário fazer o restante.</div>
+
+  <div class="section-title fade-in"><span class="section-icon">✅</span> O processo em sete passos</div>
+  <div class="steps fade-in">
+    <div>Quite dívidas com juros altos e mantenha de três a seis meses de despesas em caixa.</div>
+    <div>Mantenha fora do mercado o dinheiro de que precisará nos próximos três anos.</div>
+    <div>Escolha uma carteira cuja pior queda você consiga suportar sem vender.</div>
+    <div>Tenha algo para cada cenário: ações para crescimento; títulos ou tendências para crises; commodities e tendências para inflação; ouro para turbulências.</div>
+    <div>Dimensione cada parcela pelo dano que sua pior queda poderia causar.</div>
+    <div>Use fundos de baixo custo e invista dinheiro adicional todos os meses.</div>
+    <div>Rebalanceie uma vez por ano, em uma data fixa.</div>
+  </div>
+  <div class="insight-box fade-in"><p>A melhor carteira é aquela que você consegue manter durante o pior ano. Uma queda menor é mais fácil de suportar, e quem permanece investido participa da recuperação.</p></div>
+
+  <div class="section-title fade-in"><span class="section-icon">🇧🇷</span> Como isso se aplica ao investidor brasileiro</div>
+  <p>O estudo usa ativos e moeda dos Estados Unidos. Para um investidor no Brasil, alguns pontos ganham peso na hora de adaptar a ideia:</p>
+  <div class="fcard fade-in" style="grid-template-columns:repeat(2,1fr)">
+    <div style="background:rgba(201,168,76,.07);border-color:rgba(201,168,76,.25)"><b style="color:var(--dourado-claro)">Inflação local</b>O papel dos títulos indexados à inflação nos EUA tem equivalente no Tesouro IPCA+. Vale lembrar que, em 2022 e em períodos de alta de juros, o preço de mercado cai, e a proteção plena vem de carregar o título até o vencimento.</div>
+    <div style="background:rgba(201,168,76,.07);border-color:rgba(201,168,76,.25)"><b style="color:var(--dourado-claro)">Câmbio</b>Ouro, commodities e ações globais costumam ser negociados em dólar. Isso acrescenta uma camada de proteção em crises domésticas, como discutimos no artigo sobre o dólar, e também uma fonte de oscilação.</div>
+    <div style="background:rgba(201,168,76,.07);border-color:rgba(201,168,76,.25)"><b style="color:var(--dourado-claro)">Caixa e juros altos</b>Com juros reais elevados, a renda fixa pós-fixada local cumpre o papel de caixa e de reserva, e o ponto de partida da comparação é diferente do estudo, que usa o caixa em dólares.</div>
+    <div style="background:rgba(201,168,76,.07);border-color:rgba(201,168,76,.25)"><b style="color:var(--dourado-claro)">Custos e tributação</b>Os resultados do guia desconsideram impostos e usam taxas de fundos de índice de baixo custo. No Brasil, a escolha do veículo e a tributação alteram o resultado líquido e precisam entrar na conta.</div>
+  </div>
+  <p>As proporções das carteiras de exemplo são ilustrativas. A composição adequada depende do perfil, dos objetivos, da liquidez e do horizonte de cada família, e é aí que o planejamento patrimonial individual faz diferença.</p>
+
+  <div class="conclusao fade-in">Ninguém sabe qual cenário virá a seguir. A pergunta útil é se a carteira foi desenhada para atravessar vários deles, e se o investidor conseguirá mantê-la quando o pior ano chegar. <strong>Uma carteira preparada para todos os cenários perde menos quando o cenário muda e mantém o investidor no jogo.</strong></div>
+
+  <div class="method-box fade-in">
+    <div class="method-titulo">Fontes e nota metodológica</div>
+    <p>Material baseado no guia “How to Invest When Nobody Can Predict the Future”, atribuído a @GLBInvestor, com tradução para o português. Fontes citadas no guia: Robert Shiller (índice composto S&amp;P e CPI), JST Macrohistory, Dimson, Marsh e Staunton, MSCI, OCDE, Kenneth French Data Library, Bloomberg Commodity Index, índice BTOP50, Vanguard TIPS, Solow (1957) e Nordhaus (NBER, 2004). O teste usa retornos totais mensais em dólares de fevereiro de 1991 a abril de 2026, com rebalanceamento em janeiro, taxas típicas de fundos de índice e custo de 0,2% por negociação, sem impostos. Os números do guia foram mantidos, sem validação independente, com exceção do cálculo de volatilidade da seção sobre inflação, refeito diretamente pela fórmula. As carteiras são exemplos educacionais, e resultados passados, reais ou simulados, não predizem resultados futuros. Este artigo tem caráter informativo e não constitui recomendação individual de investimento.</p>
+  </div>
+  <p style="margin-top:28px;font-size:.85rem;color:var(--texto-muted);"><strong style="color:var(--creme);">Fabio Vogelaar Carlucci</strong><br>Assessor de Investimentos</p>
+</article>
+<footer>
+  <div class="footer-name">Fábio Vogelaar Carlucci</div>
+  <div class="footer-contact">+55 (16) 98148-8260<br><a href="mailto:fabio.carlucci@ficus.capital">fabio.carlucci@ficus.capital</a></div>
+</footer>
+<div style="position:relative;z-index:1;padding:0 8% 28px;text-align:center;font-size:0.65rem;color:rgba(245,237,224,0.2);letter-spacing:0.08em;">
+  Conteúdo informativo e educacional. Não constitui recomendação individualizada de investimento. Resultados passados, reais ou simulados, não predizem resultados futuros.
+</div>
+
+<script>
+const faders = document.querySelectorAll(".fade-in");
+const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting){ x.target.classList.add("visible"); obs.unobserve(x.target); } }), { threshold: 0.1 });
+faders.forEach(f => obs.observe(f));
+</script>
+<style>@media (max-width: 640px) { .duas-col { grid-template-columns: 1fr !important; } }</style>
+</body>
+</html>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function vol(r){return Math.sqrt(.36*.0225+.16*.074*.074+2*.6*.4*r*.15*.074)*100}
+function fp(x){return x.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})}
+function a(){var r=parseFloat($("k-rho").value),v=vol(r);$("k-rhov").textContent=r.toLocaleString("pt-BR",{minimumFractionDigits:2});
+$("k-vol").textContent=fp(v)+"%";var d=v-vol(.2);$("k-dif").textContent=(d>=0?"+":"−")+fp(Math.abs(d))+" p.p.";
+$("k-cmp").textContent=(v>=vol(-.2)?"+":"−")+Math.abs((v/vol(-.2)-1)*100).toFixed(0)+"%"}
+function b(){var L=parseFloat($("k-L").value);$("k-Lv").textContent=L+"%";$("k-g").textContent="+"+(L/(100-L)*100).toLocaleString("pt-BR",{maximumFractionDigits:0})+"%"}
+$("k-rho").addEventListener("input",a);$("k-L").addEventListener("input",b);a();b()})();
+</script>
