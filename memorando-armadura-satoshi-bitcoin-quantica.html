@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A armadura de Satoshi: o Bitcoin sobreviverá à computação quântica? | Fábio Carlucci</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DBQSDSDRF3"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-DBQSDSDRF3");</script>
+<style>
+  :root {
+    --verde-escuro: #1a2e25;
+    --dourado: #c9a84c;
+    --dourado-claro: #e2c47a;
+    --creme: #f5ede0;
+    --texto-claro: rgba(245,237,224,0.85);
+    --texto-muted: rgba(245,237,224,0.45);
+    --azul: #4a90d9;
+    --verde-gain: #3dbf8a;
+    --vermelho: #c94545;
+    --roxo: #9a7ad9;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background-color: var(--verde-escuro); color: var(--creme); font-family: "Jost", sans-serif; font-weight: 300; overflow-x: hidden; }
+  body::before {
+    content: ""; position: fixed; inset: 0;
+    background-image: radial-gradient(ellipse at 10% 10%, rgba(201,168,76,0.06) 0%, transparent 55%), radial-gradient(ellipse at 90% 90%, rgba(47,82,64,0.35) 0%, transparent 55%);
+    pointer-events: none; z-index: 0;
+  }
+  .back-link { position: relative; z-index: 10; display: inline-flex; align-items: center; gap: 8px; padding: 28px 8%; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--texto-muted); text-decoration: none; transition: color 0.2s; }
+  .back-link:hover { color: var(--dourado); }
+  .back-link::before { content: "←"; font-size: 0.9rem; }
+
+  .hero { position: relative; z-index: 1; padding: 20px 8% 56px; max-width: 800px; margin: 0 auto; text-align: center; border-bottom: 1px solid rgba(201,168,76,0.15); }
+  .hero-tag { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.35em; text-transform: uppercase; color: var(--dourado); display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 24px; opacity: 0; animation: fadeUp 0.7s ease 0.1s forwards; }
+  .hero-tag::before, .hero-tag::after { content: ""; width: 26px; height: 1px; background: var(--dourado); }
+  h1 { font-family: "Cormorant Garamond", serif; font-size: clamp(1.85rem, 4.4vw, 2.9rem); font-weight: 300; line-height: 1.22; color: var(--creme); opacity: 0; animation: fadeUp 0.7s ease 0.2s forwards; }
+  h1 em { font-style: italic; color: var(--dourado-claro); }
+  .hero-sub { font-size: 1rem; color: var(--texto-muted); line-height: 1.75; margin: 18px auto 0; max-width: 620px; opacity: 0; animation: fadeUp 0.7s ease 0.35s forwards; }
+  .hero-date { font-size: 0.72rem; letter-spacing: 0.15em; color: var(--texto-muted); margin-top: 22px; opacity: 0; animation: fadeUp 0.7s ease 0.45s forwards; }
+  .hero-fonte { margin-top: 10px; font-size: 0.7rem; color: rgba(245,237,224,0.3); opacity: 0; animation: fadeUp 0.7s ease 0.55s forwards; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  article { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; padding: 56px 8% 88px; }
+  .lead { font-family: "Cormorant Garamond", serif; font-size: clamp(1.1rem, 2.5vw, 1.35rem); font-weight: 400; line-height: 1.8; color: var(--creme); margin-bottom: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(201,168,76,0.15); }
+  p { font-size: 0.97rem; line-height: 1.9; color: var(--texto-claro); margin-bottom: 24px; }
+  strong { font-weight: 600; color: var(--creme); }
+  .section-title { font-family: "Cormorant Garamond", serif; font-size: 1.45rem; font-weight: 600; color: var(--dourado-claro); margin: 54px 0 18px; padding-top: 42px; border-top: 1px solid rgba(201,168,76,0.12); display: flex; align-items: center; gap: 14px; }
+  .section-icon { font-size: 1.25rem; flex-shrink: 0; }
+
+  .stat-hero { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin: 32px 0; }
+  @media (max-width: 560px) { .stat-hero { grid-template-columns: 1fr; } }
+  .stat-card { border-radius: 8px; padding: 22px 16px; text-align: center; }
+  .stat-card.dourado { background: linear-gradient(135deg, rgba(201,168,76,0.14) 0%, rgba(47,82,64,0.4) 100%); border: 1px solid rgba(201,168,76,0.3); }
+  .stat-card.roxo { background: linear-gradient(135deg, rgba(154,122,217,0.12) 0%, rgba(47,82,64,0.4) 100%); border: 1px solid rgba(154,122,217,0.28); }
+  .stat-card.neutro { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
+  .stat-card-val { font-family: "Cormorant Garamond", serif; font-size: 1.9rem; font-weight: 700; line-height: 1; margin-bottom: 8px; }
+  .stat-card.dourado .stat-card-val { color: var(--dourado); }
+  .stat-card.roxo .stat-card-val { color: var(--roxo); }
+  .stat-card.neutro .stat-card-val { color: var(--texto-claro); }
+  .stat-card-desc { font-size: 0.75rem; color: var(--texto-muted); line-height: 1.5; }
+
+  .grafico-wrap { background: rgba(10,20,16,0.7); border: 1px solid rgba(255,255,255,0.07); border-radius: 8px; padding: 24px 20px 16px; margin: 32px 0; }
+  .grafico-titulo { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dourado); margin-bottom: 4px; }
+  .grafico-sub { font-size: 0.72rem; color: var(--texto-muted); margin-bottom: 16px; }
+  .grafico-nota { font-size: 0.65rem; color: rgba(245,237,224,0.25); margin-top: 12px; line-height: 1.4; }
+  .grafico-legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; }
+  .leg-item { display: flex; align-items: center; gap: 6px; font-size: 0.7rem; color: var(--texto-claro); }
+  .leg-line { width: 16px; height: 2px; border-radius: 1px; flex-shrink: 0; }
+  .chart-svg { width: 100%; height: auto; display: block; }
+
+  .table-wrap { overflow-x: auto; margin: 24px 0; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; background: rgba(10,20,16,0.5); }
+  .seq-table { width: 100%; border-collapse: collapse; min-width: 480px; font-size: 0.82rem; }
+  .seq-table th { text-align: left; color: var(--dourado); font-weight: 600; padding: 11px 14px; border-bottom: 1px solid rgba(201,168,76,0.25); font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .seq-table td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); color: var(--texto-claro); }
+  .seq-table tr:last-child td { border-bottom: none; }
+  .seq-table tr.final td { background: rgba(201,168,76,0.08); color: var(--dourado-claro); font-weight: 600; }
+
+  .fatores-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 24px 0; }
+  @media (max-width: 500px) { .fatores-grid { grid-template-columns: 1fr; } }
+  .fator-tag { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 14px 15px; font-size: 0.82rem; color: var(--texto-claro); display: flex; align-items: flex-start; gap: 8px; }
+  .fator-tag::before { content: "▸"; color: var(--dourado); flex-shrink: 0; }
+
+  /* BALDES */
+  .baldes-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 24px 0; }
+  @media (max-width: 560px) { .baldes-grid { grid-template-columns: 1fr; } }
+  .balde-card { border-radius: 8px; padding: 20px 16px; text-align: center; }
+  .balde-card.liq { background: rgba(74,144,217,0.08); border: 1px solid rgba(74,144,217,0.22); }
+  .balde-card.est { background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.22); }
+  .balde-card.cre { background: rgba(61,191,138,0.08); border: 1px solid rgba(61,191,138,0.22); }
+  .balde-titulo { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; }
+  .balde-card.liq .balde-titulo { color: #7db3ea; }
+  .balde-card.est .balde-titulo { color: var(--dourado); }
+  .balde-card.cre .balde-titulo { color: var(--verde-gain); }
+  .balde-desc { font-size: 0.78rem; color: var(--texto-claro); line-height: 1.55; }
+
+  /* PERGUNTAS */
+  .perguntas-list { display: flex; flex-direction: column; gap: 8px; margin: 24px 0; }
+  .pergunta-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 13px 16px; font-family: "Cormorant Garamond", serif; font-size: 0.98rem; font-style: italic; color: var(--dourado-claro); display: flex; gap: 10px; align-items: flex-start; }
+  .pergunta-item::before { content: "?"; font-family: "Jost", sans-serif; font-style: normal; font-weight: 700; color: var(--dourado); flex-shrink: 0; }
+
+  .insight-box { background: linear-gradient(135deg, rgba(201,168,76,0.1) 0%, rgba(26,46,37,0.4) 100%); border: 1px solid rgba(201,168,76,0.25); border-left: 3px solid var(--dourado); border-radius: 4px; padding: 26px 30px; margin: 34px 0; }
+  .insight-box p { font-family: "Cormorant Garamond", serif; font-size: 1.08rem; color: var(--creme); line-height: 1.8; margin: 0; }
+  .warn-box { background: linear-gradient(135deg, rgba(201,69,69,0.08) 0%, rgba(26,46,37,0.4) 100%); border: 1px solid rgba(201,69,69,0.22); border-left: 3px solid #c94545; border-radius: 4px; padding: 22px 26px; margin: 30px 0; }
+  .warn-box p { font-size: 0.88rem; color: var(--texto-claro); margin: 0; line-height: 1.7; }
+  .method-box { background: rgba(255,255,255,0.025); border: 1px dashed rgba(255,255,255,0.15); border-radius: 6px; padding: 20px 24px; margin: 32px 0; }
+  .method-box p { font-size: 0.8rem; color: var(--texto-muted); margin: 0; line-height: 1.65; }
+  .method-box .method-titulo { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--texto-muted); margin-bottom: 8px; }
+
+  .conclusao { font-family: "Cormorant Garamond", serif; font-size: 1.1rem; font-weight: 400; line-height: 1.85; color: var(--creme); margin-top: 48px; padding: 38px; border: 1px solid rgba(201,168,76,0.2); border-radius: 6px; background: rgba(255,255,255,0.02); position: relative; }
+  .conclusao::before { content: "\201C"; position: absolute; top: -10px; left: 32px; font-size: 5rem; color: rgba(201,168,76,0.15); font-family: "Cormorant Garamond", serif; line-height: 1; }
+
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+  footer { position: relative; z-index: 1; border-top: 1px solid rgba(201,168,76,0.12); padding: 40px 8%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  .footer-name { font-family: "Cormorant Garamond", serif; font-size: 1.1rem; font-weight: 300; color: var(--texto-muted); }
+  .footer-contact { font-size: 0.75rem; color: rgba(245,237,224,0.25); line-height: 1.9; text-align: right; }
+  .footer-contact a { color: var(--dourado); text-decoration: none; }
+  @media (max-width: 640px) { .back-link,.hero { padding-left: 5%; padding-right: 5%; } article { padding: 48px 5% 64px; } footer { padding: 32px 5%; flex-direction: column; } .footer-contact { text-align: left; } }
+
+  /* ===== ESPECÍFICO DESTE ARTIGO ===== */
+  .stat-hero.dois { grid-template-columns: repeat(3,1fr); }
+  .heat-wrap { background: linear-gradient(160deg, rgba(201,69,69,0.07) 0%, rgba(10,20,16,0.9) 60%); border: 1px solid rgba(201,69,69,0.28); border-radius: 12px; padding: 28px 20px 18px; margin: 40px 0; }
+  .heat-eyebrow { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #e07070; margin-bottom: 6px; }
+  .heat-titulo { font-family: "Cormorant Garamond", serif; font-size: 1.5rem; font-weight: 700; color: var(--creme); margin-bottom: 4px; }
+  .heat-sub { font-size: 0.78rem; color: var(--texto-muted); margin-bottom: 18px; }
+  .tiles { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; }
+  @media (max-width: 760px) { .tiles { grid-template-columns: repeat(7, 1fr); } }
+  .tile { border-radius: 4px; padding: 7px 2px 6px; text-align: center; display: flex; flex-direction: column; gap: 2px; border: 1px solid rgba(255,255,255,0.05); }
+  .tile .tk { font-size: 0.64rem; font-weight: 700; color: var(--creme); letter-spacing: 0.02em; }
+  .tile .dd { font-size: 0.56rem; color: rgba(245,237,224,0.78); }
+  @media (max-width: 760px) { .tile .tk { font-size: 0.7rem; } .tile .dd { font-size: 0.62rem; } }
+  .heat-legenda { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 0.66rem; color: var(--texto-muted); }
+  .heat-bar { flex: 1; max-width: 220px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, rgba(201,69,69,0.2), rgba(201,69,69,0.9)); }
+  .faixa-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .faixa-label { flex: 0 0 96px; font-size: 0.76rem; color: var(--texto-claro); }
+  .faixa-track { flex: 1; height: 22px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; }
+  .faixa-fill { height: 100%; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; background: linear-gradient(90deg, rgba(201,69,69,0.55), rgba(224,112,112,0.95)); }
+  .faixa-val { font-size: 0.7rem; font-weight: 700; color: var(--verde-escuro); }
+  .dolar-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; max-width: 360px; margin: 8px auto 6px; }
+  .dolar-sq { aspect-ratio: 1; border-radius: 3px; background: rgba(255,255,255,0.07); }
+  .dolar-sq.top10 { background: rgba(201,168,76,0.55); }
+  .dolar-sq.nvda { background: #e2c47a; }
+  .dolar-leg { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; font-size: 0.68rem; color: var(--texto-claro); margin-top: 12px; }
+  .dolar-leg span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .dolar-leg .l1::before { background: #e2c47a; } .dolar-leg .l2::before { background: rgba(201,168,76,0.55); } .dolar-leg .l3::before { background: rgba(255,255,255,0.12); }
+  .q3-chart { position: relative; height: 230px; display: flex; gap: 26px; padding: 0 10px; }
+  .q3-col { flex: 1; position: relative; height: 100%; }
+  .q3-bar { position: absolute; left: 6px; right: 6px; border-radius: 3px; }
+  .q3-bar.pos { background: linear-gradient(180deg, #e2c47a, #c9a84c); }
+  .q3-bar.neg { background: linear-gradient(0deg, #c94545, #e07070); }
+  .q3-bar.destaque { background: linear-gradient(180deg, #f5ede0, #cfc3ab); }
+  .q3-val { position: absolute; left: 0; right: 0; text-align: center; font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 1.05rem; color: var(--creme); }
+  .q3-zero { position: absolute; left: 0; right: 0; bottom: 100px; height: 1px; background: rgba(255,255,255,0.22); }
+  .q3-label { position: absolute; bottom: -30px; left: 0; right: 0; text-align: center; font-size: 0.68rem; color: var(--texto-muted); line-height: 1.25; }
+  .rec-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .rec-queda { flex: 0 0 64px; font-family: "Cormorant Garamond", serif; font-weight: 700; color: #e07070; font-size: 1.05rem; }
+  .rec-track { flex: 1; height: 22px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; }
+  .rec-fill { height: 100%; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; background: linear-gradient(90deg, var(--dourado), var(--dourado-claro)); }
+  .rec-val { font-size: 0.7rem; font-weight: 700; color: var(--verde-escuro); white-space: nowrap; }
+  .impl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0; }
+  @media (max-width: 600px) { .impl-grid { grid-template-columns: 1fr; } }
+  .impl-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-top: 2px solid var(--dourado); border-radius: 6px; padding: 18px 16px; }
+  .impl-num { font-family: "Cormorant Garamond", serif; font-size: 1.6rem; font-weight: 700; color: rgba(201,168,76,0.45); line-height: 1; margin-bottom: 6px; }
+  .impl-tit { font-size: 0.82rem; font-weight: 600; color: var(--dourado); margin-bottom: 6px; }
+  .impl-txt { font-size: 0.8rem; color: var(--texto-claro); line-height: 1.6; }
+  .ref-list { font-size: 0.78rem; color: var(--texto-muted); line-height: 1.7; margin: 8px 0 0 18px; }
+
+  /* ===== J.P. MORGAN LTCMA 2027 ===== */
+  .jpm-wrap { background: linear-gradient(160deg, rgba(201,168,76,0.10) 0%, rgba(10,20,16,0.92) 55%); border: 1px solid rgba(201,168,76,0.32); border-radius: 14px; padding: 30px 24px 22px; margin: 40px 0; box-shadow: 0 0 60px rgba(201,168,76,0.05); }
+  .jpm-eyebrow { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--dourado); margin-bottom: 6px; }
+  .jpm-titulo { font-family: "Cormorant Garamond", serif; font-size: 1.65rem; font-weight: 700; color: var(--creme); margin-bottom: 4px; }
+  .jpm-sub { font-size: 0.78rem; color: var(--texto-muted); margin-bottom: 26px; line-height: 1.5; }
+  .vbars { position: relative; height: 270px; display: flex; gap: 18px; padding: 0 6px 0 34px; border-bottom: 1px solid rgba(255,255,255,0.18); margin-bottom: 52px; }
+  .vgrid { position: absolute; left: 34px; right: 0; height: 1px; background: rgba(255,255,255,0.06); }
+  .vgrid span { position: absolute; left: -34px; top: -7px; font-size: 0.58rem; color: rgba(245,237,224,0.35); }
+  .vcol { flex: 1; position: relative; height: 100%; }
+  .vbar { position: absolute; left: 4px; right: 4px; bottom: 0; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, rgba(245,237,224,0.34), rgba(245,237,224,0.16)); }
+  .vbar.btc { background: linear-gradient(180deg, #f3d98f, #c9a84c); box-shadow: 0 0 28px rgba(226,196,122,0.35); }
+  .vval { position: absolute; left: 0; right: 0; text-align: center; font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 1.15rem; color: var(--creme); }
+  .vcol.b .vval { color: var(--dourado-claro); font-size: 1.4rem; }
+  .vlab { position: absolute; top: calc(100% + 10px); left: -4px; right: -4px; text-align: center; font-size: 0.7rem; color: var(--texto-claro); line-height: 1.25; }
+  .vlab small { display: block; font-size: 0.58rem; color: var(--texto-muted); margin-top: 2px; }
+  .vcol.b .vlab { color: var(--dourado-claro); font-weight: 600; }
+  @media (max-width: 560px) { .vbars { gap: 8px; padding-left: 28px; } .vgrid { left: 28px; } .vval { font-size: 0.9rem; } .vcol.b .vval { font-size: 1.05rem; } .vlab { font-size: 0.6rem; } .vlab small { display: none; } }
+  .rk-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .rk-nome { flex: 0 0 170px; font-size: 0.74rem; color: var(--texto-claro); line-height: 1.25; }
+  .rk-track { flex: 1; height: 22px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; }
+  .rk-fill { height: 100%; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; }
+  .rk-val { font-size: 0.7rem; font-weight: 700; color: #14261d; }
+  .c-dig { background: linear-gradient(90deg, #c9a84c, #f3d98f); }
+  .c-alt { background: linear-gradient(90deg, #7d63bd, #a48ae0); }
+  .c-imo { background: linear-gradient(90deg, #3d78b5, #6aa6e0); }
+  .c-acao { background: linear-gradient(90deg, #2f8f6f, #5fd0a6); }
+  .c-rf { background: linear-gradient(90deg, #c4682a, #eb9a5a); }
+  .c-prot { background: linear-gradient(90deg, #b9ad92, #e8dec6); }
+  .c-cash { background: linear-gradient(90deg, #6e7672, #9aa19d); }
+  .c-carteira { background: repeating-linear-gradient(45deg, #e2c47a, #e2c47a 6px, #c9a84c 6px, #c9a84c 12px); }
+  @media (max-width: 560px) { .rk-nome { flex-basis: 108px; font-size: 0.66rem; } }
+  .rk-leg { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; font-size: 0.66rem; color: var(--texto-claro); }
+  .rk-leg span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+  .line-svg { width: 100%; height: auto; display: block; }
+  .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 26px 0; }
+  @media (max-width: 560px) { .vs-grid { grid-template-columns: 1fr; } }
+  .vs-card { border-radius: 10px; padding: 26px 20px; text-align: center; }
+  .vs-card.ret { background: linear-gradient(135deg, rgba(201,168,76,0.16), rgba(47,82,64,0.4)); border: 1px solid rgba(201,168,76,0.32); }
+  .vs-card.risk { background: linear-gradient(135deg, rgba(201,69,69,0.14), rgba(47,82,64,0.4)); border: 1px solid rgba(201,69,69,0.3); }
+  .vs-label { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--texto-muted); margin-bottom: 8px; }
+  .vs-val { font-family: "Cormorant Garamond", serif; font-size: 3.1rem; font-weight: 700; line-height: 1; }
+  .vs-card.ret .vs-val { color: var(--dourado-claro); } .vs-card.risk .vs-val { color: #e07070; }
+  .vs-desc { font-size: 0.78rem; color: var(--texto-claro); margin-top: 8px; line-height: 1.5; }
+  .tab-wrap { overflow-x: auto; margin: 24px 0; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; background: rgba(10,20,16,0.5); }
+  .jtab { width: 100%; border-collapse: collapse; min-width: 480px; font-size: 0.82rem; }
+  .jtab th { text-align: left; color: var(--dourado); font-weight: 600; padding: 11px 14px; border-bottom: 1px solid rgba(201,168,76,0.25); font-size: 0.62rem; letter-spacing: 0.07em; text-transform: uppercase; }
+  .jtab td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); color: var(--texto-claro); }
+  .jtab tr:last-child td { border-bottom: none; }
+  .jtab td.hl { color: var(--dourado-claro); font-weight: 600; }
+  .jtab td.neg { color: #e07070; font-weight: 600; } .jtab td.pos { color: #7ecbb0; font-weight: 600; }
+  .stat-hero.quatro { grid-template-columns: repeat(4,1fr); }
+  @media (max-width: 700px) { .stat-hero.quatro { grid-template-columns: repeat(2,1fr); } }
+  .classe-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 24px 0; }
+  @media (max-width: 600px) { .classe-grid { grid-template-columns: 1fr; } }
+  .classe-card { border-radius: 8px; padding: 20px 18px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-left: 3px solid var(--cl, var(--dourado)); }
+  .classe-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .classe-nome { font-family: "Cormorant Garamond", serif; font-size: 1.1rem; font-weight: 700; color: var(--creme); }
+  .classe-ret { font-family: "Cormorant Garamond", serif; font-size: 1.7rem; font-weight: 700; color: var(--cl, var(--dourado)); line-height: 1; }
+  .classe-txt { font-size: 0.8rem; color: var(--texto-claro); line-height: 1.6; }
+  .classe-txt strong { color: var(--creme); }
+
+  /* ===== DÓLAR / CRISES ===== */
+  .ev-wrap { background: linear-gradient(160deg, rgba(201,168,76,0.09) 0%, rgba(10,20,16,0.92) 55%); border: 1px solid rgba(201,168,76,0.3); border-radius: 14px; padding: 28px 18px 20px; margin: 40px 0; }
+  .ev-scroll { overflow-x: auto; }
+  .ev-head, .ev-row { display: grid; grid-template-columns: minmax(190px,2.3fr) repeat(4, minmax(78px,1fr)); gap: 6px; align-items: center; min-width: 640px; }
+  .ev-head { padding: 0 10px 10px; font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--texto-muted); text-align: center; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 8px; }
+  .ev-head div:first-child { text-align: left; } .ev-head .brl { color: #7db3ea; }
+  .ev-row { padding: 9px 10px; margin-bottom: 5px; border-radius: 8px; background: rgba(255,255,255,0.035); }
+  .ev-row .nome { display: flex; flex-direction: column; gap: 3px; }
+  .ev-row .nome b { font-size: 0.86rem; font-weight: 600; color: var(--creme); }
+  .ev-row .nome span.dt { font-size: 0.64rem; color: var(--texto-muted); }
+  .ev-tag { display: inline-block; font-size: 0.52rem; font-weight: 700; letter-spacing: 0.1em; padding: 2px 6px; border-radius: 3px; margin-right: 8px; vertical-align: 1px; }
+  .ev-tag.g { background: rgba(122,140,160,0.25); color: #b9c7d6; } .ev-tag.b { background: rgba(201,168,76,0.22); color: var(--dourado-claro); }
+  .ev-row .v { text-align: center; font-family: "Cormorant Garamond", serif; font-size: 1.08rem; font-weight: 700; }
+  .v.neg { color: #e07070; } .v.pos { color: #5fd0a6; } .v.zero { color: var(--texto-muted); }
+  .ev-row .v.brl { background: rgba(74,144,217,0.12); border-radius: 6px; padding: 5px 0; }
+  .ev-nota { font-size: 0.62rem; color: rgba(245,237,224,0.3); margin-top: 12px; line-height: 1.5; }
+  .dv-bloco { margin-bottom: 14px; }
+  .dv-nome { font-size: 0.74rem; color: var(--texto-claro); margin-bottom: 4px; }
+  .dv-nome small { color: var(--texto-muted); font-size: 0.62rem; margin-left: 6px; }
+  .dv-row { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+  .dv-lab { flex: 0 0 62px; font-size: 0.6rem; color: var(--texto-muted); text-align: right; }
+  .dv-track { position: relative; flex: 1; height: 14px; }
+  .dv-track::before { content: ""; position: absolute; left: var(--z); top: -2px; bottom: -2px; width: 1px; background: rgba(255,255,255,0.22); }
+  .dv-bar { position: absolute; top: 1px; bottom: 1px; border-radius: 3px; }
+  .dv-bar.ib { background: linear-gradient(90deg, #c94545, #e07070); }
+  .dv-bar.sp { background: linear-gradient(90deg, #c9a84c, #f3d98f); }
+  .dv-bar.spn { background: linear-gradient(90deg, #8d7a3c, #c9a84c); }
+  .dv-bar.pt { background: linear-gradient(90deg, #4a90d9, #6aa6e0); }
+  .dv-val { position: absolute; top: -1px; font-size: 0.64rem; font-weight: 700; color: var(--creme); white-space: nowrap; }
+  .dv-leg { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.66rem; color: var(--texto-claro); margin-bottom: 16px; }
+  .dv-leg span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+  .flow3 { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: stretch; margin: 26px 0; }
+  @media (max-width: 640px) { .flow3 { grid-template-columns: 1fr; } .flow3 .seta { transform: rotate(90deg); justify-self: center; } }
+  .flow-card { border-radius: 10px; padding: 20px 14px; text-align: center; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.09); }
+  .flow-card.fim { background: linear-gradient(135deg, rgba(201,168,76,0.16), rgba(47,82,64,0.4)); border-color: rgba(201,168,76,0.35); }
+  .flow-step { font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--texto-muted); margin-bottom: 8px; }
+  .flow-val { font-family: "Cormorant Garamond", serif; font-size: 1.55rem; font-weight: 700; color: var(--creme); line-height: 1.1; }
+  .flow-card.fim .flow-val { color: var(--dourado-claro); }
+  .flow-desc { font-size: 0.7rem; color: var(--texto-claro); margin-top: 8px; line-height: 1.45; }
+  .seta { align-self: center; font-size: 1.4rem; color: var(--dourado); }
+  .formula-box { background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.2); border-radius: 8px; padding: 20px 24px; margin: 22px 0; text-align: center; font-family: "Cormorant Garamond", serif; font-size: 1.1rem; color: var(--dourado-claro); font-weight: 600; }
+  .pill-link { color: var(--dourado-claro); text-decoration: underline; text-decoration-color: rgba(226,196,122,0.4); }
+</style>
+</head>
+<style>
+.k-top{background:linear-gradient(90deg,#b8923a,#e2c47a)}.k-mid{background:linear-gradient(90deg,#2f8f6f,#5fd0a6)}.k-low{background:linear-gradient(90deg,#6e7672,#9aa19d)}.k-bad{background:linear-gradient(90deg,#c94545,#e07070)}.k-azul{background:linear-gradient(90deg,#2d5f9a,#4a90d9)}
+.rk-fill{min-width:96px}.rk-nome{flex:0 0 170px}
+.adapt{border:1px solid rgba(201,168,76,.35);background:rgba(201,168,76,.06);border-radius:8px;padding:12px 16px;margin:0 0 26px;font-size:.78rem;color:var(--texto-claro);line-height:1.55}
+.adapt b{color:var(--dourado-claro)}
+.tl2{position:relative;margin:24px 0 24px 8px;padding-left:26px;border-left:2px solid rgba(201,168,76,.4)}
+.tl2 div{position:relative;margin-bottom:18px;font-size:.84rem;color:var(--texto-claro);line-height:1.55}
+.tl2 div:before{content:"";position:absolute;left:-33px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--dourado);border:2px solid #14261d}
+.tl2 b{display:block;font:700 1.05rem "Cormorant Garamond",serif;color:var(--dourado-claro)}
+.keys{display:grid;grid-template-columns:1fr 90px 1fr;gap:10px;align-items:center;margin:20px 0}
+.kbox{border-radius:10px;padding:18px 12px;text-align:center;font-size:.76rem;color:var(--texto-claro)}
+.kbox b{display:block;font:700 1.25rem "Cormorant Garamond",serif;margin-bottom:2px}
+.kpriv{background:rgba(61,191,138,.1);border:1px solid rgba(61,191,138,.4)}.kpriv b{color:#5fd0a6}
+.kpub{background:rgba(74,144,217,.1);border:1px solid rgba(74,144,217,.4)}.kpub b{color:#7fb4ea}
+.karr{text-align:center;font-size:.68rem;line-height:1.3}.karr .f{color:#5fd0a6;font-size:1.5rem;display:block}.karr .d{color:#e07070;font-size:1.5rem;display:block;margin-top:6px}
+.kinv{grid-column:1/-1;text-align:center;font-size:.8rem;color:#e07070;border:1px dashed rgba(224,112,112,.5);border-radius:8px;padding:10px}
+.cmp2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.cmp2>div{border-radius:10px;padding:16px;font-size:.8rem;line-height:1.6;color:var(--texto-claro)}
+.cmp2 h4{margin:0 0 8px;font:700 1.1rem "Cormorant Garamond",serif}
+.cmp2 .cl{background:rgba(61,191,138,.07);border:1px solid rgba(61,191,138,.3)}.cmp2 .cl h4{color:#5fd0a6}
+.cmp2 .qu{background:rgba(224,112,112,.06);border:1px solid rgba(224,112,112,.3)}.cmp2 .qu h4{color:#e07070}
+.cmp2 ul{margin:0;padding-left:18px}
+.calc{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:14px 0}
+.calc label{display:flex;justify-content:space-between;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-muted);margin-bottom:6px}
+.calc label b{color:var(--dourado-claro);font-size:.8rem}
+.calc input[type=number],.calc select{width:100%;box-sizing:border-box;background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.3);border-radius:6px;color:var(--creme);font:600 1rem Jost,sans-serif;padding:10px 12px}
+.calc select option{color:#111}.calc input[type=range]{width:100%;accent-color:#c9a84c}
+.calc .full{grid-column:1/-1}
+.chk{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--texto-claro);letter-spacing:0;text-transform:none}
+.calc-out{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.calc-out div{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.22);border-radius:8px;padding:14px 8px;text-align:center}
+.calc-out b{display:block;font:700 1.35rem "Cormorant Garamond",serif;color:var(--dourado-claro)}.calc-out span{font-size:.68rem;color:var(--texto-muted)}
+.res{margin-top:14px;border-radius:8px;padding:14px 16px;font-size:.84rem;line-height:1.6;color:var(--texto-claro);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.res.ok{border-color:rgba(61,191,138,.45);background:rgba(61,191,138,.07)}.res.no{border-color:rgba(224,112,112,.45);background:rgba(224,112,112,.07)}
+.pills3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.pills3>div{border-radius:8px;padding:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);font-size:.78rem;color:var(--texto-claro);line-height:1.55}
+.pills3 b{display:block;color:var(--dourado-claro);font:700 1.05rem "Cormorant Garamond",serif;margin-bottom:3px}
+.cmp4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}.cmp4 div{border-radius:8px;padding:14px 6px;text-align:center;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}.cmp4 small{display:block;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-muted);margin-bottom:6px}.cmp4 b{display:block;font:700 1.3rem "Cormorant Garamond",serif;color:var(--creme)}.cmp4 span{font-size:.66rem;color:var(--texto-muted)}
+.exp-s td.s1{color:#e07070;font-weight:600}.exp-s td.s2{color:#e2c47a;font-weight:600}
+@media(max-width:640px){.cmp2,.calc,.calc-out,.pills3{grid-template-columns:1fr}.cmp4{grid-template-columns:repeat(2,1fr)}.keys{grid-template-columns:1fr}.rk-nome{flex-basis:108px}}
+</style>
+<body>
+<a class="back-link" href="index.html">Voltar</a>
+<!-- Artigo adaptado de texto original de Michael Saylor, publicado no X, com pesquisa e análise complementares. -->
+<header class="hero">
+  <div class="hero-tag">Artigo · Bitcoin e Segurança Criptográfica</div>
+  <h1>A armadura de Satoshi: <em>o Bitcoin sobreviverá à computação quântica?</em></h1>
+  <p class="hero-sub">Como uma fortuna estimada em US$ 50 bilhões, praticamente intocada há quase 18 anos, se tornou um dos maiores testes públicos de segurança criptográfica da história.</p>
+  <div class="hero-date">Dezembro de 2026</div>
+  <div class="hero-fonte">Criptografia · computação quântica · custódia de bitcoin</div>
+</header>
+<article>
+  <div class="adapt"><b>Nota editorial.</b> Este artigo foi adaptado de um texto original escrito por Michael Saylor, publicado no X. A partir dele, acrescentamos dados, pesquisas recentes, contrapontos técnicos e simuladores, para oferecer uma leitura independente e equilibrada.</div>
+
+  <p class="lead">Em 12 de janeiro de 2009, Satoshi Nakamoto enviou dez bitcoins a Hal Finney. Quase 18 anos depois, qualquer pessoa no mundo ainda consegue verificar a assinatura desse pagamento em uma fração de segundo, e ninguém jamais conseguiu forjar uma. Essa assimetria, fácil de verificar e impossível de falsificar, sustenta todo o Bitcoin. A questão que preocupa investidores é se ela continuará valendo diante da computação quântica.</p>
+
+  <div class="stat-hero quatro fade-in">
+    <div class="stat-card dourado"><div class="stat-card-val">21.954</div><div class="stat-card-desc">chaves públicas ligadas às primeiras recompensas de mineração atribuídas a Satoshi</div></div>
+    <div class="stat-card neutro"><div class="stat-card-val">≈ 1,1 mi BTC</div><div class="stat-card-desc">cerca de US$ 50 bilhões, à vista de todos há quase 18 anos</div></div>
+    <div class="stat-card neutro"><div class="stat-card-val">2<sup>128</sup></div><div class="stat-card-desc">operações para o melhor ataque clássico conhecido contra uma chave</div></div>
+    <div class="stat-card dourado"><div class="stat-card-val">0</div><div class="stat-card-desc">chaves quebradas até hoje, com o mundo inteiro tentando</div></div>
+  </div>
+
+  <div class="section-title fade-in"><span class="section-icon">🛡️</span> 1. A origem da armadura de Satoshi</div>
+  <p>Nos primeiros anos da rede, acredita-se que Satoshi tenha minerado cerca de 1,1 milhão de bitcoins. Essas recompensas, em geral de 50 BTC cada, foram pagas a 21.954 chaves públicas distintas, todas escritas às claras na blockchain. O conjunto é chamado de <strong>Satoshi's Armor</strong>, a armadura de Satoshi. A atribuição é uma estimativa baseada em padrões da mineração original (pesquisa de Sergio Lerner, conhecida como “Patoshi”), e as contagens publicadas variam em torno de 22 mil blocos.</p>
+  <div class="tl2 fade-in">
+    <div><b>3 de janeiro de 2009</b>Início da rede Bitcoin, com o primeiro bloco minerado.</div>
+    <div><b>12 de janeiro de 2009</b>Satoshi envia 10 bitcoins a Hal Finney, a primeira transação entre pessoas.</div>
+    <div><b>2009–2010</b>Recompensas de 50 BTC pagas às chaves atribuídas a Satoshi. Quase nenhuma dessas moedas se moveu desde então.</div>
+    <div><b>Dezembro de 2026</b>Quase 18 anos depois, nenhuma das 21.954 chaves foi quebrada.</div>
+  </div>
+
+  <div class="section-title fade-in"><span class="section-icon">🎯</span> 2. US$ 50 bilhões à espera de um invasor</div>
+  <p>A armadura cumpre três papéis encadeados: o primeiro sustenta o segundo, e o segundo dá valor ao terceiro.</p>
+  <div class="pills3 fade-in">
+    <div><b>Recompensa</b>Quem derivasse uma única chave privada levaria bitcoins hoje avaliados em dezenas de bilhões de dólares e se tornaria o criptógrafo mais famoso da história. Em quase 18 anos, ninguém levou uma moeda.</div>
+    <div><b>Barômetro</b>Com um prêmio tão grande e tão público, a leitura é honesta: 0 chaves quebradas em 21.954. Qualquer pessoa pode conferir.</div>
+    <div><b>Alerta antecipado</b>São algumas das chaves mais expostas e valiosas do Bitcoin. Se uma se movesse, seria sinal de uma técnica nova, e a primeira pista apareceria ali.</div>
+  </div>
+  <p>Uma ressalva: o barômetro mede a resistência aos métodos <em>clássicos</em> que conhecemos. Como muitas dessas moedas podem estar inacessíveis (chaves perdidas ou nunca usadas), a ausência de movimento diz algo sobre a ausência de ataques bem-sucedidos, e menos sobre as intenções de quem as controla.</p>
+
+  <div class="section-title fade-in"><span class="section-icon">🔑</span> 3. A matemática por trás da segurança</div>
+  <p>O Bitcoin usa uma curva elíptica chamada <strong>secp256k1</strong>. A chave privada é um número com cerca de 2<sup>256</sup> possibilidades. Gerar a chave pública a partir da privada é rápido. Fazer o caminho inverso, com os métodos clássicos conhecidos, é computacionalmente inviável.</p>
+  <div class="keys fade-in">
+    <div class="kbox kpriv"><b>Chave privada</b>secreta</div>
+    <div class="karr"><span class="f">→</span>fácil<span class="d">⇠</span>inviável</div>
+    <div class="kbox kpub"><b>Chave pública</b>compartilhável</div>
+    <div class="kinv">Do lado da chave pública para a privada: computacionalmente inviável com os métodos clássicos conhecidos.</div>
+  </div>
+  <p>O melhor atalho conhecido, o algoritmo <em>rho de Pollard</em>, funciona justamente em situações como a das chaves de Satoshi, com a chave pública visível na cadeia. Mesmo assim, exige em média cerca de <strong>3 × 10<sup>38</sup> operações</strong> na curva (√(π·n/4), com n a ordem da curva), uma ordem de grandeza de 2<sup>128</sup>, ou cerca de 300 trilhões de trilhões de trilhões de operações.</p>
+
+  <div class="section-title fade-in"><span class="section-icon">🌌</span> 4. Os limites físicos e energéticos da computação</div>
+  <p>Um atacante clássico enfrenta três barreiras: falta de força, de inteligência e de velocidade.</p>
+  <div class="pills3 fade-in">
+    <div style="border-radius:8px;padding:14px;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.25);font-size:.78rem;color:var(--texto-claro);line-height:1.55"><b style="display:block;color:var(--dourado-claro);font:700 1.05rem 'Cormorant Garamond',serif">Força (energia)</b>Um data center de 100 MW, generosamente estimado em 2,5 quatrilhões de operações por segundo, levaria cerca de 4 quatrilhões de anos. Toda a energia da humanidade (≈ 19 TW, 190 mil data centers) ainda levaria cerca de 20 bilhões de anos.</div>
+    <div style="border-radius:8px;padding:14px;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.25);font-size:.78rem;color:var(--texto-claro);line-height:1.55"><b style="display:block;color:var(--dourado-claro);font:700 1.05rem 'Cormorant Garamond',serif">Inteligência (eficiência)</b>Chips que dobrassem a eficiência energética 52 vezes, algo como 4 quatrilhões de vezes melhor que o hardware atual, permitiriam quebrar uma chave em um ano. O caminho é muito longo.</div>
+    <div style="border-radius:8px;padding:14px;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.25);font-size:.78rem;color:var(--texto-claro);line-height:1.55"><b style="display:block;color:var(--dourado-claro);font:700 1.05rem 'Cormorant Garamond',serif">Velocidade (termodinâmica)</b>O princípio de Landauer (1961) fixa um custo mínimo de energia para apagar um bit. Por volta do 44º dobramento, o data center bate nesse piso. Uma máquina perfeita ainda precisaria de cerca de 270 anos por chave.</div>
+  </div>
+  <div class="grafico-wrap fade-in">
+    <div class="grafico-titulo">Quanto tempo levaria para quebrar uma chave</div>
+    <div class="grafico-sub">Ataque clássico (rho de Pollard) · barras em escala logarítmica, em anos</div>
+    <div class="rk-row"><div class="rk-nome">Data center de 100 MW</div><div class="rk-track"><div class="rk-fill k-bad" style="width:97.5%;"><span class="rk-val">4 quatrilhões anos</span></div></div></div><div class="rk-row"><div class="rk-nome">Toda a energia da humanidade</div><div class="rk-track"><div class="rk-fill k-bad" style="width:64.4%;"><span class="rk-val">20 bilhões anos</span></div></div></div><div class="rk-row"><div class="rk-nome">Idade do universo</div><div class="rk-track"><div class="rk-fill k-top" style="width:63.4%;"><span class="rk-val">13,8 bilhões anos</span></div></div></div><div class="rk-row"><div class="rk-nome">Vida restante do Sol</div><div class="rk-track"><div class="rk-fill k-top" style="width:60.6%;"><span class="rk-val">5 bilhões anos</span></div></div></div><div class="rk-row"><div class="rk-nome">Eficiência ×1 milhão</div><div class="rk-track"><div class="rk-fill k-low" style="width:59.7%;"><span class="rk-val">3,6 bilhões anos</span></div></div></div><div class="rk-row"><div class="rk-nome">Eficiência ×1 bilhão</div><div class="rk-track"><div class="rk-fill k-low" style="width:41.0%;"><span class="rk-val">3,6 milhões anos</span></div></div></div><div class="rk-row"><div class="rk-nome">Eficiência ×1 trilhão</div><div class="rk-track"><div class="rk-fill k-mid" style="width:22.2%;"><span class="rk-val">3.500 anos</span></div></div></div><div class="rk-row"><div class="rk-nome">Limite de Landauer</div><div class="rk-track"><div class="rk-fill k-mid" style="width:15.2%;"><span class="rk-val">270 anos</span></div></div></div>
+    <div class="grafico-nota">Estimativas do texto original, condicionadas ao modelo de ataque clássico: 2,5 × 10¹⁵ operações por segundo em 100 MW (≈ 250 mil GPUs de 400 W, sem energia de refrigeração). As barras douradas são referências cósmicas. O limite de Landauer considera um bit apagado por operação, o que favorece o atacante.</div>
+  </div>
+  <p>O argumento termodinâmico depende de hipóteses sobre computação irreversível e consumo de energia por operação, e não constitui uma prova absoluta de que nenhuma tecnologia clássica futura poderia superá-lo. Ainda assim, tentar o caminho oposto, simplesmente chutar chaves, consumiria, no limite de Landauer, nada menos que cerca de 3 trilhões de vezes toda a energia que o Sol emitirá em toda a sua vida.</p>
+
+  <div class="grafico-wrap fade-in">
+    <div class="grafico-titulo">Simulador: ataque clássico a uma chave</div>
+    <div class="grafico-sub">Altere a potência e a eficiência dos chips e veja se o atacante chega a algum lugar</div>
+    <div class="calc">
+      <div><label for="s-p">Potência do ataque (MW)</label><input id="s-p" type="number" value="100" min="1" step="100"></div>
+      <div><label for="s-pre">Atalho</label><select id="s-pre"><option value="">Personalizado</option><option value="100">1 data center (100 MW)</option><option value="19000000">Toda a energia da humanidade (19 TW)</option></select></div>
+      <div class="full"><label for="s-d">Dobramentos da eficiência dos chips <b id="s-dv">0</b></label><input id="s-d" type="range" min="0" max="60" step="1" value="0"></div>
+      <div class="full"><label class="chk"><input id="s-l" type="checkbox" checked> Respeitar o limite de Landauer (piso físico de energia por operação, a 300 K)</label></div>
+    </div>
+    <div class="calc-out"><div><b id="s-t">–</b><span>tempo para quebrar 1 chave</span></div><div><b id="s-u">–</b><span>em idades do universo</span></div><div><b id="s-o">–</b><span>operações por segundo</span></div></div>
+    <div class="res" id="s-m"></div>
+    <div class="grafico-nota">Cálculo: 3,0 × 10³⁸ operações ÷ (potência × operações por joule). Base: 2,5 × 10⁷ operações por joule (hoje), dobradas a cada passo. Limite de Landauer: kT·ln2 ≈ 2,9 × 10⁻²¹ J por bit, ou ≈ 3,5 × 10²⁰ operações por joule. Modelo simplificado e favorável ao atacante.</div>
+  </div>
+
+  <div class="section-title fade-in"><span class="section-icon">⚛️</span> 5. A verdadeira ameaça: a computação quântica</div>
+  <p>Aqui a conversa muda de natureza. Um computador quântico não é um computador comum bilhões de vezes mais rápido: ele usa princípios diferentes para certos problemas. O <strong>algoritmo de Shor</strong>, rodando em uma máquina quântica grande e confiável, resolve em tempo viável o problema matemático que protege as assinaturas do Bitcoin. Os limites termodinâmicos acima valem para atacantes clássicos e não se aplicam a ele.</p>
+  <div class="cmp2 fade-in">
+    <div class="cl"><h4>Computação clássica</h4><ul><li>Ataque inviável pelos métodos conhecidos</li><li>Quase 18 anos de resistência pública</li><li>Segurança demonstrada na prática</li></ul></div>
+    <div class="qu"><h4>Computação quântica</h4><ul><li>Ameaça teoricamente possível (Shor)</li><li>Tecnologia ainda em desenvolvimento</li><li>Prazo para uma ameaça efetiva é incerto</li></ul></div>
+  </div>
+  <p>Os fatos disponíveis em 2026 são estes. As estimativas de recursos vêm caindo por melhorias de algoritmo: de cerca de 2.330 qubits lógicos em 2017 para algo entre 1.200 e 1.450 em um estudo de 2026 de Google Quantum AI, Ethereum Foundation e Stanford, com menos de 500 mil qubits físicos sob certas hipóteses. A IonQ, por sua vez, publicou em setembro de 2026 uma estimativa própria de que uma máquina de íons aprisionados com cerca de 20 mil qubits físicos poderia resolver o problema em cerca de 26 dias por tentativa. Do outro lado, as melhores máquinas de 2026 têm algo em torno de 1.000 a 1.200 qubits físicos e, no máximo, cerca de uma centena de qubits lógicos.</p>
+  <div class="grafico-wrap fade-in">
+    <div class="grafico-titulo">A distância entre hoje e a máquina necessária</div>
+    <div class="grafico-sub">Qubits físicos · escala logarítmica</div>
+    <div class="rk-row"><div class="rk-nome">Hardware de 2026 (físicos)</div><div class="rk-track"><div class="rk-fill k-low" style="width:34.2%;"><span class="rk-val">≈ 1.000–1.200</span></div></div></div><div class="rk-row"><div class="rk-nome">Estimativa IonQ (íons)</div><div class="rk-track"><div class="rk-fill k-azul" style="width:47.6%;"><span class="rk-val">≈ 19.400</span></div></div></div><div class="rk-row"><div class="rk-nome">Estimativa Google + EF + Stanford</div><div class="rk-track"><div class="rk-fill k-mid" style="width:63.3%;"><span class="rk-val">< 500 mil</span></div></div></div><div class="rk-row"><div class="rk-nome">Estimativa conservadora (2022)</div><div class="rk-track"><div class="rk-fill k-bad" style="width:94.5%;"><span class="rk-val">≈ 317 milhões</span></div></div></div>
+    <div class="grafico-nota">Fontes: levantamento “Quantum Horizon” (arXiv, junho de 2026); estudo de Google Quantum AI, Ethereum Foundation e Stanford (março de 2026); IonQ (setembro de 2026, estimativa da própria empresa, de arquitetura diferente, sem validação independente); Webber et al. (2022). As faixas de estimativa são amplas e dependem de hipóteses sobre taxa de erro e arquitetura.</div>
+  </div>
+  <p>Portanto, a segurança histórica do Bitcoin é uma boa evidência de sua robustez atual, mas não garante que haverá décadas de aviso antes de um ataque quântico. Há outro ponto em que vale cautela em relação ao argumento original: os bitcoins de Satoshi dificilmente seriam o primeiro alvo. Segundo a Glassnode, cerca de <strong>6,04 milhões de BTC (30,2% da oferta)</strong> já têm a chave pública exposta, em sua maioria por reutilização de endereços, e muito acima do valor das 21.954 chaves de Satoshi. Um atacante racional poderia escolher carteiras menores e menos monitoradas.</p>
+
+  <div class="grafico-wrap fade-in">
+    <div class="grafico-titulo">Simulador: o custo de “arranhar” a armadura</div>
+    <div class="grafico-sub">Quanto custaria quebrar uma chave, mesmo no cenário mais favorável ao atacante clássico, contra o que ela vale</div>
+    <div class="calc">
+      <div><label for="c-c">Custo anual do ataque (US$ milhões)</label><input id="c-c" type="number" value="350" min="1" step="10"></div>
+      <div><label for="c-p">Preço do bitcoin (US$)</label><input id="c-p" type="number" value="44442" min="1" step="500"></div>
+      <div><label for="c-r">Recompensa por chave (BTC)</label><input id="c-r" type="number" value="50" min="1" step="1"></div>
+      <div><label for="c-k">Chaves quebradas (de 21.954)</label><input id="c-k" type="number" value="1" min="0" max="21954" step="1"></div>
+    </div>
+    <div class="calc-out"><div><b id="c-b">–</b><span>custo do ataque em BTC</span></div><div><b id="c-x">–</b><span>custo ÷ valor da chave</span></div><div><b id="c-i">–</b><span>integridade da armadura</span></div></div>
+    <div class="res" id="c-m"></div>
+    <div class="grafico-nota">Base do texto original: um ano de data center de 100 MW (chips, prédio e eletricidade) custa cerca de US$ 340–350 milhões, aproximadamente 7.900 BTC a US$ 44.442 (18/12/2026). Para quebrar uma chave, o atacante precisaria alcançar o “Horizonte Elíptico”, com chips cerca de 4 quatrilhões de vezes mais eficientes. Alugar GPUs custaria bem mais de US$ 1 bilhão.</div>
+  </div>
+
+  <div class="section-title fade-in"><span class="section-icon">🔧</span> 6. Como o Bitcoin poderá evoluir para se proteger</div>
+  <p>O Bitcoin não precisa depender para sempre do mesmo sistema de assinaturas. O protocolo já passou por atualizações importantes, como o Taproot, e existem propostas concretas em discussão:</p>
+  <div class="pills3 fade-in">
+    <div><b>BIP-360 (P2MR)</b>Propõe o formato Pay-to-Merkle-Root, que elimina o caminho de gasto por chave do Taproot e reduz a exposição da chave pública. Está em status de rascunho e foi incorporado ao repositório de BIPs, o que não significa aprovação nem ativação.</div>
+    <div><b>BIP-361</b>Propõe uma migração gradual para esquemas resistentes à computação quântica, com restrições futuras às assinaturas vulneráveis. Também em desenvolvimento, é a mais controversa, pois envolve o destino de moedas que não migrarem.</div>
+    <div><b>NIST e governos</b>O NIST publicou padrões de criptografia pós-quântica em agosto de 2024 (FIPS 203, 204 e 205) e planeja descontinuar a curva elíptica no governo americano até 2035. As diretrizes CNSA 2.0 pedem migração de sistemas até 2030–2033.</div>
+  </div>
+  <p>A defesa original por um caminho “maduro, medido e metódico” tem pontos fortes: assinaturas pós-quânticas como opções e não como obrigações, atualizações por <em>soft fork</em> (como o Taproot) e nenhuma pressa em aposentar o que funciona, porque um upgrade apressado poderia criar novas superfícies de ataque. Como contraponto, os estudos recentes mostram que as estimativas de recursos mudam rápido, que muitos usuários demorariam a migrar, e que moedas com chaves perdidas ou abandonadas não poderiam migrar, o que gera um dilema técnico e político ainda sem solução consensual. Um upgrade bem preparado é um seguro, e quanto mais cedo as ferramentas existirem, mais calma pode ser a transição.</p>
+
+  <div class="section-title fade-in"><span class="section-icon">🧭</span> 7. O que o investidor pode fazer hoje</div>
+  <p>O risco quântico não atinge todos os endereços igualmente. O que importa é se a chave pública já está visível na blockchain.</p>
+  <div class="tab-wrap fade-in"><table class="jtab exp-s">
+    <tr><th>Tipo de endereço</th><th>Formato</th><th>Exposição da chave pública</th></tr>
+    <tr><td>P2PK (primórdios)</td><td>chave pública no script</td><td class="s1">Imediata</td></tr>
+    <tr><td>Legacy (P2PKH)</td><td>1…</td><td class="s2">Revelada ao gastar</td></tr>
+    <tr><td>P2SH</td><td>3…</td><td class="s2">Depende do script</td></tr>
+    <tr><td>Native SegWit (P2WPKH)</td><td>bc1q…</td><td class="s2">Revelada ao gastar</td></tr>
+    <tr><td>Taproot (P2TR)</td><td>bc1p…</td><td class="s1">Imediata</td></tr>
+  </table></div>
+  <div class="grafico-wrap fade-in">
+    <div class="grafico-titulo">Verificador: minha chave pública está exposta?</div>
+    <div class="grafico-sub">Educacional e simplificado. Não substitui a análise da sua carteira</div>
+    <div class="calc">
+      <div><label for="e-t">Tipo de endereço</label><select id="e-t"><option value="p2pk">P2PK (muito antigo)</option><option value="p2pkh">Legacy (começa com 1)</option><option value="p2sh">P2SH (começa com 3)</option><option value="p2wpkh" selected>Native SegWit (bc1q)</option><option value="p2tr">Taproot (bc1p)</option></select></div>
+      <div><label for="e-g">Já gastou deste endereço?</label><select id="e-g"><option value="n">Não, só recebi</option><option value="s">Sim, ou reutilizei o endereço</option></select></div>
+    </div>
+    <div class="res" id="e-m"></div>
+    <div class="grafico-nota">Em P2SH e em estruturas como multisig, a exposição depende do script usado. Em todos os formatos, ao gastar, a chave pública é revelada. A lógica considera apenas ataques a chaves já visíveis (em repouso).</div>
+  </div>
+  <p>Algumas boas práticas decorrem diretamente disso:</p>
+  <div class="pills3 fade-in" style="grid-template-columns:repeat(2,1fr)">
+    <div><b>Não reutilize endereços</b>A reutilização é a principal causa de exposição: pela Glassnode, 4,12 milhões de BTC estão expostos por razões operacionais, como reutilização, e 1,92 milhão por desenho do formato.</div>
+    <div><b>Prefira chaves ocultas em repouso</b>Para reservas de longo prazo, endereços de chave única, sem reutilização e nunca gastos, mantêm a chave pública escondida por um hash. Isso reduz, mas não elimina, a vulnerabilidade quântica.</div>
+    <div><b>Pergunte à custódia</b>Corretoras e custodiantes concentram muito saldo (saldos ligados a plataformas de câmbio com endereços expostos somam cerca de 1,63 milhão de BTC, 8,1% da oferta, segundo a Glassnode). Vale perguntar sobre reutilização de endereços e planos de migração.</div>
+    <div><b>Acompanhe e dimensione</b>Acompanhe BIP-360/361, NIST e marcos da computação quântica, e mantenha a posição em criptoativos compatível com o risco total da carteira. Novos formatos serão opções que o titular precisará adotar.</div>
+  </div>
+
+  <div class="conclusao fade-in">A armadura de Satoshi oferece uma evidência concreta de que a criptografia do Bitcoin resiste, há quase 18 anos, a todos os métodos clássicos conhecidos, e a física dá razões fortes para acreditar que continuará resistindo. O desafio de longo prazo vem de uma tecnologia diferente, a quântica, hoje distante em tamanho mas com estimativas em queda, e de uma transição que depende de coordenação humana. <strong>Confiança nos fundamentos, sem complacência: acompanhar as evidências, cuidar da custódia e preparar a migração enquanto ainda há tempo.</strong></div>
+
+  <div class="method-box fade-in">
+    <div class="method-titulo">Fontes, premissas e avisos</div>
+    <p>Texto-base: Michael Saylor, publicação no X (adaptada). Números clássicos recalculados de forma independente (3,0 × 10³⁸ operações; ≈ 3,8 quatrilhões de anos em 100 MW; ≈ 270 anos no limite de Landauer; 44º dobramento; custo ≈ 150 vezes o valor da chave; integridade de 99,995% com uma chave quebrada). Pesquisas complementares: Google Quantum AI, Ethereum Foundation e Stanford, “Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities” (arXiv 2603.28846, 2026); “Quantum Horizon” (arXiv 2606.14484, 2026); IonQ, estimativa de setembro de 2026 (dados da empresa); Glassnode, “Measuring Bitcoin's Quantum-Exposed Supply”; repositório de BIPs (BIP-360, status Draft); NIST (FIPS 203/204/205, NIST IR 8547). O preço de US$ 44.442 por bitcoin refere-se a 18/12/2026, e a atribuição de 1,1 milhão de BTC a Satoshi é estimativa. As informações sobre computação quântica precisam de atualização periódica. Este artigo é educacional, não constitui recomendação de investimento, e criptoativos envolvem risco elevado, inclusive de perda total.</p>
+  </div>
+  <p style="margin-top:28px;font-size:.85rem;color:var(--texto-muted);"><strong style="color:var(--creme);">Fabio Vogelaar Carlucci</strong><br>Assessor de Investimentos</p>
+</article>
+<footer>
+  <div class="footer-name">Fábio Vogelaar Carlucci</div>
+  <div class="footer-contact">+55 (16) 98148-8260<br><a href="mailto:fabio.carlucci@ficus.capital">fabio.carlucci@ficus.capital</a></div>
+</footer>
+<div style="position:relative;z-index:1;padding:0 8% 28px;text-align:center;font-size:0.65rem;color:rgba(245,237,224,0.2);letter-spacing:0.08em;">
+  Conteúdo informativo e educacional. Não constitui recomendação individualizada de investimento. Criptoativos envolvem riscos elevados, inclusive de perda total do capital. Conteúdo educacional, sem recomendação de investimento.
+</div>
+
+<script>
+const faders = document.querySelectorAll(".fade-in");
+const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting){ x.target.classList.add("visible"); obs.unobserve(x.target); } }), { threshold: 0.1 });
+faders.forEach(f => obs.observe(f));
+</script>
+<style>@media (max-width: 640px) { .duas-col { grid-template-columns: 1fr !important; } }</style>
+</body>
+</html>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function nf(x,d){return x.toLocaleString("pt-BR",{maximumFractionDigits:d==null?1:d})}
+function yrs(y){var u=[[1e15,"quatrilhões"],[1e12,"trilhões"],[1e9,"bilhões"],[1e6,"milhões"]];
+if(y>=1e18)return nf(y/1e15,0)+" quatrilhões de anos";for(var i=0;i<u.length;i++)if(y>=u[i][0])return nf(y/u[i][0])+" "+u[i][1]+" de anos";
+if(y>=2)return nf(y,0)+" anos";if(y>=1/12)return nf(y*12,1)+" meses";return nf(y*365,1)+" dias"}
+var N=3.0e38,Y=3.156e7,LAN=1/(1.380649e-23*300*Math.LN2),UNI=1.38e10,SUN=5e9;
+function s(){var P=(+$("s-p").value||0)*1e6,d=+$("s-d").value;$("s-dv").textContent=d;var e=2.5e7*Math.pow(2,d),cap=false;
+if($("s-l").checked&&e>LAN){e=LAN;cap=true}
+if(!(P>0)){return}var ops=P*e,t=N/ops/Y;$("s-t").textContent=yrs(t);$("s-u").textContent=t/UNI>=1000?nf(t/UNI,0)+"×":nf(t/UNI,3)+"×";$("s-o").textContent=ops.toExponential(1).replace("e+"," × 10^").replace(".",",");
+var m=$("s-m"),h;
+if(t<=1){h="Com esses parâmetros a chave cairia em cerca de um ano ou menos. Esse cenário exige eficiência de chips fisicamente impossível para computadores clássicos.";m.className="res no"}
+else{h=t>UNI?"Mais tempo que a idade do universo ("+nf(UNI/1e9,1)+" bilhões de anos).":(t>SUN?"Mais tempo que a vida restante do Sol (≈ 5 bilhões de anos).":"Tempo ainda enorme, mas com ordem de grandeza humana ou geológica.");m.className="res ok"}
+if(cap)h+=" A eficiência já atingiu o limite de Landauer, e nenhum chip clássico irreversível pode ir além.";
+else if($("s-l").checked===false&&e>LAN)h+=" Atenção: sem o limite de Landauer, o modelo ultrapassa o que a física permite.";
+m.textContent=h}
+$("s-pre").addEventListener("change",function(){if(this.value)$("s-p").value=this.value;s()});
+["s-p","s-d","s-l"].forEach(function(i){$(i).addEventListener("input",s);$(i).addEventListener("change",s)});s();
+function c(){var cu=+$("c-c").value*1e6,p=+$("c-p").value,r=+$("c-r").value,k=+$("c-k").value;if(!(p>0)||!(r>0))return;
+var b=cu/p,x=b/r;$("c-b").textContent=nf(b,0)+" BTC";$("c-x").textContent=nf(x,0)+"×";
+var i=(1-Math.min(k,21954)/21954)*100;$("c-i").textContent=nf(i,3)+"%";
+$("c-m").className="res "+(x>1?"ok":"no");$("c-m").textContent=x>1?"Com esses números, o custo de quebrar uma chave seria "+nf(x,0)+" vezes o valor que ela guarda: mesmo que fosse tecnicamente possível, não compensaria economicamente. O ataque faria um arranhão na armadura, e a leitura cairia para "+nf(i,3)+"%.":"Com esses números o ataque custaria menos que o prêmio. Ajuste as premissas para ver quando o incentivo econômico mudaria."}
+["c-c","c-p","c-r","c-k"].forEach(function(i){$(i).addEventListener("input",c)});c();
+function ex(){var t=$("e-t").value,g=$("e-g").value,m=$("e-m"),x;
+if(t==="p2pk"||t==="p2tr"){x="A chave pública está exposta desde que o endereço foi criado. Se o titular ainda tem acesso, vale migrar a reserva para um endereço novo de chave oculta; no caso de P2PK, muitas dessas moedas têm chaves possivelmente perdidas.";m.className="res no"}
+else if(g==="s"){x="Ao gastar, a chave pública foi revelada na blockchain. Moedas que permaneceram nesse endereço ficam expostas em repouso. Convém mover o saldo para um endereço novo e nunca reutilizá-lo.";m.className="res no"}
+else{x=(t==="p2sh"?"A chave pública costuma ficar oculta por um hash, mas isso depende do script do endereço. ":"A chave pública continua oculta por um hash enquanto não houver gasto. ")+"Em repouso, isso reduz bastante a exposição, mas não torna o endereço resistente à computação quântica: ao gastar, a chave se revela.";m.className="res ok"}
+m.textContent=x}
+$("e-t").addEventListener("change",ex);$("e-g").addEventListener("change",ex);ex()})();
+</script>
